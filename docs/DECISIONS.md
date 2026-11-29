@@ -1,0 +1,111 @@
+# Decisions and the thinking behind them
+
+Why 100Widgets is the way it is. Read this before changing direction on anything listed here:
+most of these were deliberate, several were the owner's explicit call after trying the
+alternative. Newest first within each section. Add a row when a decision changes.
+
+## The idea, in one breath
+
+Most widget apps sell widgets one at a time. **100Widgets sells scenes**: a whole home screen
+(wallpaper plus widgets that belong together) that the app helps you set up in a couple of
+minutes. Six themes, each with its own fonts, colours and shapes. Free, no ads, no account.
+
+## What the owner cares about (the "sentiment")
+
+These came up again and again. Treat them as the brief for any UI work.
+
+- **It must feel premium and calm.** References: Linear, Nothing OS, Apple, Raycast. Flat
+  surfaces separated by tone, generous spacing, one accent, real type hierarchy.
+- **It must feel light and smooth.** "Heavy" or "rough" is the worst feedback. Jank from image
+  decoding, over-long animations or busy motion counts as a bug.
+- **Visually appealing beats strict theme matching.** Wallpapers don't need to match a widget
+  theme; they need to be beautiful. ("We don't necessarily need to match theme and widgets, our
+  goal is to make our application visually appealing.")
+- **Quiet feedback.** No vibration on tab switches; it felt cheap. Haptics only where an action
+  completes (set wallpaper, favourite, carousel settling, a setting changing).
+- **No orange accent** in the app UI. It was the first accent; the owner asked for it to go.
+- **Proven patterns over novelty.** When unsure, the owner points at a popular app (they shared
+  screenshots of two wallpaper apps with plain 2-column grids). Match the pattern, keep our look.
+- **Avoid:** gradients and glassmorphism in the app UI, neon, generic Material look, parallax,
+  over-animation. (Widgets *may* use glass; that's the Horizon theme's language.)
+- **Respect the user's phone.** No ads, no tracking beyond basic crash reports, few permissions,
+  everything works offline.
+
+## How the owner likes to work
+
+- **Ask before every commit and push.** Propose the plan, wait for OK. (Also in CLAUDE.md.)
+- **Show it on the real phone.** Changes are judged on a Nothing Phone; screenshots of the real
+  device beat descriptions. Use the Staging build to judge smoothness.
+- **Don't take over the phone while the owner is using it.** Check the foreground app first
+  (`adb shell dumpsys activity activities | grep topResumedActivity`); if it isn't ours, wait or
+  ask. An automated swipe once added a widget to their home screen by accident: verify each step.
+- **Plain language, short answers, decisive recommendations.** Give one recommendation, not a
+  survey. Explain "why" in a sentence.
+- **Mention cost.** App size, RAM, disk (the dev laptop is tight on both), money (services).
+- **Ask before downloading anything** or adding a dependency; say why it's needed.
+
+## Product
+
+| Decision | Why | When |
+|---|---|---|
+| Android only, native Kotlin + Jetpack Glance | Home-screen widgets must be native RemoteViews. React Native or Flutter would add a bridge and nothing else | 2026-10 |
+| 6 themes at launch: Horizon, Noir, Paper, Signal, Bauhaus, Comic | The canvas has 100 designs across them; ship a strong subset, grow by updates | 2026-10 |
+| Paper and Signal ship only permission-free designs | Keeps the permission list short for Play review. Brightness, DND, screen time, steps and coordinates come later | 2026-11-01 |
+| No weather in v1 | Needs an API, a key, location and a server or proxy. Bauhaus faces that showed temperature show battery % instead | 2026-10 |
+| Free, no ads, no account | Trust first. `Tier` on every design and `EntitlementRepository` (returns FREE) keep Pro/ads possible later without a refactor. If ads ever come: app screens only, never inside a widget | 2026-10 |
+| No backend | Static files on Cloudflare R2 for online wallpapers, Firebase for crashes/analytics/remote config. Nothing to run or pay for at small scale | 2026-10 |
+| Original art only | Licensed characters and fan art get wallpaper apps pulled from Play | 2026-10 |
+
+## Widget engine
+
+| Decision | Why |
+|---|---|
+| One `GlanceAppWidget` (`HundredWidget`) and **one receiver per size** (6), never per design | The system picker stays at 6 entries; a new design is a registry entry, not a manifest change. The design is chosen per instance |
+| Design IDs (`theme.snake_name`) are permanent | They're stored on users' phones with each placed widget |
+| Clocks are `TextClock` / `AnalogClock` via RemoteViews | The launcher ticks them for free. Per-minute updates, exact alarms and foreground services drain battery and draw Play review scrutiny |
+| Theme fonts through XML layouts (`WidgetFont`) | Glance's `Text` only supports system fonts. Fonts are Latin-only fixed-weight cuts to keep size down (776 KB total) |
+| `AndroidRemoteViews` always inside a Box (`BoxedRemoteViews`) | Found on the phone: placed straight into a Column/Row it broke the parent's layout |
+| Glass is faked (translucent fill + 1 dp light border) | A widget can't see the wallpaper behind it, so `backdrop-filter: blur` is impossible. This is the documented *Adapt* choice |
+| Comic art is pre-rendered WebP | Halftones, inked borders and sound-effect lettering can't be drawn by RemoteViews |
+| Widgets never touch the network | They read Room and the device snapshot; the app pre-downloads anything they show |
+
+## App UI
+
+| Decision | Why | When |
+|---|---|---|
+| Floating pill tab bar; selected tab expands to show its label | Owner asked for a better nav bar; calmer than Material's bar | 2026-11-03 |
+| Tabs fade in while rising ~30 dp; old tab just fades out | Owner asked for "smooth down-to-up" tab animation. Detail pages keep a plain fade so the card-to-page hero morph reads cleanly | 2026-11-03 |
+| No haptic on tab switch | Owner: it felt bad | 2026-11-03 |
+| Accent violet `#9B8AFB` dark / `#6D5BF0` light (was orange `#FF9B43`) | Owner asked to drop orange; violet suits the new wallpapers and the reference apps | 2026-11-03 |
+| `BundledImage`: bitmaps decoded off the main thread, cached, shared | Every card used to decode its own full-size wallpaper on the main thread; that was the "heavy" feeling | 2026-11-03 |
+| `staging` build type | Debug Compose builds are several times slower; judging smoothness on debug led to wrong conclusions | 2026-11-03 |
+| Design system: Inter, tokens for colour/spacing/radius/icon size/type, `Motion.kt` for all timings | Consistency across screens; one place to tune | 2026-11-02 |
+| Light, Dark and System modes, colours cross-fade on change; widgets never follow the app theme | Requested in the redesign brief; widgets belong to their theme | 2026-11-02 |
+| Carousel without parallax: side cards scale to 0.92 and dim to 60 % | Brief said no parallax or decorative scroll effects | 2026-11-02 |
+| Reduced motion respected everywhere (`LocalReducedMotion`) | Accessibility | 2026-11-01 |
+
+## Wallpapers
+
+| Decision | Why | When |
+|---|---|---|
+| Wallpapers tab is one 2-column grid, collections interleaved, no captions | Owner preferred the plain grid from popular wallpaper apps over sections and sideways rows | 2026-11-03 |
+| Theme wallpapers replaced, except Comic | The originals were 824×1784 (soft on phones) and the owner didn't like them. Each theme now shows on one of our own wallpapers (`wpb_<theme>` backdrops) | 2026-11-03 |
+| Own wallpapers: 3D renders made in Blender, from scripts in `tools/wallpapers/` | Free stock sites (Unsplash, Pexels) forbid building a wallpaper app from their photos, and "free packs" are usually scraped. Own renders are ours to ship. The owner picked 3D over code-generated 2D after seeing both | 2026-11-03 |
+| Owner's AI-generated landscapes added (6) | They add a photographic set. Before release: confirm the generating tool allows commercial use, and replace with 1440×3200 exports (current ones are 941×1670) | 2026-11-03 |
+| Bundled starter set kept under ~10 MB; online catalogue on R2 later | Works offline, instant tab, no `INTERNET` permission yet. Beyond ~10 MB the app gets too big, so new wallpapers go online | 2026-11-03 |
+| Renders 1440×3200 at WebP q85, thumbnails 540×1200, backdrops 900×1350 | q85 showed no banding even brightened 3×; thumbnails sized to a grid tile on xxhdpi | 2026-11-03 |
+| "Silk" and "Dunes" 3D scenes dropped | They looked blurry or blotchy; convincing fabric needs cloth simulation | 2026-11-03 |
+
+## Testing and tooling
+
+| Decision | Why |
+|---|---|
+| Test on the real phone first; emulator second | Launchers differ by brand, and the emulator used 5–7 GB RAM on a 14 GB laptop |
+| Builds through `tools/dev/build-guarded.sh` on the dev laptop | C: was nearly full; Gradle plus pagefile growth crashed builds and other apps |
+| Android Studio is the IDE; VS Code optional | Owner tried VS Code, then preferred working through Claude |
+| Cycles renders with CUDA, not OptiX | OptiX kernel failed to load with the installed NVIDIA driver |
+
+## Still open
+
+See README §20 (Open decisions) for the live list: application ID, CDN domain, analytics default,
+Play listing name, targetSdk 37.

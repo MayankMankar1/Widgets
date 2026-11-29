@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comic home screen 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wp-hz{background:#1b2130 url(/_blob/661e7ae1c6cf98b99bcccdf22ea2a06e) center/cover no-repeat}
+.wp-nr{background:#5b5b5b url(/_blob/2b7af2569392b9228f78152d3f5bb0c4) center/cover no-repeat}
+.wp-pa{background:#cfd0d5 url(/_blob/edac97ff2969dc651ff850810dea4046) center/cover no-repeat}
+.wp-sg{background:#dcdcd8 url(/_blob/b314ca916d65e6e6046081603620854e) center/cover no-repeat}
+.wp-ba{background:#3a424b url(/_blob/3a4139e82bd2636eeadd191bc7f43a24) center/cover no-repeat}
+.wp-cm{background:#e8dcc2 url(/_blob/364d6834f4300c5afad09b9f5e827b31) center/cover no-repeat}
+.ph-rain{background:#e8dcc2 url(/_blob/1c68ece9b6506018f9c48f98074ca7fd) center/cover no-repeat}
+.pan{border:3px solid #171311;border-radius:18px;box-shadow:4px 4px 0 #171311;box-sizing:border-box;position:relative;overflow:hidden}
+.tone{background-color:#f3e7cb;background-image:radial-gradient(rgba(179,32,42,.16) 1.4px,transparent 1.9px);background-size:7px 7px}
+.dim{background-image:radial-gradient(rgba(23,19,17,.45) 1.5px,transparent 2px);background-size:5px 5px}
+.bang{font-family:Bangers,'Comic Neue',sans-serif;font-weight:400;letter-spacing:1px}
+.ink{font-family:'Comic Neue',sans-serif;font-weight:700;text-transform:uppercase}
+.spin{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+button{font:inherit;color:inherit;border:0;padding:0;margin:0;cursor:pointer;text-align:left;background:none}
+button:focus-visible{outline:3px solid #B3202A;outline-offset:3px}
+</style>
+</helmet>
+<div class="{{wallClass}}" style="width: 412px; height: 892px; position: relative; overflow: hidden; font-family: 'Comic Neue', sans-serif; color: #171311; -webkit-font-smoothing: antialiased">
+
+<div style="position: absolute; left: 22px; top: 64px; width: 368px; height: 656px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 16px">
+
+<section aria-label="Daily strip: {{nowName}} is now" style="grid-column: 1 / span 4; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; padding-right: 4px">
+<div class="pan" style="background: #f6c9a0">
+<div style="position: absolute; left: 26px; top: 76px; width: 64px; height: 64px; border-radius: 32px; background: #E8572A; border: 3px solid #171311; box-sizing: border-box"></div>
+<svg viewBox="0 0 114 170" width="114" height="170" aria-hidden="true" style="position: absolute; left: 0; top: 0"><path d="M0 128C28 104 70 104 114 124V170H0Z" fill="#171311"></path><path d="M58 44v14M28 58l8 10M88 58l-8 10" stroke="#171311" stroke-width="3" stroke-linecap="round"></path></svg>
+<div class="ink" style="position: absolute; left: 6px; top: 6px; background: #f6ebd0; border: 2px solid #171311; padding: 1px 6px; font-size: 10px">7 AM</div>
+<sc-if value="{{dimMorning}}" hint-placeholder-val="{{true}}"><div class="dim" style="position: absolute; inset: 0"></div></sc-if>
+<sc-if value="{{isMorning}}" hint-placeholder-val="{{false}}"><div class="bang" style="position: absolute; right: 6px; bottom: 8px; background: #B3202A; color: #f6ebd0; border: 2px solid #171311; padding: 1px 6px; font-size: 15px; transform: rotate(-6deg)">NOW!</div></sc-if>
+</div>
+<div class="pan" style="background: #bfe0e8">
+<div style="position: absolute; left: 34px; top: 32px; width: 46px; height: 46px; border-radius: 23px; background: #F2B33D; border: 3px solid #171311; box-sizing: border-box"></div>
+<svg viewBox="0 0 114 170" width="114" height="170" aria-hidden="true" style="position: absolute; left: 0; top: 0"><path d="M14 112a10 10 0 0 1 12-10a14 14 0 0 1 26 2a9 9 0 0 1 4 17H18a9 9 0 0 1-4-9z" fill="#fff" stroke="#171311" stroke-width="2.5"></path><path d="M64 140a8 8 0 0 1 10-8a11 11 0 0 1 20 2a7 7 0 0 1 3 13H67a7 7 0 0 1-3-7z" fill="#fff" stroke="#171311" stroke-width="2.5"></path><path d="M57 20v-8M30 30l-6-6M84 30l6-6M22 55h-8M92 55h8" stroke="#171311" stroke-width="3" stroke-linecap="round"></path></svg>
+<div class="ink" style="position: absolute; left: 6px; top: 6px; background: #f6ebd0; border: 2px solid #171311; padding: 1px 6px; font-size: 10px">1 PM</div>
+<sc-if value="{{dimNoon}}" hint-placeholder-val="{{true}}"><div class="dim" style="position: absolute; inset: 0"></div></sc-if>
+<sc-if value="{{isNoon}}" hint-placeholder-val="{{false}}"><div class="bang" style="position: absolute; right: 6px; bottom: 8px; background: #B3202A; color: #f6ebd0; border: 2px solid #171311; padding: 1px 6px; font-size: 15px; transform: rotate(-6deg)">NOW!</div></sc-if>
+</div>
+<div class="pan" style="background: #171311">
+<div style="position: absolute; left: 58px; top: 30px; width: 36px; height: 36px; border-radius: 18px; background: #f6ebd0"></div>
+<div style="position: absolute; left: 50px; top: 24px; width: 32px; height: 32px; border-radius: 16px; background: #171311"></div>
+<svg viewBox="0 0 114 170" width="114" height="170" aria-hidden="true" style="position: absolute; left: 0; top: 0"><g fill="#f6ebd0"><circle cx="20" cy="40" r="1.6"></circle><circle cx="36" cy="22" r="1.2"></circle><circle cx="96" cy="84" r="1.4"></circle><circle cx="24" cy="74" r="1.2"></circle><circle cx="78" cy="94" r="1"></circle></g><path d="M0 170V122h16v-14h14v20h12V98h18v30h10v-18h16v10h14v-6h14v54z" fill="#B3202A" stroke="#f6ebd0" stroke-width="2"></path><g fill="#F2B33D"><rect x="46" y="106" width="4" height="5"></rect><rect x="52" y="116" width="4" height="5"></rect><rect x="20" y="132" width="4" height="5"></rect><rect x="76" y="124" width="4" height="5"></rect></g></svg>
+<div class="ink" style="position: absolute; left: 6px; top: 6px; background: #f6ebd0; border: 2px solid #171311; padding: 1px 6px; font-size: 10px">9 PM</div>
+<sc-if value="{{dimNight}}" hint-placeholder-val="{{false}}"><div class="dim" style="position: absolute; inset: 0; background-image: radial-gradient(rgba(246,235,208,.25) 1.5px, transparent 2px)"></div></sc-if>
+<sc-if value="{{isNight}}" hint-placeholder-val="{{true}}"><div class="bang" style="position: absolute; right: 6px; bottom: 8px; background: #F2B33D; color: #171311; border: 2px solid #f6ebd0; padding: 1px 6px; font-size: 15px; transform: rotate(-6deg)">NOW!</div></sc-if>
+</div>
+</section>
+
+<section class="pan tone" aria-label="To-do thought bubble" style="grid-column: 1 / span 2; grid-row: 3 / span 2">
+<svg viewBox="0 0 170 170" width="170" height="170" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<g fill="#171311"><circle cx="50" cy="56" r="35"></circle><circle cx="92" cy="44" r="39"></circle><circle cx="132" cy="64" r="31"></circle><circle cx="128" cy="104" r="31"></circle><circle cx="86" cy="112" r="37"></circle><circle cx="44" cy="100" r="31"></circle></g>
+<g fill="#fff"><circle cx="50" cy="56" r="32"></circle><circle cx="92" cy="44" r="36"></circle><circle cx="132" cy="64" r="28"></circle><circle cx="128" cy="104" r="28"></circle><circle cx="86" cy="112" r="34"></circle><circle cx="44" cy="100" r="28"></circle><circle cx="88" cy="80" r="40"></circle></g>
+<circle cx="22" cy="146" r="8" fill="#fff" stroke="#171311" stroke-width="3"></circle>
+<circle cx="10" cy="161" r="4.5" fill="#fff" stroke="#171311" stroke-width="3"></circle>
+</svg>
+<div class="bang" style="position: absolute; left: 44px; top: 22px; font-size: 19px; color: #B3202A">To-do!</div>
+<div style="position: absolute; left: 34px; top: 48px; display: flex; flex-direction: column; gap: 3px">
+<sc-for list="{{todos}}" as="t" hint-placeholder-count="3">
+<button role="checkbox" aria-checked="{{t.checked}}" onClick="{{t.toggle}}" style="display: flex; align-items: center; gap: 7px; min-height: 26px">
+<span style="width: 15px; height: 15px; border: 2.5px solid #171311; box-sizing: border-box; background: {{t.fill}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="{{t.tick}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"></path></svg>
+</span>
+<span class="ink" style="font-size: 11.5px; text-decoration: {{t.strike}}; white-space: nowrap">{{t.label}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section class="pan ph-rain" aria-label="Rain panel: 70 percent chance of rain" style="grid-column: 3 / span 2; grid-row: 3 / span 2">
+<div class="bang" style="position: absolute; right: 8px; top: 8px; font-size: 26px; color: #f6ebd0; transform: rotate(10deg); text-shadow: 2px 0 0 #171311, -2px 0 0 #171311, 0 2px 0 #171311, 0 -2px 0 #171311, 3px 3px 0 #171311">SPLISH!</div>
+<div class="ink" style="position: absolute; left: 8px; bottom: 8px; background: #f6ebd0; border: 2px solid #171311; padding: 2px 7px; font-size: 10.5px">70% rain · 24°</div>
+</section>
+
+<button class="pan" aria-label="{{tapeLabel}}" onClick="{{toggleTape}}" style="grid-column: 1 / span 2; grid-row: 5; background: #f6ebd0; padding: 7px 10px">
+<span class="ink" style="display: block; height: 16px; background: #B3202A; color: #f6ebd0; border: 2px solid #171311; font-size: 9.5px; line-height: 13px; text-align: center; letter-spacing: .5px">Mixtape vol. 2</span>
+<span style="display: flex; align-items: center; justify-content: center; gap: 34px; margin-top: 7px; height: 34px; border: 2.5px solid #171311; border-radius: 17px; background: #fff">
+<span class="{{reelClass}}" style="width: 24px; height: 24px; border-radius: 12px; border: 2.5px solid #171311; box-sizing: border-box; background: repeating-conic-gradient(#171311 0 18deg, #fff 18deg 60deg); display: block"></span>
+<span class="{{reelClass}}" style="width: 24px; height: 24px; border-radius: 12px; border: 2.5px solid #171311; box-sizing: border-box; background: repeating-conic-gradient(#171311 0 18deg, #fff 18deg 60deg); display: block"></span>
+</span>
+</button>
+
+<section class="pan" aria-label="{{steps}} steps today" style="grid-column: 3 / span 2; grid-row: 5; background-color: #B3202A; background-image: repeating-linear-gradient(-20deg, rgba(246,235,208,.0) 0 9px, rgba(246,235,208,.28) 9px 11px); display: flex; flex-direction: column; justify-content: center; padding-left: 14px">
+<div class="bang" style="font-size: 32px; line-height: 1; color: #f6ebd0; text-shadow: 2px 2px 0 #171311">{{steps}}</div>
+<div class="ink" style="font-size: 10.5px; color: #f6ebd0; letter-spacing: 1px">Steps · zoom!</div>
+</section>
+
+<section class="pan tone" aria-label="Mood picker" style="grid-column: 1 / span 4; grid-row: 6; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; padding: 0 6px">
+<sc-for list="{{moods}}" as="md" hint-placeholder-count="4">
+<button aria-label="{{md.name}}" aria-pressed="{{md.pressed}}" onClick="{{md.pick}}" style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+<span style="width: 46px; height: 46px; border-radius: 23px; border: 3px solid #171311; box-sizing: border-box; background: {{md.bg}}; display: block; position: relative; transition: background .2s">
+<sc-if value="{{md.happy}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" style="position: absolute; left: 0; top: 0"><path d="M13 15v3M27 15v3M11 24c4 6 14 6 18 0" fill="none" stroke="#171311" stroke-width="3" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{md.calm}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" style="position: absolute; left: 0; top: 0"><path d="M10 17c2 2 4 2 6 0M24 17c2 2 4 2 6 0M15 26c3 2 7 2 10 0" fill="none" stroke="#171311" stroke-width="3" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{md.meh}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" style="position: absolute; left: 0; top: 0"><path d="M13 16v2M27 16v2M13 26h14" fill="none" stroke="#171311" stroke-width="3" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{md.grr}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" style="position: absolute; left: 0; top: 0"><path d="M10 13l6 3M30 13l-6 3M13 19v1M27 19v1M13 29c4-4 10-4 14 0" fill="none" stroke="#171311" stroke-width="3" stroke-linecap="round"></path></svg></sc-if>
+</span>
+<span class="ink" style="font-size: 9.5px; letter-spacing: .5px">{{md.name}}</span>
+</button>
+</sc-for>
+</section>
+
+<div class="pan" role="search" style="grid-column: 1 / span 4; grid-row: 7; align-self: center; height: 62px; border-radius: 31px; background: #fbf4e2; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 16px">
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#171311" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM20 20l-4.5-4.5"></path></svg>
+<label for="comic-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</label>
+<input id="comic-q" type="search" placeholder="WHAT'S THE STORY?" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 700 14px 'Comic Neue', sans-serif; color: #171311; letter-spacing: .5px">
+<button class="bang" aria-label="Search" style="width: 64px; height: 50px; position: relative; flex-shrink: 0">
+<svg viewBox="0 0 60 60" width="64" height="50" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0"><polygon points="29.3,3.1 36.6,11.0 46.6,7.4 46.8,16.1 56.4,19.5 50.1,28.8 59.0,39.1 47.3,41.3 47.8,55.4 36.4,50.4 28.2,56.3 22.5,49.6 15.4,52.4 11.7,44.0 2.7,40.2 8.7,29.6 4.9,21.7 12.6,18.9 13.9,6.7 22.6,9.1" fill="#B3202A" stroke="#171311" stroke-width="2.5" stroke-linejoin="round"></polygon></svg>
+<span style="position: relative; display: block; text-align: center; font-size: 17px; color: #f6ebd0; text-shadow: 1px 1px 0 #171311">GO!</span>
+</button>
+</div>
+
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 740px; display: flex; justify-content: center; gap: 7px">
+<div style="width: 7px; height: 7px; border-radius: 4px; box-sizing: border-box; border: 1.5px solid #171311"></div>
+<div style="width: 7px; height: 7px; border-radius: 4px; background: #171311"></div>
+</div>
+
+<nav aria-label="Dock" style="position: absolute; left: 22px; top: 764px; width: 368px; height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; box-sizing: border-box">
+<button aria-label="Phone" style="width: 66px; height: 66px; position: relative"><svg viewBox="0 0 60 60" width="66" height="66" aria-hidden="true"><polygon points="29.3,3.1 36.6,11.0 46.6,7.4 46.8,16.1 56.4,19.5 50.1,28.8 59.0,39.1 47.3,41.3 47.8,55.4 36.4,50.4 28.2,56.3 22.5,49.6 15.4,52.4 11.7,44.0 2.7,40.2 8.7,29.6 4.9,21.7 12.6,18.9 13.9,6.7 22.6,9.1" fill="#f6ebd0" stroke="#171311" stroke-width="2.5" stroke-linejoin="round"></polygon><path d="M22.5 20h4l2 5-2.6 1.6a10 10 0 0 0 5.5 5.5l1.6-2.6 5 2v4a2 2 0 0 1-2.2 2A15 15 0 0 1 20.5 22.2a2 2 0 0 1 2-2.2z" fill="#171311"></path></svg></button>
+<button aria-label="Messages" style="width: 66px; height: 66px; position: relative"><svg viewBox="0 0 60 60" width="66" height="66" aria-hidden="true"><polygon points="29.3,3.1 36.6,11.0 46.6,7.4 46.8,16.1 56.4,19.5 50.1,28.8 59.0,39.1 47.3,41.3 47.8,55.4 36.4,50.4 28.2,56.3 22.5,49.6 15.4,52.4 11.7,44.0 2.7,40.2 8.7,29.6 4.9,21.7 12.6,18.9 13.9,6.7 22.6,9.1" fill="#B3202A" stroke="#171311" stroke-width="2.5" stroke-linejoin="round"></polygon><path d="M30 19c6 0 10.5 3.8 10.5 8.5S36 36 30 36c-1.2 0-2.3-.1-3.4-.4L21 39l1.6-4.6c-2-1.6-3.1-3.8-3.1-6.9C19.5 22.8 24 19 30 19z" fill="#f6ebd0" stroke="#171311" stroke-width="2"></path></svg></button>
+<button aria-label="Camera" style="width: 66px; height: 66px; position: relative"><svg viewBox="0 0 60 60" width="66" height="66" aria-hidden="true"><polygon points="29.3,3.1 36.6,11.0 46.6,7.4 46.8,16.1 56.4,19.5 50.1,28.8 59.0,39.1 47.3,41.3 47.8,55.4 36.4,50.4 28.2,56.3 22.5,49.6 15.4,52.4 11.7,44.0 2.7,40.2 8.7,29.6 4.9,21.7 12.6,18.9 13.9,6.7 22.6,9.1" fill="#171311" stroke="#171311" stroke-width="2.5" stroke-linejoin="round"></polygon><rect x="19" y="22" width="22" height="16" rx="3" fill="#f6ebd0"></rect><circle cx="30" cy="30" r="4.6" fill="#B3202A" stroke="#171311" stroke-width="2"></circle></svg></button>
+<button aria-label="Music" style="width: 66px; height: 66px; position: relative"><svg viewBox="0 0 60 60" width="66" height="66" aria-hidden="true"><polygon points="29.3,3.1 36.6,11.0 46.6,7.4 46.8,16.1 56.4,19.5 50.1,28.8 59.0,39.1 47.3,41.3 47.8,55.4 36.4,50.4 28.2,56.3 22.5,49.6 15.4,52.4 11.7,44.0 2.7,40.2 8.7,29.6 4.9,21.7 12.6,18.9 13.9,6.7 22.6,9.1" fill="#f6ebd0" stroke="#171311" stroke-width="2.5" stroke-linejoin="round"></polygon><path d="M26 36V22l12-2.5v13" fill="none" stroke="#171311" stroke-width="2.6" stroke-linejoin="round"></path><circle cx="23.5" cy="36" r="3.2" fill="#B3202A" stroke="#171311" stroke-width="2"></circle><circle cx="35.5" cy="33" r="3.2" fill="#B3202A" stroke="#171311" stroke-width="2"></circle></svg></button>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wallpaper":{"editor":"enum","options":["Horizon","Noir","Paper","Signal","Bauhaus","Comic"],"default":"Comic","section":"Scene"},"$preview":{"width":412,"height":892}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { done: [true, false, false], tape: false, mood: 0 };
+  }
+  componentDidMount() { this._t = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() {
+    const walls = { Horizon: 'wp-hz', Noir: 'wp-nr', Paper: 'wp-pa', Signal: 'wp-sg', Bauhaus: 'wp-ba', Comic: 'wp-cm' };
+    const s = this.state;
+    const now = new Date();
+    const h = now.getHours();
+    const period = h >= 5 && h < 11 ? 0 : h >= 11 && h < 17 ? 1 : 2;
+    const labels = ['Water plants', 'Call Mom', 'Finish sketch'];
+    const todos = labels.map((label, i) => ({
+      label: label,
+      checked: s.done[i] ? 'true' : 'false',
+      fill: s.done[i] ? '#B3202A' : '#fff',
+      tick: s.done[i] ? '#fff' : 'transparent',
+      strike: s.done[i] ? 'line-through' : 'none',
+      toggle: () => { const d = s.done.slice(); d[i] = !d[i]; this.setState({ done: d }); }
+    }));
+    const names = ['Happy', 'Calm', 'Meh', 'Grr'];
+    const moods = names.map((n, i) => ({
+      name: n,
+      happy: i === 0, calm: i === 1, meh: i === 2, grr: i === 3,
+      bg: s.mood === i ? (i === 3 ? '#B3202A' : '#F2B33D') : '#fff',
+      pressed: s.mood === i ? 'true' : 'false',
+      pick: () => this.setState({ mood: i })
+    }));
+    const mins = h * 60 + now.getMinutes();
+    const steps = Math.round(Math.max(0, mins - 360) * 7.6);
+    return {
+      wallClass: walls[this.props.wallpaper ?? 'Comic'] || 'wp-cm',
+      nowName: ['Morning', 'Noon', 'Night'][period],
+      isMorning: period === 0, dimMorning: period !== 0,
+      isNoon: period === 1, dimNoon: period !== 1,
+      isNight: period === 2, dimNight: period !== 2,
+      todos: todos,
+      reelClass: s.tape ? 'spin' : '',
+      tapeLabel: s.tape ? 'Pause mixtape' : 'Play mixtape',
+      toggleTape: () => this.setState({ tape: !s.tape }),
+      steps: steps.toLocaleString('en-US'),
+      moods: moods
+    };
+  }
+}
+</script>
+</body>
+</html>

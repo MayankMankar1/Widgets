@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paper home screen 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wp-hz{background:#1b2130 url(/_blob/661e7ae1c6cf98b99bcccdf22ea2a06e) center/cover no-repeat}
+.wp-nr{background:#5b5b5b url(/_blob/2b7af2569392b9228f78152d3f5bb0c4) center/cover no-repeat}
+.wp-pa{background:#cfd0d5 url(/_blob/edac97ff2969dc651ff850810dea4046) center/cover no-repeat}
+.wp-sg{background:#dcdcd8 url(/_blob/b314ca916d65e6e6046081603620854e) center/cover no-repeat}
+.wp-ba{background:#3a424b url(/_blob/3a4139e82bd2636eeadd191bc7f43a24) center/cover no-repeat}
+.wp-cm{background:#e8dcc2 url(/_blob/364d6834f4300c5afad09b9f5e827b31) center/cover no-repeat}
+.blk{background:#0e0e10;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.wht{background:#fafafa;color:#0e0e10;box-shadow:0 8px 20px rgba(0,0,0,.10)}
+.wave{animation:wave 3.5s linear infinite}
+.wave2{animation:wave 5s linear infinite reverse}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-88px)}}
+button{font:inherit;color:inherit;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid #3A9BFF;outline-offset:3px}
+</style>
+</helmet>
+<div class="{{wallClass}}" style="width: 412px; height: 892px; position: relative; overflow: hidden; font-family: Geist, Inter, system-ui, sans-serif; color: #0e0e10; -webkit-font-smoothing: antialiased">
+
+<div style="position: absolute; left: 22px; top: 64px; width: 368px; height: 656px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 16px">
+
+<section class="wht" aria-label="Today's schedule" style="grid-column: 1 / span 4; grid-row: 1 / span 2; border-radius: 32px; padding: 18px 16px 18px 20px; box-sizing: border-box; display: flex; gap: 14px; position: relative">
+<div style="width: 104px; display: flex; flex-direction: column">
+<div style="font-size: 14px; color: #6e6e73; font-weight: 500">{{weekday}}</div>
+<div style="font-size: 36px; font-weight: 600; letter-spacing: -1px; line-height: 1.1">{{dayNum}}</div>
+<div style="margin-top: auto; font-size: 14px; color: #6e6e73"><span style="font-weight: 700; color: #0e0e10">6</span> Events</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between">
+<div style="background: #0e0e10; color: #fff; border-radius: 14px; padding: 10px 12px; height: 60px; box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 600">Deep Focus Session</div>
+<div style="font-size: 11px; color: #a1a1a6; margin-top: 3px">9:00 AM – 11:00 AM</div>
+</div>
+<div style="background: #0e0e10; color: #fff; border-radius: 14px; padding: 10px 12px; height: 60px; box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 600">Client Sync: Feedback</div>
+<div style="font-size: 11px; color: #a1a1a6; margin-top: 3px">12:30 PM – 1:15 PM</div>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 132px; right: 0; top: 125px; height: 1.5px; background: #FF3B30"></div>
+<div aria-hidden="true" style="position: absolute; left: 128px; top: 121px; width: 9px; height: 9px; border-radius: 5px; background: #FF3B30"></div>
+</section>
+
+<button class="blk" aria-label="Compass, heading {{heading}} degrees. Tap to turn" onClick="{{turn}}" style="grid-column: 1 / span 2; grid-row: 3 / span 2; border-radius: 50%; position: relative; overflow: hidden">
+<span aria-hidden="true" style="position: absolute; inset: 0; display: block; transform: rotate({{dial}}deg); transition: transform .6s cubic-bezier(.3,1.4,.5,1)">
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="8">
+<span style="position: absolute; left: 50%; top: 50%; width: 3px; height: 9px; margin: -4.5px 0 0 -1.5px; border-radius: 2px; background: #5d5d63; display: block; transform: rotate({{t.a}}deg) translateY(-74px)"></span>
+</sc-for>
+<span style="position: absolute; left: 50%; top: 22px; width: 20px; margin-left: -10px; text-align: center; font-size: 13px; font-weight: 700; color: #FF3B30">N</span>
+<span style="position: absolute; left: 50%; bottom: 22px; width: 20px; margin-left: -10px; text-align: center; font-size: 11px; font-weight: 600; color: #fff; transform: rotate(180deg)">S</span>
+<span style="position: absolute; top: 50%; right: 21px; width: 20px; margin-top: -8px; text-align: center; font-size: 11px; font-weight: 600; color: #fff; transform: rotate(90deg)">E</span>
+<span style="position: absolute; top: 50%; left: 21px; width: 20px; margin-top: -8px; text-align: center; font-size: 11px; font-weight: 600; color: #fff; transform: rotate(-90deg)">W</span>
+</span>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -46px 0 0 -11px; border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 22px solid #fafafa; display: block"></span>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 19px; background: #2a2a2e; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="#6e6e73" stroke-width="2" stroke-linecap="round"></path></svg>
+</span>
+</button>
+
+<section class="wht" aria-label="Now playing: Paper Moons by Ilsa Grey" style="grid-column: 3 / span 2; grid-row: 3 / span 3; border-radius: 32px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center">
+<div aria-hidden="true" style="position: absolute; left: -12px; top: -100px; width: 200px; height: 200px; border-radius: 100px; background: repeating-radial-gradient(circle, #121214 0 1.4px, #26262a 1.4px 3.2px)">
+<div style="position: absolute; left: 68px; top: 68px; width: 64px; height: 64px; border-radius: 32px; background: #3A9BFF"></div>
+<div style="position: absolute; left: 97px; top: 97px; width: 6px; height: 6px; border-radius: 3px; background: #0e0e10"></div>
+<div style="position: absolute; left: 30px; top: 110px; width: 50px; height: 70px; border-radius: 50%; background: linear-gradient(120deg, rgba(255,255,255,.07), rgba(255,255,255,0)); transform: rotate(-30deg)"></div>
+</div>
+<div style="margin-top: 122px; text-align: center">
+<div style="font-size: 15px; font-weight: 600">Paper Moons</div>
+<div style="font-size: 12.5px; color: #6e6e73; margin-top: 3px">Ilsa Grey</div>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 12px">
+<button aria-label="Previous track" onClick="{{restart}}" style="width: 36px; height: 44px; display: flex; align-items: center; justify-content: center; background: none"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 5.5v13" stroke="#0e0e10" stroke-width="2.4" stroke-linecap="round"></path><path d="M19 6.3v11.4a.8.8 0 0 1-1.2.7L9.7 12.7a.8.8 0 0 1 0-1.4l8.1-5.7a.8.8 0 0 1 1.2.7z" fill="#0e0e10"></path></svg></button>
+<button aria-label="{{playLabel}}" onClick="{{togglePlay}}" style="width: 48px; height: 48px; border-radius: 24px; background: #0e0e10; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="#fff"></rect><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="#fff"></rect></svg>
+</sc-if>
+<sc-if value="{{paused}}" hint-placeholder-val="{{false}}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l10.4-6.8a1 1 0 0 0 0-1.8L9.5 4.3A1 1 0 0 0 8 5.2z" fill="#fff"></path></svg>
+</sc-if>
+</button>
+<button aria-label="Next track" onClick="{{restart}}" style="width: 36px; height: 44px; display: flex; align-items: center; justify-content: center; background: none"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M17.5 5.5v13" stroke="#0e0e10" stroke-width="2.4" stroke-linecap="round"></path><path d="M5 6.3v11.4a.8.8 0 0 0 1.2.7l8.1-5.7a.8.8 0 0 0 0-1.4L6.2 5.6A.8.8 0 0 0 5 6.3z" fill="#0e0e10"></path></svg></button>
+</div>
+<div style="margin-top: auto; margin-bottom: 20px; width: 136px; height: 5px; border-radius: 3px; background: #e3e3e8; overflow: hidden">
+<div style="height: 5px; border-radius: 3px; width: {{progress}}%; background: #3A9BFF"></div>
+</div>
+</section>
+
+<button class="wht" aria-label="{{recLabel}}" onClick="{{toggleRec}}" style="grid-column: 1 / span 2; grid-row: 5; border-radius: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 13px; box-sizing: border-box; position: relative; overflow: hidden">
+<span style="width: 50px; height: 50px; border-radius: 25px; box-sizing: border-box; border: 2.5px solid #0e0e10; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<sc-if value="{{recording}}" hint-placeholder-val="{{true}}">
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="#0e0e10"></rect><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="#0e0e10"></rect></svg>
+</sc-if>
+<sc-if value="{{notRecording}}" hint-placeholder-val="{{false}}">
+<span style="width: 16px; height: 16px; border-radius: 8px; background: #FF3B30; display: block"></span>
+</sc-if>
+</span>
+<span aria-hidden="true" style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: space-between; position: relative">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="16">
+<span style="width: 3px; height: {{b.h}}px; border-radius: 2px; background: {{b.c}}; display: block"></span>
+</sc-for>
+<span style="position: absolute; top: 0; bottom: -4px; left: {{head}}%; width: 2px; margin-left: -1px; background: #FF3B30; display: block"></span>
+<span style="position: absolute; top: -3px; left: {{head}}%; width: 8px; height: 8px; margin-left: -4px; border-radius: 4px; background: #FF3B30; display: block"></span>
+</span>
+</button>
+
+<section class="blk" aria-label="Today's to-do list" style="grid-column: 1 / span 2; grid-row: 6 / span 2; border-radius: 32px; padding: 16px 16px 16px 18px; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px">
+<span style="font-size: 14px; color: #c7c7cc">Today</span>
+<span style="font-size: 18px; font-weight: 600">{{left}}</span>
+</div>
+<sc-for list="{{todos}}" as="td" hint-placeholder-count="3">
+<button role="checkbox" aria-checked="{{td.checked}}" onClick="{{td.toggle}}" style="display: flex; align-items: center; gap: 10px; min-height: 30px; background: none; color: #fff">
+<span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; border: 2px solid #F27BE0; background: {{td.fill}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="{{td.tick}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.2l3 3 6-6.4"></path></svg>
+</span>
+<span style="font-size: 13.5px">{{td.label}}</span>
+</button>
+</sc-for>
+<div style="margin-top: auto; height: 6px; border-radius: 3px; background: #2a2a2e; overflow: hidden"><div style="height: 6px; border-radius: 3px; width: {{todoPct}}%; background: #F27BE0; transition: width .3s"></div></div>
+</section>
+
+<button class="blk" aria-label="Water intake {{water}} millilitres. Tap to add 250" onClick="{{addWater}}" style="grid-column: 3 / span 2; grid-row: 6 / span 2; border-radius: 50%; position: relative; overflow: hidden">
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 36px; text-align: center; font-size: 9.5px; font-weight: 600; letter-spacing: 1.2px; color: #a1a1a6; z-index: 2">WATER INTAKE</span>
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 52px; text-align: center; font-size: 27px; font-weight: 600; letter-spacing: -.5px; color: #fff; z-index: 2">{{water}}ml</span>
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: {{fill}}px; transition: height .5s; display: block">
+<svg class="wave2" viewBox="0 0 352 40" width="352" height="40" preserveAspectRatio="none" style="position: absolute; left: 0; top: -14px"><path d="M0 14 Q22 4 44 14 T88 14 T132 14 T176 14 T220 14 T264 14 T308 14 T352 14 V40 H0Z" fill="#1f5fa8"></path></svg>
+<svg class="wave" viewBox="0 0 352 40" width="352" height="40" preserveAspectRatio="none" style="position: absolute; left: 0; top: -8px"><path d="M0 12 Q22 2 44 12 T88 12 T132 12 T176 12 T220 12 T264 12 T308 12 T352 12 V40 H0Z" fill="#3A9BFF"></path></svg>
+<span style="position: absolute; left: 0; right: 0; top: 20px; bottom: 0; background: #3A9BFF; display: block"></span>
+</span>
+</button>
+
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 740px; display: flex; justify-content: center; gap: 7px">
+<div style="width: 6px; height: 6px; border-radius: 3px; background: rgba(14,14,16,.25)"></div>
+<div style="width: 6px; height: 6px; border-radius: 3px; background: #0e0e10"></div>
+</div>
+
+<nav aria-label="Dock" style="position: absolute; left: 22px; top: 768px; width: 368px; height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; box-sizing: border-box">
+<button class="blk" aria-label="Phone" style="width: 60px; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5.5 3.8h3l1.8 4.7-2.3 1.5a11.5 11.5 0 0 0 6 6l1.5-2.3 4.7 1.8v3a2 2 0 0 1-2.1 2A16.4 16.4 0 0 1 3.5 5.9a2 2 0 0 1 2-2.1z" fill="#fff"></path></svg></button>
+<button class="blk" aria-label="Messages" style="width: 60px; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.6C4.5 14.6 3.5 12.9 3.5 11 3.5 7.1 7.3 4 12 4z" fill="#fff"></path></svg></button>
+<button class="blk" aria-label="Camera" style="width: 60px; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="14" rx="4" stroke="#fff" stroke-width="2"></rect><circle cx="12" cy="12.5" r="3.6" stroke="#fff" stroke-width="2"></circle></svg></button>
+<button class="wht" aria-label="Browser" style="width: 60px; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0e0e10" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"></path></svg></button>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wallpaper":{"editor":"enum","options":["Horizon","Noir","Paper","Signal","Bauhaus","Comic"],"default":"Paper","section":"Scene"},"$preview":{"width":412,"height":892}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { heading: 315, playing: true, pos: 38, rec: true, head: 46, done: [true, true, true], water: 750 };
+  }
+  componentDidMount() {
+    this._t = setInterval(() => {
+      const s = this.state;
+      this.setState({
+        pos: s.playing ? (s.pos + 1) % 200 : s.pos,
+        head: s.rec ? (s.head >= 96 ? 6 : s.head + 2) : s.head
+      });
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() {
+    const walls = { Horizon: 'wp-hz', Noir: 'wp-nr', Paper: 'wp-pa', Signal: 'wp-sg', Bauhaus: 'wp-ba', Comic: 'wp-cm' };
+    const s = this.state;
+    const now = new Date();
+    const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const ticks = [];
+    for (let i = 0; i < 12; i++) if (i % 3 !== 0) ticks.push({ a: i * 30 });
+    const heights = [10, 18, 26, 14, 34, 22, 40, 28, 16, 36, 24, 12, 30, 20, 26, 14, 8, 18];
+    const bars = heights.map((h, i) => ({ h: h, c: (i / heights.length * 100) < s.head ? '#0e0e10' : '#c7c7cc' }));
+    const labels = ['Order food', 'Clean the dishes', 'Wind down'];
+    const todos = labels.map((label, i) => ({
+      label: label,
+      checked: s.done[i] ? 'true' : 'false',
+      fill: s.done[i] ? '#F27BE0' : 'transparent',
+      tick: s.done[i] ? '#fff' : 'transparent',
+      toggle: () => { const d = s.done.slice(); d[i] = !d[i]; this.setState({ done: d }); }
+    }));
+    const doneN = s.done.filter(Boolean).length;
+    return {
+      wallClass: walls[this.props.wallpaper ?? 'Paper'] || 'wp-pa',
+      weekday: names[now.getDay()],
+      dayNum: now.getDate(),
+      ticks: ticks,
+      heading: s.heading,
+      dial: -s.heading,
+      turn: () => this.setState({ heading: (s.heading + 45) % 360 }),
+      playing: s.playing,
+      paused: !s.playing,
+      playLabel: s.playing ? 'Pause' : 'Play',
+      togglePlay: () => this.setState({ playing: !s.playing }),
+      restart: () => this.setState({ pos: 0 }),
+      progress: (s.pos / 200 * 100).toFixed(1),
+      recording: s.rec,
+      notRecording: !s.rec,
+      recLabel: s.rec ? 'Pause recording' : 'Resume recording',
+      toggleRec: () => this.setState({ rec: !s.rec }),
+      bars: bars,
+      head: s.head,
+      todos: todos,
+      left: 6 - doneN,
+      todoPct: Math.round(doneN / 6 * 100) + 0,
+      water: s.water,
+      fill: Math.min(176, Math.round(s.water / 2000 * 176)),
+      addWater: () => this.setState({ water: s.water >= 2000 ? 250 : s.water + 250 })
+    };
+  }
+}
+</script>
+</body>
+</html>

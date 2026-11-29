@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bauhaus home screen 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wp-hz{background:#1b2130 url(/_blob/661e7ae1c6cf98b99bcccdf22ea2a06e) center/cover no-repeat}
+.wp-nr{background:#5b5b5b url(/_blob/2b7af2569392b9228f78152d3f5bb0c4) center/cover no-repeat}
+.wp-pa{background:#cfd0d5 url(/_blob/edac97ff2969dc651ff850810dea4046) center/cover no-repeat}
+.wp-sg{background:#dcdcd8 url(/_blob/b314ca916d65e6e6046081603620854e) center/cover no-repeat}
+.wp-ba{background:#3a424b url(/_blob/3a4139e82bd2636eeadd191bc7f43a24) center/cover no-repeat}
+.wp-cm{background:#e8dcc2 url(/_blob/364d6834f4300c5afad09b9f5e827b31) center/cover no-repeat}
+.sq{border-radius:46px;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.ic{width:60px;height:60px;border-radius:19px;display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.mono{font-family:'Space Mono',monospace}
+button{font:inherit;color:inherit;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid #FF4B1F;outline-offset:3px}
+</style>
+</helmet>
+<div class="{{wallClass}}" style="width: 412px; height: 892px; position: relative; overflow: hidden; font-family: 'Space Grotesk', Inter, sans-serif; color: #f3f3f1; -webkit-font-smoothing: antialiased">
+
+<div style="position: absolute; left: 22px; top: 64px; width: 368px; height: 656px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 16px">
+
+<section class="sq" aria-label="Date and time in large type" style="grid-column: 1 / span 2; grid-row: 1 / span 2; background: #0b0b0b; padding: 20px 0 0 24px; box-sizing: border-box">
+<div style="font-size: 34px; font-weight: 500; line-height: .98; letter-spacing: -1px">{{dow}}<br>{{dayOrd}}<br><span style="color: #FF4B1F">{{hh12}}:{{mm}}</span><br>{{ampm}}</div>
+</section>
+
+<section class="sq" aria-label="Poster clock" style="grid-column: 3 / span 2; grid-row: 1 / span 2; background: #FF4B1F; color: #0b0b0b">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="position: absolute; left: 22px; top: 30px"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="#0b0b0b" stroke-width="2.6"></path></svg>
+<div class="mono" style="position: absolute; left: 48px; top: 30px; font-size: 14px; font-weight: 700; line-height: 22px">{{ampm}}</div>
+<div class="mono" style="position: absolute; right: 22px; top: 22px; width: 40px; height: 40px; border-radius: 20px; background: #f3f3f1; color: #FF4B1F; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{hh12}}</div>
+<div style="position: absolute; left: 22px; top: 74px; width: 44px; height: 44px; background: #0b0b0b; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6" fill="none" stroke="#f3f3f1" stroke-width="2.6"></path></svg></div>
+<div class="mono" style="position: absolute; right: 22px; top: 76px; width: 40px; height: 40px; border-radius: 20px; box-sizing: border-box; border: 2.5px solid #f3f3f1; color: #f3f3f1; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{mm}}</div>
+<div style="position: absolute; left: 22px; top: 134px; width: 26px; height: 3px; background: #0b0b0b"></div>
+<div style="position: absolute; left: 56px; top: 124px; width: 22px; height: 22px; border-radius: 11px; box-sizing: border-box; border: 2.5px solid #0b0b0b; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9" fill="none" stroke="#0b0b0b" stroke-width="3"></path></svg></div>
+<div aria-hidden="true" style="position: absolute; right: 22px; top: 126px; display: grid; grid-template-columns: repeat(4, 4px); gap: 4px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="12">
+<span style="width: 4px; height: 4px; border-radius: 2px; background: #0b0b0b; display: block"></span>
+</sc-for>
+</div>
+</section>
+
+<section class="sq" aria-label="Concentric clock" style="grid-column: 1 / span 2; grid-row: 3 / span 2; background: #0b0b0b">
+<div style="position: absolute; left: -38px; top: -40px; width: 196px; height: 196px; border-radius: 98px; background: rgba(255,75,31,.22)"></div>
+<div style="position: absolute; left: -14px; top: -16px; width: 148px; height: 148px; border-radius: 74px; background: rgba(255,75,31,.38)"></div>
+<div style="position: absolute; left: 8px; top: 6px; width: 104px; height: 104px; border-radius: 52px; background: rgba(255,75,31,.62)"></div>
+<div style="position: absolute; left: 26px; top: 24px; width: 68px; height: 68px; border-radius: 34px; background: #FF4B1F"></div>
+<div class="mono" style="position: absolute; left: 30px; top: 30px; width: 34px; height: 34px; border-radius: 17px; background: rgba(11,11,11,.55); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{hh12}}</div>
+<div class="mono" style="position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-size: 22px; letter-spacing: 2px">{{mm}}</div>
+</section>
+
+<section class="sq" aria-label="Time, date and temperature" style="grid-column: 3 / span 2; grid-row: 3 / span 2; background: #FF4B1F; color: #0b0b0b">
+<div class="mono" style="position: absolute; left: 24px; top: 26px; font-size: 17px; font-weight: 700; line-height: 1">{{hh12}} <span style="font-size: 12px">{{ampmLower}}</span></div>
+<div class="mono" style="position: absolute; right: 24px; top: 26px; font-size: 17px; font-weight: 700; line-height: 1">{{mm}}</div>
+<div class="mono" style="position: absolute; left: 24px; bottom: 26px; font-size: 17px; font-weight: 700; line-height: 1">{{dm}}</div>
+<div class="mono" style="position: absolute; right: 24px; bottom: 26px; font-size: 17px; font-weight: 700; line-height: 1">27<span style="font-size: 11px; vertical-align: top"> °C</span></div>
+<div style="position: absolute; left: 24px; right: 24px; top: 87px; height: 2px; background: rgba(11,11,11,.85)"></div>
+</section>
+
+<section class="sq" aria-label="Analog clock on a white disc" style="grid-column: 1 / span 2; grid-row: 5 / span 2; background: #bcbec1">
+<div style="position: absolute; left: 42px; top: 40px; width: 92px; height: 92px; border-radius: 46px; background: #f6f6f4; box-shadow: 0 4px 12px rgba(0,0,0,.12)"></div>
+<div style="position: absolute; left: 87px; top: 86px; width: 3.5px; height: 26px; margin: -24px 0 0 -1.75px; border-radius: 2px; background: #0b0b0b; transform-origin: 50% 24px; transform: rotate({{hDeg}}deg)"></div>
+<div style="position: absolute; left: 87px; top: 86px; width: 2.5px; height: 38px; margin: -36px 0 0 -1.25px; border-radius: 2px; background: #0b0b0b; transform-origin: 50% 36px; transform: rotate({{mDeg}}deg)"></div>
+<div style="position: absolute; left: 87px; top: 86px; width: 10px; height: 10px; margin: -58px 0 0 -5px; border-radius: 5px; background: #FF4B1F; transform-origin: 5px 58px; transform: rotate({{sDeg}}deg)"></div>
+<div style="position: absolute; left: 84px; top: 83px; width: 6px; height: 6px; border-radius: 3px; background: #0b0b0b"></div>
+</section>
+
+<button class="ic" aria-label="Notes" style="grid-column: 3; grid-row: 5; background: #ecece9"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="5" y="4" width="14" height="16" fill="#0b0b0b"></rect><path d="M8 9h8M8 12.5h8M8 16h5" stroke="#ecece9" stroke-width="1.8"></path></svg></button>
+<button class="ic" aria-label="Maps" style="grid-column: 4; grid-row: 5; background: #0b0b0b"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 3l7 18-7-4-7 4z" fill="#FF4B1F"></path></svg></button>
+<button class="ic" aria-label="Weather" style="grid-column: 3; grid-row: 6; background: #FF4B1F"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="#0b0b0b"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#0b0b0b" stroke-width="2.2"></path></svg></button>
+<button class="ic" aria-label="Settings" style="grid-column: 4; grid-row: 6; background: #8e9196"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="4" y="6" width="16" height="3" fill="#0b0b0b"></rect><rect x="4" y="15" width="16" height="3" fill="#0b0b0b"></rect><circle cx="9" cy="7.5" r="3" fill="#ecece9"></circle><circle cx="15" cy="16.5" r="3" fill="#FF4B1F"></circle></svg></button>
+
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 740px; display: flex; justify-content: center; gap: 7px">
+<div style="width: 6px; height: 6px; border-radius: 3px; background: rgba(243,243,241,.4)"></div>
+<div style="width: 6px; height: 6px; border-radius: 3px; background: #f3f3f1"></div>
+<div style="width: 6px; height: 6px; border-radius: 3px; background: rgba(243,243,241,.4)"></div>
+</div>
+
+<nav aria-label="Dock" style="position: absolute; left: 22px; top: 768px; width: 368px; height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; box-sizing: border-box">
+<button class="ic" aria-label="Phone" style="background: #FF4B1F"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5.5 3.8h3l1.8 4.7-2.3 1.5a11.5 11.5 0 0 0 6 6l1.5-2.3 4.7 1.8v3a2 2 0 0 1-2.1 2A16.4 16.4 0 0 1 3.5 5.9a2 2 0 0 1 2-2.1z" fill="#0b0b0b"></path></svg></button>
+<button class="ic" aria-label="Messages" style="background: #ecece9"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z" fill="#0b0b0b"></path></svg></button>
+<button class="ic" aria-label="Camera" style="background: #0b0b0b"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#FF4B1F"></circle><circle cx="12" cy="12" r="3.4" fill="#0b0b0b"></circle></svg></button>
+<button class="ic" aria-label="Browser" style="background: #8e9196"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#0b0b0b" stroke-width="2.2"></circle><path d="M12 3.5v17" stroke="#FF4B1F" stroke-width="2.2"></path></svg></button>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wallpaper":{"editor":"enum","options":["Horizon","Noir","Paper","Signal","Bauhaus","Comic"],"default":"Bauhaus","section":"Scene"},"$preview":{"width":412,"height":892}}'>
+class Component extends DCLogic {
+  componentDidMount() { this._t = setInterval(() => this.forceUpdate(), 1000); }
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() {
+    const walls = { Horizon: 'wp-hz', Noir: 'wp-nr', Paper: 'wp-pa', Signal: 'wp-sg', Bauhaus: 'wp-ba', Comic: 'wp-cm' };
+    const now = new Date();
+    const h = now.getHours(), m = now.getMinutes(), sec = now.getSeconds();
+    const pad = (n) => String(n).padStart(2, '0');
+    const d = now.getDate();
+    const suffix = (d % 10 === 1 && d !== 11) ? 'st' : (d % 10 === 2 && d !== 12) ? 'nd' : (d % 10 === 3 && d !== 13) ? 'rd' : 'th';
+    const dows = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    return {
+      wallClass: walls[this.props.wallpaper ?? 'Bauhaus'] || 'wp-ba',
+      dow: dows[now.getDay()],
+      dayOrd: d + suffix,
+      hh12: pad(h % 12 || 12),
+      mm: pad(m),
+      ampm: h < 12 ? 'AM' : 'PM',
+      ampmLower: h < 12 ? 'am' : 'pm',
+      dm: d + '/' + (now.getMonth() + 1),
+      dots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      hDeg: (h % 12) * 30 + m * 0.5,
+      mDeg: m * 6 + sec * 0.1,
+      sDeg: sec * 6
+    };
+  }
+}
+</script>
+</body>
+</html>

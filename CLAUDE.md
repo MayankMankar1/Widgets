@@ -1,12 +1,35 @@
 # CLAUDE.md
 
-Guidance for Claude Code working in this repository. `README.md` is the full blueprint (product, architecture, database, widget inventory). Read the relevant README section before changing an area, and update the README when a decision or structure changes.
+Guidance for Claude Code (or any AI assistant) working in this repository. `README.md` is the full blueprint (product, architecture, database, widget inventory). Read the relevant README section before changing an area, and update the README when a decision or structure changes.
+
+## Start here (new session, new account or new assistant)
+
+1. Read `docs/PROGRESS.md` (what's done, what's next) and `docs/DECISIONS.md` (why, and the owner's taste). Don't reverse a decision listed there without asking.
+2. Skim this file's rules, then the README section for the area you'll touch.
+3. Check the tree builds before changing anything: `./gradlew assembleDebug test lint` (expect 10 tests passing, lint 0 errors and 3 known warnings). Machine setup and quirks: `docs/SETUP.md`.
+4. When you finish a piece of work, update `docs/PROGRESS.md` (Now / History / Next) in the same change.
 
 ## Project in one paragraph
 
-100Widgets is a native Android app (Kotlin, Jetpack Compose for the app, Jetpack Glance for widgets) that offers themed home-screen widgets and wallpapers. The visual spec for every widget is the HTML/CSS design canvas linked in README §3; widgets are rebuilt natively from it, never embedded as HTML.
+100Widgets is a native Android app (Kotlin, Jetpack Compose for the app, Jetpack Glance for widgets) that offers themed home-screen widgets and wallpapers. It sells **scenes**: a wallpaper plus widgets that belong together, set up in a couple of minutes. The visual spec for every widget is the HTML/CSS design canvas: a copy is in `design/canvas/` (guide in `design/README.md`), the live one is linked in README §3. Widgets are rebuilt natively from it, never embedded as HTML.
 
-**Status:** early development. 22 designs across 6 themes build, pass `test` and `lint`, and run on a real phone (README §2, "What exists in code today"). Next: the designs that need new storage or settings, and launcher checks on Pixel, Samsung and Xiaomi.
+**Status:** early development. 22 widget designs across 6 themes and 25 bundled wallpapers build, pass `test` and `lint`, and run on a real phone (Nothing A142P, Android 15). Details and the next steps: `docs/PROGRESS.md`.
+
+## The owner's taste (short version; full list in `docs/DECISIONS.md`)
+
+- **Premium, calm, minimal**, like Linear, Nothing OS, Apple, Raycast. Flat tonal surfaces, one accent (violet), Inter, generous spacing. No gradients or glassmorphism in the app UI, no neon, no parallax, no over-animation, no generic Material look.
+- **Light and smooth.** "Heavy" or "rough" is a bug. Never decode images on the main thread in lists (`BundledImage`); judge smoothness on the Staging build, not Debug.
+- **Visually appealing beats strict theme matching** for wallpapers.
+- **Quiet feedback:** no haptics on tab switches; haptics only when an action completes.
+- **Don't bring back:** the orange accent, the old theme wallpapers (except Comic), sectioned/row wallpaper layouts, horizontal tab slides, tab-switch vibration.
+- When unsure about a pattern, follow what popular apps do (the owner shares reference screenshots); keep our own look.
+
+## How the owner likes to work
+
+- Short, plain answers with one clear recommendation and its reason. No long option surveys.
+- Show work on the real phone (USB or wireless adb). **Before driving the phone, check it isn't in use**: `adb shell dumpsys activity activities | grep topResumedActivity`. If another app is in front, don't take over; say so and let the owner check.
+- Mention costs: APK size, RAM and disk (the dev laptop has 14 GB RAM and a nearly full C:), and any paid service.
+- Ask before downloading anything, adding a dependency, or anything that leaves the machine (commits and pushes included, see below).
 
 ## Working agreement
 
@@ -32,6 +55,8 @@ Run from the repo root. On Windows use `gradlew.bat` (or `./gradlew` from Git Ba
 ./gradlew installStaging   # release speed, debug key: judge smoothness here, not on debug
 ```
 
+On the dev laptop, build through the disk guard: `bash tools/dev/build-guarded.sh build.log assembleDebug test lint` (stops Gradle if C: runs out). Low-memory Gradle settings: `docs/SETUP.md`.
+
 Before saying a change is done, run `./gradlew test lint` for the touched modules. If you can't build (no SDK), say so plainly instead of claiming it works.
 
 ## Modules
@@ -48,6 +73,8 @@ app ──► widget:data ──► widget:engine ──► widget:designs ─�
 - `:core:data`, `:core:database`, `:core:model`: repositories, Room, plain models
 
 Versions live only in `gradle/libs.versions.toml`.
+
+Outside the Gradle modules: `design/` (canvas copy and source images), `docs/` (DECISIONS, PROGRESS, SETUP, ux-guide), `tools/wallpapers/` (wallpaper rendering and bundling), `tools/dev/` (build guard).
 
 ## Architecture rules
 
@@ -128,7 +155,7 @@ Versions live only in `gradle/libs.versions.toml`.
 
 ## Adding a widget design (checklist)
 
-1. Check the design's row in README §5 (status, size, notes). Add a row if it's new, and mark it **built** when done.
+1. Check the design's row in README §5 (status, size, notes) and its board in `design/canvas/` (exact sizes, colours, copy). Add a row if it's new, and mark it **built** when done.
 2. Add assets:
    - vector icons and backgrounds → `drawable/`
    - photo tiles and pre-rendered art → `drawable-nodpi/` (WebP, sized to the cell)
@@ -140,6 +167,7 @@ Versions live only in `gradle/libs.versions.toml`.
    - `needs`, `permissions` and `tier`
    - `addedIn` = the next versionCode
 5. Run `WidgetRegistryTest`. Check the in-app preview, then a real launcher at the smallest and largest supported size.
+6. Update `docs/PROGRESS.md` (the design list under **Now**).
 
 ## Adding wallpapers
 

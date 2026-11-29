@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paper home screen 1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wp-hz{background:#1b2130 url(/_blob/661e7ae1c6cf98b99bcccdf22ea2a06e) center/cover no-repeat}
+.wp-nr{background:#5b5b5b url(/_blob/2b7af2569392b9228f78152d3f5bb0c4) center/cover no-repeat}
+.wp-pa{background:#cfd0d5 url(/_blob/edac97ff2969dc651ff850810dea4046) center/cover no-repeat}
+.wp-sg{background:#dcdcd8 url(/_blob/b314ca916d65e6e6046081603620854e) center/cover no-repeat}
+.wp-ba{background:#3a424b url(/_blob/3a4139e82bd2636eeadd191bc7f43a24) center/cover no-repeat}
+.wp-cm{background:#e8dcc2 url(/_blob/364d6834f4300c5afad09b9f5e827b31) center/cover no-repeat}
+.blk{background:#0e0e10;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.wht{background:#fafafa;color:#0e0e10;box-shadow:0 8px 20px rgba(0,0,0,.10)}
+.pulse{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.55);opacity:.55}}
+button{font:inherit;color:inherit;border:0;padding:0;margin:0;cursor:pointer}
+button:focus-visible{outline:2px solid #3A9BFF;outline-offset:3px}
+</style>
+</helmet>
+<div class="{{wallClass}}" style="width: 412px; height: 892px; position: relative; overflow: hidden; font-family: Geist, Inter, system-ui, sans-serif; color: #0e0e10; -webkit-font-smoothing: antialiased">
+
+<div style="position: absolute; left: 22px; top: 64px; width: 368px; height: 656px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 16px">
+
+<section class="blk" aria-label="Analog clock" style="grid-column: 1 / span 2; grid-row: 1 / span 2; border-radius: 50%; position: relative">
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="12">
+<div style="position: absolute; left: 50%; top: 50%; width: 3px; height: 9px; margin: -4.5px 0 0 -1.5px; border-radius: 2px; background: #5d5d63; transform: rotate({{t.a}}deg) translateY(-72px)"></div>
+</sc-for>
+<div style="position: absolute; left: 50%; top: 50%; width: 9px; height: 46px; margin: -42px 0 0 -4.5px; border-radius: 5px; background: #fff; transform-origin: 50% 42px; transform: rotate({{hDeg}}deg)"></div>
+<div style="position: absolute; left: 50%; top: 50%; width: 7px; height: 70px; margin: -66px 0 0 -3.5px; border-radius: 4px; background: #fff; transform-origin: 50% 66px; transform: rotate({{mDeg}}deg)"></div>
+<div style="position: absolute; left: 50%; top: 50%; width: 4px; height: 24px; margin: -54px 0 0 -2px; border-radius: 2px; background: #FF3B30; transform-origin: 50% 54px; transform: rotate({{sDeg}}deg)"></div>
+<div style="position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 5px; background: #fff"></div>
+</section>
+
+<button aria-label="Brightness {{bright}} percent" onClick="{{cycleBright}}" style="grid-column: 3; grid-row: 1 / span 2; border-radius: 40px; overflow: hidden; position: relative; background: #0e0e10; box-shadow: 0 10px 24px rgba(0,0,0,.18)">
+<span style="position: absolute; left: 0; right: 0; top: 0; height: {{bright}}%; background: #fafafa; transition: height .3s; display: block"></span>
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0e0e10" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 27px; top: 24px"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6a3.8 3.8 0 1 0 0-7.6zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>
+</button>
+
+<button aria-label="Do not disturb" aria-pressed="{{moonPressed}}" onClick="{{toggleMoon}}" style="grid-column: 4; grid-row: 1; border-radius: 50%; background: {{moonBg}}; box-shadow: 0 10px 24px rgba(0,0,0,.16); display: flex; align-items: center; justify-content: center; transition: background .2s">
+<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z" fill="{{moonInk}}"></path></svg>
+</button>
+
+<section class="blk" aria-label="Signal strength: strong" style="grid-column: 4; grid-row: 2; border-radius: 50%; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="3.5" y="15" width="3" height="5" rx="1" fill="#fff"></rect><rect x="8.5" y="11.5" width="3" height="8.5" rx="1" fill="#fff"></rect><rect x="13.5" y="8" width="3" height="12" rx="1" fill="#fff"></rect><rect x="18.5" y="4.5" width="3" height="15.5" rx="1" fill="#4a4a50"></rect></svg>
+</section>
+
+<section class="blk" aria-label="Weather in Bengaluru" style="grid-column: 1 / span 4; grid-row: 3 / span 2; border-radius: 32px; padding: 18px 20px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg viewBox="0 0 64 56" width="62" height="54" aria-hidden="true" style="flex-shrink: 0"><circle cx="22" cy="20" r="12" fill="#FF9F0A"></circle><path d="M22 44h26a9.5 9.5 0 0 0 1.2-18.9A13.5 13.5 0 0 0 23.5 28 8 8 0 0 0 22 44z" fill="#f4f4f6"></path><path d="M28 48l-2 5M37 48l-2 5M46 48l-2 5" stroke="#3A9BFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<div>
+<div style="font-size: 30px; font-weight: 600; letter-spacing: -.8px; line-height: 1">24°C</div>
+<div style="font-size: 13px; color: #c7c7cc; margin-top: 5px">Partly cloudy, light rain · Bengaluru</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center">
+<sc-for list="{{forecast}}" as="f" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 5px">
+<span style="font-size: 9.5px; font-weight: 600; letter-spacing: .8px; color: #a1a1a6">{{f.day}}</span>
+<sc-if value="{{f.sun}}" hint-placeholder-val="{{false}}">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#FF9F0A"></circle></svg>
+</sc-if>
+<sc-if value="{{f.cloud}}" hint-placeholder-val="{{true}}">
+<svg viewBox="0 0 24 24" width="24" height="22" aria-hidden="true"><circle cx="8.5" cy="9" r="4.5" fill="#FF9F0A"></circle><path d="M8.5 19h9a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 9 13a3 3 0 0 0-.5 6z" fill="#f4f4f6"></path></svg>
+</sc-if>
+<sc-if value="{{f.rain}}" hint-placeholder-val="{{false}}">
+<svg viewBox="0 0 24 24" width="24" height="22" aria-hidden="true"><path d="M7.5 15h10a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 8 9a3 3 0 0 0-.5 6z" fill="#f4f4f6"></path><path d="M9.5 18l-1 2.5M13.5 18l-1 2.5M17 18l-1 2.5" stroke="#3A9BFF" stroke-width="1.6" stroke-linecap="round"></path></svg>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<button aria-label="Volume {{vol}} percent" onClick="{{cycleVol}}" style="grid-column: 1; grid-row: 5 / span 2; border-radius: 40px; overflow: hidden; position: relative; background: #0e0e10; box-shadow: 0 10px 24px rgba(0,0,0,.18)">
+<span style="position: absolute; left: 0; right: 0; top: 0; height: {{vol}}%; background: #fafafa; transition: height .3s; display: block"></span>
+<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="position: absolute; left: 27px; top: 24px"><path d="M9 17V5.5l9-1.8v11.3" fill="none" stroke="#0e0e10" stroke-width="2" stroke-linejoin="round"></path><circle cx="6.5" cy="17" r="2.6" fill="#0e0e10"></circle><circle cx="15.5" cy="15" r="2.6" fill="#0e0e10"></circle></svg>
+</button>
+
+<button class="wht" aria-label="Ringer" aria-pressed="{{bellPressed}}" onClick="{{toggleBell}}" style="grid-column: 2; grid-row: 5; border-radius: 50%; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z" fill="#0e0e10"></path><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="#0e0e10" stroke-width="2" stroke-linecap="round"></path><path d="M4 4l16 16" stroke="{{bellSlash}}" stroke-width="2.2" stroke-linecap="round"></path></svg>
+</button>
+
+<button class="blk" aria-label="Screen record" aria-pressed="{{recPressed}}" onClick="{{toggleRec}}" style="grid-column: 2; grid-row: 6; border-radius: 50%; display: flex; align-items: center; justify-content: center">
+<span style="width: 30px; height: 30px; border-radius: 15px; box-sizing: border-box; border: 2px solid #4a4a50; display: flex; align-items: center; justify-content: center">
+<span class="{{recClass}}" style="width: 13px; height: 13px; border-radius: 7px; background: #FF3B30; display: block"></span>
+</span>
+</button>
+
+<section class="blk" aria-label="Battery {{batt}} percent" style="grid-column: 3 / span 2; grid-row: 5 / span 2; border-radius: 32px; padding: 18px 16px 16px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between">
+<div style="text-align: center">
+<div style="font-size: 9.5px; font-weight: 600; letter-spacing: 1.2px; color: #a1a1a6">{{battLabel}}</div>
+<div style="font-size: 32px; font-weight: 600; letter-spacing: -.8px; margin-top: 4px; font-variant-numeric: tabular-nums">{{batt}}%</div>
+</div>
+<div style="display: flex; gap: 5px; padding: 5px; border-radius: 12px; background: #1d1d20">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="5">
+<span style="width: 22px; height: 40px; border-radius: 6px; background: {{c.bg}}; display: block"></span>
+</sc-for>
+</div>
+</section>
+
+<button aria-label="Power" role="switch" aria-checked="{{powerChecked}}" onClick="{{togglePower}}" style="grid-column: 1 / span 2; grid-row: 7; border-radius: 40px; position: relative; background: #0e0e10; box-shadow: 0 10px 24px rgba(0,0,0,.18)">
+<span aria-hidden="true" style="position: absolute; left: 22px; top: 31px; font-size: 14px; font-weight: 600; color: #6e6e73">OFF</span>
+<span aria-hidden="true" style="position: absolute; right: 26px; top: 31px; font-size: 14px; font-weight: 600; color: #6e6e73">ON</span>
+<span aria-hidden="true" style="position: absolute; top: 9px; left: {{knobLeft}}px; width: 86px; height: 62px; border-radius: 31px; background: #fafafa; color: #0e0e10; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: left .25s">{{powerWord}}</span>
+</button>
+
+<button aria-label="Sleep mode" aria-pressed="{{sleepPressed}}" onClick="{{toggleSleep}}" style="grid-column: 3 / span 2; grid-row: 7; border-radius: 40px; background: {{sleepBg}}; color: {{sleepInk}}; box-shadow: 0 10px 24px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center; gap: 12px; transition: background .2s">
+<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2.5 18.5V7M2.5 15h19v3.5M21.5 15v-3a2.5 2.5 0 0 0-2.5-2.5h-7.5V15" fill="none" stroke="{{sleepInk}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="7" cy="11.5" r="2.2" fill="{{sleepInk}}"></circle></svg>
+<span style="font-size: 15px; font-weight: 600">Sleep Mode</span>
+</button>
+
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 740px; display: flex; justify-content: center; gap: 7px">
+<div style="width: 6px; height: 6px; border-radius: 3px; background: #0e0e10"></div>
+<div style="width: 6px; height: 6px; border-radius: 3px; background: rgba(14,14,16,.25)"></div>
+</div>
+
+<nav aria-label="Dock" style="position: absolute; left: 22px; top: 768px; width: 368px; height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; box-sizing: border-box">
+<button class="blk" aria-label="Phone" style="width: 60px; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5.5 3.8h3l1.8 4.7-2.3 1.5a11.5 11.5 0 0 0 6 6l1.5-2.3 4.7 1.8v3a2 2 0 0 1-2.1 2A16.4 16.4 0 0 1 3.5 5.9a2 2 0 0 1 2-2.1z" fill="#fff"></path></svg></button>
+<button class="blk" aria-label="Messages" style="width: 60px; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.6C4.5 14.6 3.5 12.9 3.5 11 3.5 7.1 7.3 4 12 4z" fill="#fff"></path></svg></button>
+<button class="blk" aria-label="Camera" style="width: 60px; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="14" rx="4" stroke="#fff" stroke-width="2"></rect><circle cx="12" cy="12.5" r="3.6" stroke="#fff" stroke-width="2"></circle></svg></button>
+<button class="wht" aria-label="Browser" style="width: 60px; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0e0e10" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"></path></svg></button>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wallpaper":{"editor":"enum","options":["Horizon","Noir","Paper","Signal","Bauhaus","Comic"],"default":"Paper","section":"Scene"},"$preview":{"width":412,"height":892}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { b: 0, v: 1, moon: false, bell: true, rec: false, power: false, sleep: false, level: null, charging: true };
+  }
+  componentDidMount() {
+    this._t = setInterval(() => this.forceUpdate(), 1000);
+    try {
+      if (navigator.getBattery) navigator.getBattery().then((bt) => {
+        const upd = () => this.setState({ level: Math.round(bt.level * 100), charging: bt.charging });
+        upd();
+        bt.addEventListener('levelchange', upd);
+        bt.addEventListener('chargingchange', upd);
+      }).catch(() => {});
+    } catch (e) {}
+  }
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() {
+    const walls = { Horizon: 'wp-hz', Noir: 'wp-nr', Paper: 'wp-pa', Signal: 'wp-sg', Bauhaus: 'wp-ba', Comic: 'wp-cm' };
+    const s = this.state;
+    const now = new Date();
+    const h = now.getHours(), m = now.getMinutes(), sec = now.getSeconds();
+    const levels = [45, 65, 85, 30];
+    const vols = [35, 55, 75, 90];
+    const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    const kinds = ['cloud', 'rain', 'rain', 'cloud', 'sun'];
+    const forecast = kinds.map((k, i) => ({ day: days[(now.getDay() + i) % 7], sun: k === 'sun', cloud: k === 'cloud', rain: k === 'rain' }));
+    const ticks = [];
+    for (let i = 0; i < 12; i++) ticks.push({ a: i * 30 });
+    const batt = s.level == null ? 25 : s.level;
+    const filled = Math.max(1, Math.round(batt / 20));
+    const cells = [0, 1, 2, 3, 4].map((i) => ({ bg: i < filled ? '#37E07F' : '#3a3a3e' }));
+    return {
+      wallClass: walls[this.props.wallpaper ?? 'Paper'] || 'wp-pa',
+      ticks: ticks,
+      hDeg: (h % 12) * 30 + m * 0.5,
+      mDeg: m * 6 + sec * 0.1,
+      sDeg: sec * 6,
+      bright: levels[s.b % levels.length],
+      cycleBright: () => this.setState({ b: s.b + 1 }),
+      vol: vols[s.v % vols.length],
+      cycleVol: () => this.setState({ v: s.v + 1 }),
+      moonPressed: s.moon ? 'true' : 'false',
+      moonBg: s.moon ? '#fafafa' : '#0e0e10',
+      moonInk: s.moon ? '#0e0e10' : '#fafafa',
+      toggleMoon: () => this.setState({ moon: !s.moon }),
+      bellPressed: s.bell ? 'true' : 'false',
+      bellSlash: s.bell ? 'transparent' : '#FF3B30',
+      toggleBell: () => this.setState({ bell: !s.bell }),
+      recPressed: s.rec ? 'true' : 'false',
+      recClass: s.rec ? 'pulse' : '',
+      toggleRec: () => this.setState({ rec: !s.rec }),
+      forecast: forecast,
+      batt: batt,
+      battLabel: s.charging ? 'CHARGING…' : 'BATTERY',
+      cells: cells,
+      powerChecked: s.power ? 'true' : 'false',
+      knobLeft: s.power ? 80 : 10,
+      powerWord: s.power ? 'ON' : 'OFF',
+      togglePower: () => this.setState({ power: !s.power }),
+      sleepPressed: s.sleep ? 'true' : 'false',
+      sleepBg: s.sleep ? '#fafafa' : '#0e0e10',
+      sleepInk: s.sleep ? '#0e0e10' : '#fafafa',
+      toggleSleep: () => this.setState({ sleep: !s.sleep })
+    };
+  }
+}
+</script>
+</body>
+</html>

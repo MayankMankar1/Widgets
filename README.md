@@ -2,12 +2,53 @@
 
 A themed home-screen widget and wallpaper app for Android. Users pick a theme, set its matching wallpaper, and drop its widgets onto the home screen.
 
-> **Status: early development.** 22 designs across 6 themes **build, pass unit tests and lint, and run on a real phone** (Nothing A142P, Android 15, checked 2026-11-01). See [What exists in code today](#what-exists-in-code-today). The rest of this README describes the target design. Update it whenever a decision changes or code lands. Last updated: 2026-11-01.
+> **Status: early development.** 22 widget designs across 6 themes and a 25-wallpaper library **build, pass unit tests and lint, and run on a real phone** (Nothing A142P, Android 15). See [What exists in code today](#what-exists-in-code-today) and [`docs/PROGRESS.md`](docs/PROGRESS.md). The rest of this README is the full blueprint, including parts not built yet. Update it whenever a decision changes or code lands. Last updated: 2026-11-30.
+
+---
+
+## Start here
+
+New to the project (another account, another AI, or you months from now)? Read in this order:
+
+| # | Read | For |
+|---|---|---|
+| 1 | This page, sections 1–2 | What the app is and what v1 includes |
+| 2 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | **Why** things are the way they are, and the owner's taste and working style. Read before changing direction |
+| 3 | [`docs/PROGRESS.md`](docs/PROGRESS.md) | What's done, what's next, known quirks |
+| 4 | [`docs/SETUP.md`](docs/SETUP.md) | Tools, first build, phone and emulator, low-memory tricks |
+| 5 | [`CLAUDE.md`](CLAUDE.md) | Rules for code changes (widgets, data, permissions, conventions). AI assistants load it automatically |
+| 6 | [`docs/ux-guide.md`](docs/ux-guide.md) | App look and motion: colours, type, spacing, components, animation |
+| 7 | [`design/`](design/README.md) | The design canvas (visual spec for every widget) and its source images |
+| 8 | [`tools/wallpapers/README.md`](tools/wallpapers/README.md) | How the bundled wallpapers are rendered and packed |
+
+Quick start (Windows, Git Bash; details in `docs/SETUP.md`):
+
+```bash
+git clone https://github.com/MayankMankar1/Widgets.git 100Widgets && cd 100Widgets
+export JAVA_HOME="E:/Android/jbr"        # Android Studio's JDK, if you have no other
+./gradlew assembleDebug test lint        # expect: 10 tests pass, lint 0 errors, 3 known warnings
+./gradlew installStaging                 # release-speed build on a connected phone
+```
+
+### Repository map
+
+```
+app/              Compose app: tabs, design detail, wallpapers, settings, ConfigureActivity
+widget/designs/   Every widget design (Glance), one folder per theme, fonts, widget art
+widget/engine/    HundredWidget, 6 size receivers, pinning, WidgetUpdater
+widget/data/      Data collectors, refresh worker and scheduler
+core/             model (plain Kotlin), data (repositories), database (Room)
+design/           Design canvas copy (the widget spec) and its source images
+docs/             DECISIONS, PROGRESS, SETUP, ux-guide
+tools/wallpapers/ Blender render + bundling scripts for the wallpaper library
+tools/dev/        build-guarded.sh (Gradle with a low-disk guard)
+```
 
 ---
 
 ## Contents
 
+0. [Start here](#start-here)
 1. [The idea](#1-the-idea)
 2. [Decisions so far (v1 scope)](#2-decisions-so-far-v1-scope)
 3. [Source material](#3-source-material)
@@ -62,11 +103,11 @@ A themed home-screen widget and wallpaper app for Android. Users pick a theme, s
 
 | Area | Done | Not yet |
 |---|---|---|
-| Build | 7 Gradle modules, version catalog (`gradle/libs.versions.toml`, October 2026 stable versions), Gradle wrapper, Hilt, KSP, Room schema export. `assembleDebug`, `test` and `lint` pass (lint's only warning: targetSdk 36 is not the newest, see §20) | `build-logic/` convention plugins, CI, a run on a real phone |
+| Build | 7 Gradle modules, version catalog (`gradle/libs.versions.toml`, October 2026 stable versions), Gradle wrapper, Hilt, KSP, Room schema export. Debug, release and `staging` build types; R8 release build works. `assembleDebug`, `test` and `lint` pass (3 known lint warnings: targetSdk 36 not newest, AGP 9.5.0 available) | `build-logic/` convention plugins, CI |
 | Widget engine | `HundredWidget` (one GlanceAppWidget for all sizes), 6 size receivers + widget info XML, `WidgetPinner` + `PinResultReceiver`, `WidgetUpdater` (refresh by data source, reconcile), error and "tap to choose" layouts | Responsive sizes (uses `SizeMode.Single`), generated picker previews |
 | Designs (22) | Horizon 1, Noir 2, Paper 4, Signal 6, Bauhaus 1, Comic 8 (rows marked **built** in §5); real theme fonts; pre-rendered Comic art | About 50 more v1 designs. Next batch needs new storage or a settings screen: to-dos, mood, water, countdown, time zone, alarm, daily strip, signal strength, battery saver. A midnight `DATE` refresh job (date-derived text updates on the next widget redraw today) |
 | Data | Room `widget_instances` + `favorites`, settings DataStore, `DeviceSnapshot` store, battery collector, `RefreshWorker`, `WidgetRefreshCoordinator` | Calendar, steps, alarm and DND collectors; to-do/habit/mood tables |
-| App | Four tabs (Home with a snapping scenes carousel, Widgets catalogue with live previews on wallpaper backdrops, Wallpapers with 25 bundled wallpapers (Glass, Landscapes, Clay, Clay Night and the Comic scene) in one two-column grid and a full-screen preview, Settings grouped into Appearance, Widgets, Help and About), design detail with an add-widget sheet, design chooser (`ConfigureActivity`). Motion system, shared-element transitions, haptics and reduced-motion support (`app/ui/motion`). Design system (Inter type scale, spacing, radius and colour tokens in `app/ui/theme/Theme.kt`) with Light, Dark and System modes chosen in Settings (rules in [`docs/ux-guide.md`](docs/ux-guide.md)) | Apply-scene checklist, online wallpaper catalogue, permissions screens, Firebase |
+| App | Four tabs (Home with a snapping scenes carousel, Widgets catalogue with live previews on wallpaper backdrops, Wallpapers with 25 bundled wallpapers (Glass, Landscapes, Clay, Clay Night and the Comic scene) in one two-column grid and a full-screen preview, Settings grouped into Appearance, Widgets, Help and About), design detail with an add-widget sheet, design chooser (`ConfigureActivity`). Floating pill tab bar, tabs that rise into place, motion system, shared-element transitions, haptics and reduced-motion support (`app/ui/motion`). Bundled images decode off the main thread (`BundledImage`); each widget theme is shown on one of the app's wallpapers (`ThemeInfo`). Design system (Inter type scale, spacing, radius and colour tokens in `app/ui/theme/Theme.kt`) with Light, Dark and System modes chosen in Settings (rules in [`docs/ux-guide.md`](docs/ux-guide.md)) | Apply-scene checklist, online wallpaper catalogue, permissions screens, Firebase |
 | Tests | `InstanceConfigTest`, `WidgetRegistryTest`, `EngineContractTest` (10 tests, all passing) | Glance, Room migration, screenshot tests |
 
 ---
@@ -75,9 +116,9 @@ A themed home-screen widget and wallpaper app for Android. Users pick a theme, s
 
 | Source | What it holds | Where |
 |---|---|---|
-| Design canvas "Widget Scenes v2" | 16 interactive home-screen boards (412×892), 6 themes, 100 widget designs as HTML/CSS. **This is the visual spec** for every widget. | https://claude.ai/artifact/Wh2Ta3aPcmEG3qVz6RXio8 |
-| `widget-scenes-wallpapers.zip` | 6 theme wallpapers + 9 photo tiles used inside widgets | Kept outside the repo for now (see table below) |
-| Inspiration video | Screen recording of an existing glass-widgets app | Kept outside the repo |
+| Design canvas "Widget Scenes v2" | 16 interactive home-screen boards (412×892), 6 themes, 100 widget designs as HTML/CSS. **This is the visual spec** for every widget. | Live (view by link): https://claude.ai/artifact/Wh2Ta3aPcmEG3qVz6RXio8. Source copy in [`design/canvas/`](design/README.md) |
+| `widget-scenes-wallpapers.zip` | 6 theme wallpapers + 9 photo tiles used inside widgets | Unpacked in [`design/source-assets/`](design/source-assets/) |
+| Inspiration video | Screen recording of an existing glass-widgets app | Kept outside the repo (someone else's app; reference only) |
 
 ### Assets in the zip
 
@@ -474,13 +515,14 @@ Current Gradle modules:
 │   └── src/main/kotlin/com/hundredwidgets/app/
 │       ├── HundredWidgetsApp.kt      # @HiltAndroidApp; starts WidgetRefreshCoordinator
 │       ├── MainActivity.kt
-│       ├── navigation/               # Routes.kt (type-safe routes), AppRoot.kt (bottom bar + NavHost)
+│       ├── navigation/               # Routes.kt (type-safe routes), AppRoot.kt (NavHost + transitions), TabBar.kt
 │       ├── configure/                # ConfigureActivity: design chooser for one placed widget
 │       ├── wallpaper/                # WallpaperApplier (WallpaperManager)
 │       └── ui/
 │           ├── theme/                # Material 3 theme: light/dark tokens, Inter type, spacing
-│           ├── components/           # WidgetPreview (real RemoteViews), titles, cards
-│           ├── home/ widgets/ wallpapers/ settings/   # one screen + ViewModel each
+│           ├── components/           # WidgetPreview (real RemoteViews), BundledImage, DesignBackdrop, controls, cards
+│           ├── motion/               # Motion.kt tokens, pressable, enterOnce, shimmer, shared heroes
+│           ├── home/ widgets/ wallpapers/ settings/   # one screen + ViewModel each (wallpapers/ has WallpaperCatalog)
 │           └── ThemeInfo.kt          # Theme → backdrop image (wpb_*) + tagline
 ├── core/
 │   ├── model/                        # :core:model (pure Kotlin): Theme, CellSize, DesignId, DataSource,
@@ -490,13 +532,17 @@ Current Gradle modules:
 ├── widget/
 │   ├── designs/                      # :widget:designs: WidgetDesign, WidgetRegistry, Glance designs
 │   │   └── src/main/
-│   │       ├── kotlin/…/designs/{common,horizon,noir,bauhaus,comic}/
-│   │       └── res/{layout,layout-v31,drawable,values}/   # TextClock/AnalogClock XML, backgrounds, clock hands
+│   │       ├── kotlin/…/designs/{common,horizon,noir,paper,signal,bauhaus,comic}/
+│   │       └── res/{layout,layout-v31,drawable,drawable-nodpi,font,values}/   # clock XML, art, fonts
 │   ├── engine/                       # :widget:engine: HundredWidget, size receivers, pinning, WidgetUpdater,
 │   │                                 #   widget info XML (res/xml) and receiver manifest entries
 │   └── data/                         # :widget:data: collectors, RefreshWorker, RefreshScheduler, WidgetRefreshCoordinator
 ├── gradle/libs.versions.toml         # every dependency version
 ├── gradle/wrapper/                   # Gradle wrapper jar + properties (Gradle 9.8.2)
+├── design/                           # canvas copy (widget spec) + source images; see design/README.md
+├── docs/                             # DECISIONS, PROGRESS, SETUP, ux-guide
+├── tools/wallpapers/                 # Blender renders → bundled wallpapers (render.py, build.py, bundle.py)
+├── tools/dev/                        # build-guarded.sh
 ├── gradlew, gradlew.bat
 ├── README.md
 └── CLAUDE.md
@@ -514,7 +560,6 @@ Planned as the app grows:
 - `core/designsystem`, `core/network` (wallpaper catalogue), `core/analytics`
 - `build-logic/` convention plugins
 - `tools/wallpaper-pipeline/` (upload to R2). `tools/wallpapers/` already renders and bundles the starter set
-- bundled fonts in `widget/designs/src/main/res/font/` and photo tiles in `drawable-nodpi/`
 
 ### Key classes
 
@@ -1115,6 +1160,7 @@ Android Studio stays the full IDE (Compose previews, debugger). VS Code is a lig
 ### Build types
 - **debug:** `applicationIdSuffix ".debug"` so it installs next to the release app. Firebase debug app. Analytics off.
 - **release:** R8 minify + resource shrinking, Crashlytics mapping upload, signed with the upload key.
+- **staging:** the release build (R8, ~10 MB) signed with the debug key, `applicationIdSuffix ".staging"`. Install with `./gradlew installStaging` to judge smoothness; debug Compose builds are several times slower.
 
 **Signing:** keystore path and passwords come from `local.properties` or environment variables. **Never commit keystores or passwords.** Use Play App Signing (Google holds the app signing key; we hold the upload key).
 
@@ -1158,23 +1204,23 @@ Android Studio stays the full IDE (Compose previews, debugger). VS Code is a lig
 - [x] Project with 6 size receivers and 5 starter designs: `horizon.clock_quote` (glass + TextClock), `noir.condensed_clock` (condensed font), `noir.battery` (battery data), `bauhaus.white_disc` (custom AnalogClock), `comic.calendar_page` (date TextClocks).
 - [x] Compile and run it on a real phone; fix whatever the first build turns up (clock text in Columns/Rows needed a Box wrapper).
 - [ ] Verify bundled fonts in TextClock on Pixel, Samsung and Xiaomi launchers (Nothing launcher confirmed).
-- [ ] Verify `requestPinAppWidget` flow + callback on the same phones.
-- [ ] Decide the glass recipe that looks closest to the canvas.
+- [ ] Verify `requestPinAppWidget` flow + callback on the same phones (works on Nothing).
+- [x] Decide the glass recipe that looks closest to the canvas (translucent fill + 1 dp light border).
 
 **Phase 1: Foundation**
-- [ ] Modules, Hilt, Room, DataStore, navigation with four tabs.
-- [ ] Registry, 6 size receivers, pinning, configure activity, `WidgetUpdater`.
-- [ ] Battery collector + periodic worker.
-- [ ] Widgets tab: catalogue, filters, design detail, add flow.
+- [x] Modules, Hilt, Room, DataStore, navigation with four tabs.
+- [x] Registry, 6 size receivers, pinning, configure activity, `WidgetUpdater`.
+- [x] Battery collector + periodic worker.
+- [x] Widgets tab: catalogue, filters, design detail, add flow.
 
 **Phase 2: Content**
-- [ ] Horizon and Noir designs, then Bauhaus and Comic.
+- [ ] Horizon and Noir designs, then Bauhaus and Comic (22 of the v1 designs built; next batch in `docs/PROGRESS.md`).
 - [ ] Calendar, steps, usage, alarm, DND collectors; permission rationale screens.
-- [ ] Wallpapers: R2 bucket, pipeline script, catalogue sync, grid, preview, apply.
-- [ ] Home: scenes carousel + apply-scene checklist.
+- [x] Wallpapers: bundled library (25), grid, preview, apply. Online part (R2 bucket, pipeline, catalogue sync) still to do.
+- [ ] Home: scenes carousel (done) + apply-scene checklist.
 
 **Phase 3: Launch**
-- [ ] Settings, battery help, What's new.
+- [ ] Settings (done), battery help (done), What's new.
 - [ ] Firebase (Crashlytics, Analytics, Remote Config).
 - [ ] Store listing, privacy policy, Data safety, 14-day closed test, production release.
 

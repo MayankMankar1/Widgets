@@ -1,0 +1,68 @@
+# Progress log
+
+Where the project stands and what comes next. Update the **Now** and **Next** sections in the
+same change as the work. Last updated: 2026-11-30.
+
+## Now (as of commit after `9a358f4`)
+
+- **Builds:** `assembleDebug`, `assembleStaging`, `test` (10 tests) and `lint` pass. Lint shows 3
+  known warnings (targetSdk 36 not newest; AGP 9.5.0 available ×2).
+- **Runs on:** Nothing Phone A142P (Android 15) and the `Medium_Phone_API_37.0` emulator.
+- **Widgets:** 22 designs across 6 themes, all on the 6 size receivers:
+  - Horizon: `clock_quote`
+  - Noir: `battery`, `condensed_clock`
+  - Paper: `analog`, `battery`, `compass`, `volume`
+  - Signal: `analog`, `compass`, `date`, `dot_clock`, `location`, `torch`
+  - Bauhaus: `white_disc`
+  - Comic: `battery`, `bubble_clock`, `calendar_page`, `city_panel`, `masthead`, `search`,
+    `sound_effect`, `to_be_continued`
+- **App:** four tabs (Home, Widgets, Wallpapers, Settings) under a floating pill tab bar; design
+  detail page with add-widget sheet; design chooser for the system picker; Light/Dark/System
+  theme; violet accent; tabs rise in on switch; images load off the main thread.
+- **Wallpapers:** 25 in one grid: Glass ×6, Clay ×6, Clay Night ×6 (Blender renders), Landscapes ×6
+  (owner's AI images), Comic ×1. About 7.3 MB including thumbnails and theme backdrops.
+- **Not verified on the phone yet:** the 2026-11-03 round (floating tab bar, violet accent,
+  rising tab transition, new Home images, wallpaper grid). It was seen on the emulator only.
+
+## History
+
+| Date | Commit | What landed |
+|---|---|---|
+| 2026-10-26 | `e39d11b` | Foundation: 7 Gradle modules, Hilt, Room, DataStore, `HundredWidget` + 6 size receivers, pinning, `WidgetUpdater`, battery collector + worker, four-tab app, 5 starter designs. First run on the phone found that clock views need a Box wrapper |
+| 2026-11-01 | `9489d39` | Motion system (`Motion.kt`, shared-element heroes, `pressable`, `enterOnce`, shimmer), theme fonts in widgets via `WidgetFont`, Paper and Signal themes, 17 new designs (22 total), UX guide |
+| 2026-11-02 | `1e49e8f` | Redesign: design tokens, Inter, Light/Dark/System setting, regrouped Settings with segmented controls, directional tab transitions, carousel without parallax |
+| 2026-11-03 | `b63ca4a` | Wallpaper library: Blender render pipeline (`tools/wallpapers`), 18 renders + 6 landscapes, thumbnails, collections |
+| 2026-11-03 | `9a358f4` | Smoother app: one-grid Wallpapers tab, `BundledImage` async loading, floating tab bar, rising tab transitions, violet accent, new theme backdrops, Staging build type, no tab-switch haptic, fixed "Both" button |
+| 2026-11-30 | (this commit) | Handoff: `design/` (canvas copy + source images), `docs/SETUP.md`, `docs/DECISIONS.md`, this log, `tools/dev/build-guarded.sh`, README and CLAUDE.md "start here" sections |
+
+## Next
+
+Roughly in priority order. Items marked **(ask)** need the owner's decision first.
+
+1. **Check the 2026-11-03 round on the phone** with the Staging build: tab bar, transitions,
+   Home images, wallpaper grid, light and dark.
+2. **Next batch of ~10 designs.** They need new storage (Room tables) or per-widget settings:
+   Comic alarm, daily strip, to-do bubble, mood; Paper to-do, water; Signal time zone, countdown,
+   battery mode. Follow the checklist in CLAUDE.md and the boards in `design/canvas/`.
+3. **Midnight `DATE` refresh.** Date-derived static text only updates on the next redraw today; a
+   daily job (WorkManager, not an exact alarm) should refresh designs that `need` the date.
+4. **Launcher checks** on Pixel, Samsung and Xiaomi: bundled fonts in TextClock, the
+   `requestPinAppWidget` flow and callback.
+5. **Home: apply-scene checklist** (set wallpaper → add each widget, with progress).
+6. **Landscapes at full resolution:** re-export the owner's 6 images at 1440×3200 and confirm the
+   AI tool's licence allows commercial use **(ask)**. Re-roll sparse Clay layouts (Clay 5) if
+   wanted.
+7. **More wallpaper collections** (ideas: sunlit architecture, dark stone slabs, glossy pastel
+   blobs). Past ~10 MB bundled, build the online catalogue on R2 (README §13) **(ask:** needs
+   `INTERNET`, an image-loading library, a domain**)**.
+8. **Housekeeping (ask):** `.gitattributes` to stop the LF→CRLF warnings; AGP 9.5.0 update;
+   targetSdk 37 (test on the phone first).
+9. **Before release:** application ID, Firebase, privacy policy, Play account, 14-day closed
+   test with 12 testers, store listing (README §18).
+
+## Known quirks
+
+- Git prints "LF will be replaced by CRLF" warnings on commit. Harmless; `.gitattributes` would
+  silence them.
+- The emulator window can open off-screen at 125 % display scaling (fix in `docs/SETUP.md`).
+- Gradle on the dev laptop needs the low-memory settings and the disk guard (`docs/SETUP.md`).

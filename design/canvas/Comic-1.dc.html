@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comic home screen 1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wp-hz{background:#1b2130 url(/_blob/661e7ae1c6cf98b99bcccdf22ea2a06e) center/cover no-repeat}
+.wp-nr{background:#5b5b5b url(/_blob/2b7af2569392b9228f78152d3f5bb0c4) center/cover no-repeat}
+.wp-pa{background:#cfd0d5 url(/_blob/edac97ff2969dc651ff850810dea4046) center/cover no-repeat}
+.wp-sg{background:#dcdcd8 url(/_blob/b314ca916d65e6e6046081603620854e) center/cover no-repeat}
+.wp-ba{background:#3a424b url(/_blob/3a4139e82bd2636eeadd191bc7f43a24) center/cover no-repeat}
+.wp-cm{background:#e8dcc2 url(/_blob/364d6834f4300c5afad09b9f5e827b31) center/cover no-repeat}
+.ph-city{background:#b3202a url(/_blob/bedd40a7c13168e8861de71e9ddcca67) center/cover no-repeat}
+.pan{border:3px solid #171311;border-radius:18px;box-shadow:4px 4px 0 #171311;box-sizing:border-box;position:relative;overflow:hidden}
+.tone{background-color:#f3e7cb;background-image:radial-gradient(rgba(179,32,42,.16) 1.4px,transparent 1.9px);background-size:7px 7px}
+.bang{font-family:Bangers,'Comic Neue',sans-serif;font-weight:400;letter-spacing:1px}
+.ink{font-family:'Comic Neue',sans-serif;font-weight:700;text-transform:uppercase}
+.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.pop2{animation:pop2 .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.5) rotate(-20deg)}to{transform:scale(1) rotate(-8deg)}}
+@keyframes pop2{from{transform:scale(.5) rotate(4deg)}to{transform:scale(1) rotate(-8deg)}}
+button{font:inherit;color:inherit;border:0;padding:0;margin:0;cursor:pointer;text-align:left;background:none}
+button:focus-visible{outline:3px solid #B3202A;outline-offset:3px}
+</style>
+</helmet>
+<div class="{{wallClass}}" style="width: 412px; height: 892px; position: relative; overflow: hidden; font-family: 'Comic Neue', sans-serif; color: #171311; -webkit-font-smoothing: antialiased">
+
+<div style="position: absolute; left: 22px; top: 64px; width: 368px; height: 656px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 16px">
+
+<section class="pan" aria-label="The Daily Issue, number {{issue}}" style="grid-column: 1 / span 4; grid-row: 1; background-color: #A51E22; background-image: radial-gradient(rgba(23,19,17,.25) 1.3px, transparent 1.8px); background-size: 7px 7px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 18px">
+<div class="bang" style="font-size: 35px; line-height: 1; color: #f6ebd0; text-shadow: 2px 2px 0 #171311; white-space: nowrap">THE DAILY ISSUE</div>
+<div style="width: 54px; height: 54px; border-radius: 27px; background: #f6ebd0; border: 3px solid #171311; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(8deg)">
+<span class="ink" style="font-size: 8px; line-height: 1">No.</span>
+<span class="bang" style="font-size: 20px; line-height: 1">{{issue}}</span>
+</div>
+</section>
+
+<section class="pan ph-city" aria-label="City at night panel" style="grid-column: 1 / span 2; grid-row: 2 / span 2">
+<div class="ink" style="position: absolute; left: 8px; top: 8px; right: 30px; background: #f6ebd0; border: 2px solid #171311; padding: 4px 7px; font-size: 10.5px; line-height: 1.25">Meanwhile, at {{timeText}}…</div>
+</section>
+
+<button class="pan" aria-label="Sound effect {{sfx}}. Tap for another" onClick="{{nextSfx}}" style="grid-column: 3 / span 2; grid-row: 2 / span 2; background: #171311">
+<svg viewBox="0 0 176 176" width="170" height="170" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<polygon points="84.4,10.2 99.8,36.8 123.3,26.2 121.9,44.5 148.2,44.6 139.2,75.5 166.7,85.1 137.5,97.2 166.3,121.8 133.8,121.9 134.7,146.0 111.1,139.2 107.8,159.7 84.6,143.1 64.6,171.4 59.4,139.9 33.8,153.5 40.8,123.2 17.8,111.4 38.2,99.3 11.3,74.3 40.2,70.7 24.2,45.9 51.0,50.3 49.6,14.1 76.0,33.6" fill="#B3202A" stroke="#f6ebd0" stroke-width="3" stroke-linejoin="round"></polygon>
+<polygon points="85.4,33.1 97.0,50.2 111.9,34.7 120.9,57.9 137.4,59.1 127.2,75.4 144.1,79.9 134.8,93.3 147.2,116.4 120.6,115.1 131.2,135.6 107.9,131.9 97.9,145.9 87.2,134.9 74.1,146.1 69.4,125.8 41.0,135.6 53.3,113.6 28.4,107.9 41.8,92.5 28.0,82.6 48.1,74.1 37.4,59.3 63.2,58.7 54.5,36.9 75.9,47.9" fill="#f6ebd0"></polygon>
+</svg>
+<span class="bang {{popClass}}" aria-hidden="true" style="position: absolute; left: 0; right: 6px; top: 64px; text-align: center; font-size: 44px; line-height: 1; color: #B3202A; transform: rotate(-8deg); text-shadow: 2px 0 0 #171311, -2px 0 0 #171311, 0 2px 0 #171311, 0 -2px 0 #171311, 2px 2px 0 #171311, -2px -2px 0 #171311, 2px -2px 0 #171311, -2px 2px 0 #171311, 4px 4px 0 #171311; display: block">{{sfx}}</span>
+</button>
+
+<section class="pan tone" aria-label="Speech bubble clock" style="grid-column: 1 / span 2; grid-row: 4 / span 2">
+<svg viewBox="0 0 170 170" width="170" height="170" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<path d="M85 10C135 10 160 30 160 57C160 84 133 100 96 102L70 128L75 101C36 98 10 82 10 57C10 30 36 10 85 10Z" fill="#fff" stroke="#171311" stroke-width="3" stroke-linejoin="round"></path>
+</svg>
+<div class="bang" style="position: absolute; left: 10px; right: 10px; top: 28px; text-align: center; font-size: 48px; line-height: 1">{{time}}</div>
+<div class="ink" style="position: absolute; right: 10px; bottom: 10px; background: #B3202A; color: #f6ebd0; border: 2px solid #171311; padding: 3px 8px; font-size: 11px; transform: rotate(-2deg)">{{dateShort}}</div>
+</section>
+
+<section aria-label="Calendar page" style="grid-column: 3 / span 2; grid-row: 4 / span 2; position: relative">
+<svg viewBox="0 0 176 176" width="176" height="176" aria-hidden="true" style="position: absolute; left: 0; top: 0; overflow: visible">
+<path d="M18 4H158a14 14 0 0 1 14 14V156L160 166 148 156 136 168 124 157 112 167 100 156 88 168 76 157 64 167 52 156 40 168 28 157 16 167 4 156V18A14 14 0 0 1 18 4Z" fill="#171311" transform="translate(4 4)"></path>
+<path d="M18 4H158a14 14 0 0 1 14 14V156L160 166 148 156 136 168 124 157 112 167 100 156 88 168 76 157 64 167 52 156 40 168 28 157 16 167 4 156V18A14 14 0 0 1 18 4Z" fill="#fbf4e2" stroke="#171311" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M18 4H158a14 14 0 0 1 14 14V44H4V18A14 14 0 0 1 18 4Z" fill="#B3202A" stroke="#171311" stroke-width="3"></path>
+</svg>
+<div class="bang" style="position: absolute; left: 0; right: 0; top: 13px; text-align: center; font-size: 23px; color: #f6ebd0; text-shadow: 1.5px 1.5px 0 #171311">{{monthLong}}</div>
+<div class="bang" style="position: absolute; left: 0; right: 0; top: 50px; text-align: center; font-size: 74px; line-height: 1">{{dayNum}}</div>
+<div class="ink" style="position: absolute; left: 0; right: 0; top: 128px; text-align: center; font-size: 12.5px; letter-spacing: 1px">{{weekdayLong}}</div>
+</section>
+
+<section class="pan tone" aria-label="Weather in Kolkata: 28 degrees, sunny" style="grid-column: 1 / span 2; grid-row: 6; display: flex; align-items: center; gap: 8px; padding: 0 10px">
+<svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" style="flex-shrink: 0"><path d="M24 2l4 9-4-1-4 1zM24 46l-4-9 4 1 4-1zM2 24l9-4-1 4 1 4zM46 24l-9 4 1-4-1-4zM8.4 8.4l9.2 3.4-3.6 2.2-2.2 3.6zM39.6 39.6l-9.2-3.4 3.6-2.2 2.2-3.6zM39.6 8.4l-3.4 9.2-2.2-3.6-3.6-2.2zM8.4 39.6l3.4-9.2 2.2 3.6 3.6 2.2z" fill="#171311"></path><circle cx="24" cy="24" r="10.5" fill="#E8572A" stroke="#171311" stroke-width="2.6"></circle></svg>
+<div style="display: flex; flex-direction: column">
+<div class="bang" style="font-size: 36px; line-height: .95">28°</div>
+<div class="ink" style="font-size: 11px; color: #B3202A; line-height: 1.1; white-space: nowrap">Sunny! · Kolkata</div>
+</div>
+</section>
+
+<section class="pan" aria-label="Battery {{batt}} percent" style="grid-column: 3 / span 2; grid-row: 6; background: #171311; color: #f6ebd0; display: flex; align-items: center; gap: 10px; padding: 0 12px">
+<div style="display: flex; align-items: center; flex-shrink: 0">
+<div style="width: 58px; height: 30px; border: 3px solid #f6ebd0; border-radius: 6px; box-sizing: border-box; padding: 3px; display: flex; gap: 3px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="4">
+<span style="flex: 1; border-radius: 2px; background: {{c}}; display: block"></span>
+</sc-for>
+</div>
+<div style="width: 4px; height: 12px; background: #f6ebd0; border-radius: 0 2px 2px 0"></div>
+</div>
+<div>
+<div class="ink" style="font-size: 10px; letter-spacing: 1px; line-height: 1">Power</div>
+<div class="bang" style="font-size: 30px; line-height: 1">{{batt}}%</div>
+</div>
+</section>
+
+<section class="pan tone" aria-label="{{tbcAria}}" style="grid-column: 1 / span 2; grid-row: 7; padding: 9px 10px 0">
+<div class="bang" style="height: 32px; width: 150px; background: #B3202A; color: #f6ebd0; clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%); display: flex; align-items: center; padding-left: 9px; box-sizing: border-box; font-size: 15px; white-space: nowrap; text-shadow: 1px 1px 0 #171311">To be continued…</div>
+<div class="ink" style="font-size: 10.5px; margin-top: 6px; letter-spacing: .3px">{{tbcText}}</div>
+</section>
+
+<button class="pan" aria-label="Alarm 7:00, {{alarmState}}" aria-pressed="{{alarmPressed}}" onClick="{{toggleAlarm}}" style="grid-column: 3; grid-row: 7; background: {{alarmBg}}; color: #f6ebd0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f6ebd0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM12 10v3.5l2.2 1.4M4 6l3-2.5M20 6l-3-2.5"></path></svg>
+<span class="bang" style="font-size: 19px; line-height: 1">7:00</span>
+</button>
+
+<button aria-label="Comics reader" style="grid-column: 4; grid-row: 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<span style="width: 56px; height: 56px; border-radius: 16px; background: #f6ebd0; border: 3px solid #171311; box-shadow: 3px 3px 0 #171311; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 5.5c3-1.5 6-1.5 9 .5v14c-3-2-6-2-9-.5zM21 5.5c-3-1.5-6-1.5-9 .5v14c3-2 6-2 9-.5z" fill="#B3202A" stroke="#171311" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+</span>
+<span class="ink" style="font-size: 10px; letter-spacing: .5px">Read</span>
+</button>
+
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 740px; display: flex; justify-content: center; gap: 7px">
+<div style="width: 7px; height: 7px; border-radius: 4px; background: #171311"></div>
+<div style="width: 7px; height: 7px; border-radius: 4px; box-sizing: border-box; border: 1.5px solid #171311"></div>
+</div>
+
+<nav aria-label="Dock" style="position: absolute; left: 22px; top: 764px; width: 368px; height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; box-sizing: border-box">
+<button aria-label="Phone" style="width: 66px; height: 66px; position: relative"><svg viewBox="0 0 60 60" width="66" height="66" aria-hidden="true"><polygon points="29.3,3.1 36.6,11.0 46.6,7.4 46.8,16.1 56.4,19.5 50.1,28.8 59.0,39.1 47.3,41.3 47.8,55.4 36.4,50.4 28.2,56.3 22.5,49.6 15.4,52.4 11.7,44.0 2.7,40.2 8.7,29.6 4.9,21.7 12.6,18.9 13.9,6.7 22.6,9.1" fill="#f6ebd0" stroke="#171311" stroke-width="2.5" stroke-linejoin="round"></polygon><path d="M22.5 20h4l2 5-2.6 1.6a10 10 0 0 0 5.5 5.5l1.6-2.6 5 2v4a2 2 0 0 1-2.2 2A15 15 0 0 1 20.5 22.2a2 2 0 0 1 2-2.2z" fill="#171311"></path></svg></button>
+<button aria-label="Messages" style="width: 66px; height: 66px; position: relative"><svg viewBox="0 0 60 60" width="66" height="66" aria-hidden="true"><polygon points="29.3,3.1 36.6,11.0 46.6,7.4 46.8,16.1 56.4,19.5 50.1,28.8 59.0,39.1 47.3,41.3 47.8,55.4 36.4,50.4 28.2,56.3 22.5,49.6 15.4,52.4 11.7,44.0 2.7,40.2 8.7,29.6 4.9,21.7 12.6,18.9 13.9,6.7 22.6,9.1" fill="#B3202A" stroke="#171311" stroke-width="2.5" stroke-linejoin="round"></polygon><path d="M30 19c6 0 10.5 3.8 10.5 8.5S36 36 30 36c-1.2 0-2.3-.1-3.4-.4L21 39l1.6-4.6c-2-1.6-3.1-3.8-3.1-6.9C19.5 22.8 24 19 30 19z" fill="#f6ebd0" stroke="#171311" stroke-width="2"></path></svg></button>
+<button aria-label="Camera" style="width: 66px; height: 66px; position: relative"><svg viewBox="0 0 60 60" width="66" height="66" aria-hidden="true"><polygon points="29.3,3.1 36.6,11.0 46.6,7.4 46.8,16.1 56.4,19.5 50.1,28.8 59.0,39.1 47.3,41.3 47.8,55.4 36.4,50.4 28.2,56.3 22.5,49.6 15.4,52.4 11.7,44.0 2.7,40.2 8.7,29.6 4.9,21.7 12.6,18.9 13.9,6.7 22.6,9.1" fill="#171311" stroke="#171311" stroke-width="2.5" stroke-linejoin="round"></polygon><rect x="19" y="22" width="22" height="16" rx="3" fill="#f6ebd0"></rect><circle cx="30" cy="30" r="4.6" fill="#B3202A" stroke="#171311" stroke-width="2"></circle></svg></button>
+<button aria-label="Music" style="width: 66px; height: 66px; position: relative"><svg viewBox="0 0 60 60" width="66" height="66" aria-hidden="true"><polygon points="29.3,3.1 36.6,11.0 46.6,7.4 46.8,16.1 56.4,19.5 50.1,28.8 59.0,39.1 47.3,41.3 47.8,55.4 36.4,50.4 28.2,56.3 22.5,49.6 15.4,52.4 11.7,44.0 2.7,40.2 8.7,29.6 4.9,21.7 12.6,18.9 13.9,6.7 22.6,9.1" fill="#f6ebd0" stroke="#171311" stroke-width="2.5" stroke-linejoin="round"></polygon><path d="M26 36V22l12-2.5v13" fill="none" stroke="#171311" stroke-width="2.6" stroke-linejoin="round"></path><circle cx="23.5" cy="36" r="3.2" fill="#B3202A" stroke="#171311" stroke-width="2"></circle><circle cx="35.5" cy="33" r="3.2" fill="#B3202A" stroke="#171311" stroke-width="2"></circle></svg></button>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wallpaper":{"editor":"enum","options":["Horizon","Noir","Paper","Signal","Bauhaus","Comic"],"default":"Comic","section":"Scene"},"use24h":{"editor":"boolean","default":false,"section":"Scene"},"$preview":{"width":412,"height":892}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sfx: 0, alarm: true, level: null };
+  }
+  componentDidMount() {
+    this._t = setInterval(() => this.forceUpdate(), 1000);
+    try {
+      if (navigator.getBattery) navigator.getBattery().then((b) => this.setState({ level: Math.round(b.level * 100) })).catch(() => {});
+    } catch (e) {}
+  }
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() {
+    const walls = { Horizon: 'wp-hz', Noir: 'wp-nr', Paper: 'wp-pa', Signal: 'wp-sg', Bauhaus: 'wp-ba', Comic: 'wp-cm' };
+    const s = this.state;
+    const now = new Date();
+    const h = now.getHours(), m = now.getMinutes();
+    const use24 = this.props.use24h ?? false;
+    const pad = (n) => String(n).padStart(2, '0');
+    const hh = use24 ? pad(h) : String(h % 12 || 12);
+    const ap = h < 12 ? 'AM' : 'PM';
+    const words = ['BANG!', 'POW!', 'ZAP!', 'BAM!', 'WHAM!'];
+    const monthsLong = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const days = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+    const dow = now.getDay();
+    const issue = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    let tbc;
+    if (dow === 6 || dow === 0) tbc = 'It’s the weekend!';
+    else { const n = 6 - dow; tbc = n + (n === 1 ? ' day' : ' days') + ' to Saturday'; }
+    const batt = s.level == null ? 78 : s.level;
+    const filled = Math.max(1, Math.round(batt / 25));
+    const cells = [0, 1, 2, 3].map((i) => i < filled ? '#D7322E' : 'transparent');
+    return {
+      wallClass: walls[this.props.wallpaper ?? 'Comic'] || 'wp-cm',
+      issue: issue,
+      timeText: hh + ':' + pad(m) + (use24 ? '' : ' ' + ap),
+      time: hh + ':' + pad(m),
+      dateShort: days[dow].slice(0, 3) + ' · ' + months[now.getMonth()] + ' ' + now.getDate(),
+      monthLong: monthsLong[now.getMonth()],
+      dayNum: now.getDate(),
+      weekdayLong: days[dow],
+      sfx: words[s.sfx % words.length],
+      popClass: s.sfx % 2 ? 'pop' : 'pop2',
+      nextSfx: () => this.setState({ sfx: s.sfx + 1 }),
+      tbcText: tbc,
+      tbcAria: 'To be continued. ' + tbc,
+      batt: batt,
+      cells: cells,
+      alarmBg: s.alarm ? '#B3202A' : '#6d6258',
+      alarmPressed: s.alarm ? 'true' : 'false',
+      alarmState: s.alarm ? 'on' : 'off',
+      toggleAlarm: () => this.setState({ alarm: !s.alarm })
+    };
+  }
+}
+</script>
+</body>
+</html>

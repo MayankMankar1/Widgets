@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signal home screen 3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wp-hz{background:#1b2130 url(/_blob/661e7ae1c6cf98b99bcccdf22ea2a06e) center/cover no-repeat}
+.wp-nr{background:#5b5b5b url(/_blob/2b7af2569392b9228f78152d3f5bb0c4) center/cover no-repeat}
+.wp-pa{background:#cfd0d5 url(/_blob/edac97ff2969dc651ff850810dea4046) center/cover no-repeat}
+.wp-sg{background:#dcdcd8 url(/_blob/b314ca916d65e6e6046081603620854e) center/cover no-repeat}
+.wp-ba{background:#3a424b url(/_blob/3a4139e82bd2636eeadd191bc7f43a24) center/cover no-repeat}
+.wp-cm{background:#e8dcc2 url(/_blob/364d6834f4300c5afad09b9f5e827b31) center/cover no-repeat}
+.w{background:#f6f6f3;color:#111;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.k{background:#121212;color:#f6f6f3;box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.r{background:#D7191E;color:#fff;box-shadow:0 8px 20px rgba(215,25,30,.22)}
+.dot{font-family:Doto,'Space Mono',monospace;font-weight:800;letter-spacing:.5px}
+.mono{font-family:'Space Mono',monospace}
+button{font:inherit;color:inherit;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid #D7191E;outline-offset:3px}
+</style>
+</helmet>
+<div class="{{wallClass}}" style="width: 412px; height: 892px; position: relative; overflow: hidden; font-family: 'Space Mono', monospace; color: #111; -webkit-font-smoothing: antialiased">
+
+<div style="position: absolute; left: 22px; top: 64px; width: 368px; height: 656px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 16px">
+
+<section class="k" aria-label="Next flight" style="grid-column: 1 / span 4; grid-row: 1 / span 2; border-radius: 26px; padding: 18px 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div class="mono" style="font-size: 14px; line-height: 1.42; letter-spacing: .6px; text-transform: uppercase">
+<div>Pune Airport</div>
+<div>Skylark flight SL 204</div>
+<div>PNQ to GOI</div>
+<div style="display: flex; align-items: center; gap: 8px">{{countdown}}<span style="width: 7px; height: 7px; border-radius: 4px; background: #D7191E; display: block"></span></div>
+</div>
+<div style="display: flex; gap: 22px; font-size: 10.5px; color: #a3a3a0">
+<span style="display: flex; align-items: center; gap: 6px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#a3a3a0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 7.5V12l3 2"></path></svg>Gate 4 · T1</span>
+<span style="display: flex; align-items: center; gap: 6px"><svg viewBox="0 0 24 24" width="14" height="14" fill="#a3a3a0" aria-hidden="true"><path d="M10.5 3.5a1.5 1.5 0 0 1 3 0V9l7 4.2v2l-7-2.2v4.5l2 1.5v1.6l-3.5-1-3.5 1V19l2-1.5V13l-7 2.2v-2l7-4.2z"></path></svg>{{window}}</span>
+</div>
+</section>
+
+<button class="{{micClass}}" aria-label="Microphone access" aria-pressed="{{micPressed}}" onClick="{{toggleMic}}" style="grid-column: 1 / span 2; grid-row: 3 / span 2; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5a2.8 2.8 0 0 0-2.8 2.8v5.4a2.8 2.8 0 0 0 5.6 0V6.3A2.8 2.8 0 0 0 12 3.5zM6 11.5a6 6 0 0 0 12 0M12 17.5v3"></path><path d="M4 4l16 16" stroke="{{micSlash}}"></path></svg>
+<span class="mono" style="font-size: 11.5px">{{micText}}</span>
+</button>
+
+<button class="k" aria-label="Battery mode {{modeName}}. Tap to change" onClick="{{cycleMode}}" style="grid-column: 3 / span 2; grid-row: 3 / span 2; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 26px 0 30px">
+<span class="mono" style="font-size: 13px; letter-spacing: 1.4px">{{modeName}}</span>
+<span aria-hidden="true" style="position: relative; width: 44px; height: 26px; display: block">
+<svg viewBox="0 0 44 26" width="44" height="26" fill="none" style="position: absolute; inset: 0"><path d="M4 23a18 18 0 0 1 36 0" stroke="#f6f6f3" stroke-width="3.5" stroke-linecap="round"></path></svg>
+<span style="position: absolute; left: 21px; bottom: 2px; width: 2.5px; height: 16px; border-radius: 2px; background: #D7191E; transform-origin: 50% 100%; transform: rotate({{needle}}deg); transition: transform .4s; display: block"></span>
+</span>
+</button>
+
+<button class="w" aria-label="{{budsLabel}}" onClick="{{toggleBuds}}" style="grid-column: 1 / span 2; grid-row: 5 / span 2; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<svg viewBox="0 0 120 70" width="120" height="70" fill="none" stroke="#111" stroke-width="2" aria-hidden="true">
+<circle cx="34" cy="22" r="16" fill="#111"></circle><circle cx="34" cy="22" r="7" fill="#3a3a3a" stroke="none"></circle><rect x="38" y="26" width="11" height="40" rx="5.5" fill="#f6f6f3"></rect><path d="M41 34v24" stroke="#bdbdb8"></path><circle cx="43.5" cy="62" r="1.8" fill="#D7191E" stroke="none"></circle>
+<circle cx="86" cy="22" r="16" fill="#111"></circle><circle cx="86" cy="22" r="7" fill="#3a3a3a" stroke="none"></circle><rect x="71" y="26" width="11" height="40" rx="5.5" fill="#f6f6f3"></rect><path d="M79 34v24" stroke="#bdbdb8"></path><circle cx="76.5" cy="62" r="1.8" fill="#f6f6f3" stroke="#111" stroke-width="1"></circle>
+</svg>
+<span class="mono" style="font-size: 12px; letter-spacing: 1.2px">{{budsText}}</span>
+</button>
+
+<section class="w" aria-label="Current coordinates" style="grid-column: 3 / span 2; grid-row: 5 / span 2; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; gap: 9px; padding-left: 30px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 10.5px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"></path></svg>18°31'13"N</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 10.5px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 3v18M5.5 6.5c3.8 2 9.2 2 13 0M5.5 17.5c3.8-2 9.2-2 13 0"></path></svg>73°51'24"E</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 10.5px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5l6.5-11 4 6.5 2.5-3.5 6 8z"></path></svg>560 m</div>
+</section>
+
+<button class="w" aria-label="Maps" style="grid-column: 1; grid-row: 7; width: 64px; height: 64px; justify-self: center; align-self: center; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13"></path></svg></button>
+<button class="k" aria-label="Boarding passes" style="grid-column: 2; grid-row: 7; width: 64px; height: 64px; justify-self: center; align-self: center; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6f6f3" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4zM14 7v10" stroke-dasharray="0"></path></svg></button>
+<button class="w" aria-label="Translate" style="grid-column: 3; grid-row: 7; width: 64px; height: 64px; justify-self: center; align-self: center; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5h9M8 3.5v2M5.5 5.5c.8 3 2.8 5.3 5.8 6.7M10.5 5.5c-.8 3-2.8 5.3-5.8 6.7M12.5 20.5l4-9.5 4 9.5M14 17h5"></path></svg></button>
+<button class="r" aria-label="Wallet" style="grid-column: 4; grid-row: 7; width: 64px; height: 64px; justify-self: center; align-self: center; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5h17v11h-17zM3.5 10h17M7 14.5h4"></path></svg></button>
+
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 740px; display: flex; justify-content: center; gap: 7px">
+<div style="width: 6px; height: 6px; border-radius: 3px; background: rgba(17,17,17,.22)"></div>
+<div style="width: 6px; height: 6px; border-radius: 3px; background: rgba(17,17,17,.22)"></div>
+<div style="width: 6px; height: 6px; border-radius: 3px; background: #111"></div>
+</div>
+
+<nav aria-label="Dock" style="position: absolute; left: 22px; top: 768px; width: 368px; height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; box-sizing: border-box">
+<button class="k" aria-label="Phone" style="width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6f6f3" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.8h3l1.8 4.7-2.3 1.5a11.5 11.5 0 0 0 6 6l1.5-2.3 4.7 1.8v3a2 2 0 0 1-2.1 2A16.4 16.4 0 0 1 3.5 5.9a2 2 0 0 1 2-2.1z"></path></svg></button>
+<button class="w" aria-label="Messages" style="width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.6C4.5 14.6 3.5 12.9 3.5 11 3.5 7.1 7.3 4 12 4z"></path></svg></button>
+<button class="w" aria-label="Browser" style="width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"></path></svg></button>
+<button class="r" aria-label="Camera" style="width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7.5"></circle><circle cx="12" cy="12" r="3"></circle></svg></button>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wallpaper":{"editor":"enum","options":["Horizon","Noir","Paper","Signal","Bauhaus","Comic"],"default":"Signal","section":"Scene"},"$preview":{"width":412,"height":892}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mic: false, mode: 1, buds: false };
+  }
+  componentDidMount() { this._t = setInterval(() => this.forceUpdate(), 15000); }
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() {
+    const walls = { Horizon: 'wp-hz', Noir: 'wp-nr', Paper: 'wp-pa', Signal: 'wp-sg', Bauhaus: 'wp-ba', Comic: 'wp-cm' };
+    const s = this.state;
+    const now = new Date();
+    const dep = new Date(now.getTime());
+    dep.setMinutes(0, 0, 0);
+    dep.setHours(dep.getHours() + 1);
+    dep.setMinutes(15);
+    const mins = Math.max(0, Math.round((dep - now) / 60000));
+    const arr = new Date(dep.getTime() + 70 * 60000);
+    const hm = (d) => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    const modes = [{ n: 'SAVER', a: -60 }, { n: 'BALANCED', a: 0 }, { n: 'BOOST', a: 60 }];
+    const md = modes[s.mode % 3];
+    return {
+      wallClass: walls[this.props.wallpaper ?? 'Signal'] || 'wp-sg',
+      countdown: mins > 60 ? 'In ' + Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min' : 'In ' + mins + ' min',
+      window: hm(dep) + ' – ' + hm(arr),
+      micClass: s.mic ? 'k' : 'r',
+      micPressed: s.mic ? 'true' : 'false',
+      micSlash: s.mic ? 'transparent' : '#fff',
+      micText: s.mic ? 'Mic on' : 'Mic access',
+      toggleMic: () => this.setState({ mic: !s.mic }),
+      modeName: md.n,
+      needle: md.a,
+      cycleMode: () => this.setState({ mode: s.mode + 1 }),
+      budsLabel: s.buds ? 'Earbuds connected. Tap to disconnect' : 'Connect earbuds',
+      budsText: s.buds ? 'L 82 · R 79' : 'CONNECT',
+      toggleBuds: () => this.setState({ buds: !s.buds })
+    };
+  }
+}
+</script>
+</body>
+</html>

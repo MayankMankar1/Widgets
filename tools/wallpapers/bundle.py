@@ -59,8 +59,13 @@ def main():
     args = ap.parse_args()
     for name in RENDERS:
         Image.open(HERE / "out" / f"{name}.webp").convert("RGB").save(RES / f"wp_{name}.webp", "WEBP", quality=85, method=6)
-    for src, name in EXTRA.items():
-        Image.open(Path(args.extra) / src).convert("RGB").save(RES / f"wp_{name}.webp", "WEBP", quality=90, method=6)
+    # The landscape originals live outside the repo. Without them, keep the bundled copies
+    # (they're full resolution) and just rebuild thumbnails and backdrops from those.
+    if Path(args.extra).is_dir():
+        for src, name in EXTRA.items():
+            Image.open(Path(args.extra) / src).convert("RGB").save(RES / f"wp_{name}.webp", "WEBP", quality=90, method=6)
+    else:
+        print(f"{args.extra} not found: keeping the bundled wp_scape_* files")
     total = 0
     shown = RENDERS + list(EXTRA.values()) + THEMES
     for full in (RES / f"wp_{name}.webp" for name in shown):

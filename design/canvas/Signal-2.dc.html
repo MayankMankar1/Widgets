@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signal home screen 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;family=Space+Mono:wght@400;700&amp;family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wp-hz{background:#1b2130 url(/_blob/661e7ae1c6cf98b99bcccdf22ea2a06e) center/cover no-repeat}
+.wp-nr{background:#5b5b5b url(/_blob/2b7af2569392b9228f78152d3f5bb0c4) center/cover no-repeat}
+.wp-pa{background:#cfd0d5 url(/_blob/edac97ff2969dc651ff850810dea4046) center/cover no-repeat}
+.wp-sg{background:#dcdcd8 url(/_blob/b314ca916d65e6e6046081603620854e) center/cover no-repeat}
+.wp-ba{background:#3a424b url(/_blob/3a4139e82bd2636eeadd191bc7f43a24) center/cover no-repeat}
+.wp-cm{background:#e8dcc2 url(/_blob/364d6834f4300c5afad09b9f5e827b31) center/cover no-repeat}
+.w{background:#f6f6f3;color:#111;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.k{background:#121212;color:#f6f6f3;box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.r{background:#D7191E;color:#fff;box-shadow:0 8px 20px rgba(215,25,30,.22)}
+.dot{font-family:Doto,'Space Mono',monospace;font-weight:800;letter-spacing:.5px}
+.mono{font-family:'Space Mono',monospace}
+.blink{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.1}}
+button{font:inherit;color:inherit;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid #D7191E;outline-offset:3px}
+</style>
+</helmet>
+<div class="{{wallClass}}" style="width: 412px; height: 892px; position: relative; overflow: hidden; font-family: 'Space Mono', monospace; color: #111; -webkit-font-smoothing: antialiased">
+
+<div style="position: absolute; left: 22px; top: 64px; width: 368px; height: 656px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 16px">
+
+<section class="k" aria-label="Weather in Pune" style="grid-column: 1 / span 4; grid-row: 1 / span 2; border-radius: 26px; padding: 18px 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 14px">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(11, 5px); gap: 1.6px; flex-shrink: 0">
+<sc-for list="{{cloud}}" as="c" hint-placeholder-count="77">
+<span style="width: 5px; height: 5px; border-radius: 3px; background: {{c}}; display: block"></span>
+</sc-for>
+</div>
+<div class="dot" style="font-size: 42px; line-height: 1">30°</div>
+<div style="margin-left: auto; text-align: right">
+<div class="mono" style="font-size: 12px; font-weight: 700">Pune</div>
+<div class="mono" style="font-size: 10px; color: #9a9a96; margin-top: 2px">Partly cloudy</div>
+<div class="mono" style="font-size: 10px; color: #9a9a96">H 35° L 19°</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); text-align: center">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span class="mono" style="font-size: 9px; letter-spacing: .6px; color: #9a9a96">{{d.name}}</span>
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(5, 3px); gap: 1.4px">
+<sc-for list="{{d.icon}}" as="p" hint-placeholder-count="25">
+<span style="width: 3px; height: 3px; border-radius: 2px; background: {{p}}; display: block"></span>
+</sc-for>
+</span>
+<span class="mono" style="font-size: 11px">{{d.hi}}</span>
+<span class="mono" style="font-size: 9px; color: #6f6f6c; margin-top: -3px">{{d.lo}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="k" aria-label="Dot clock" style="grid-column: 1; grid-row: 3 / span 2; border-radius: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+<div class="dot" style="font-size: 36px; line-height: 1">{{hh}}</div>
+<span class="blink" style="width: 6px; height: 6px; border-radius: 3px; background: #D7191E; display: block"></span>
+<div class="dot" style="font-size: 36px; line-height: 1">{{mm}}</div>
+</section>
+
+<section class="w" aria-label="Today's date" style="grid-column: 2 / span 2; grid-row: 3 / span 2; border-radius: 26px; position: relative; overflow: hidden">
+<div class="mono" style="position: absolute; left: 16px; top: 14px; font-size: 10px; letter-spacing: 1px; color: #8a8a86">{{monthShort}}</div>
+<div style="position: absolute; left: 0; right: 0; top: 30px; text-align: center; font-family: 'Instrument Serif', Georgia, serif; font-size: 118px; line-height: 1; letter-spacing: -3px">{{day}}</div>
+</section>
+
+<button class="w" aria-label="Auto rotate" aria-pressed="{{rotPressed}}" onClick="{{toggleRot}}" style="grid-column: 4; grid-row: 3; width: 64px; height: 64px; justify-self: center; align-self: center; border-radius: 32px; display: flex; align-items: center; justify-content: center; background: {{rotBg}}">
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="{{rotInk}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5h5l6 6v5M14.5 20.5h-5l-6-6v-5M3.5 6.5v3h3M20.5 17.5v-3h-3"></path></svg>
+</button>
+<button class="r" aria-label="Location" aria-pressed="{{locPressed}}" onClick="{{toggleLoc}}" style="grid-column: 4; grid-row: 4; width: 64px; height: 64px; justify-self: center; align-self: center; border-radius: 32px; display: flex; align-items: center; justify-content: center; background: {{locBg}}">
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.3a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21zM12 7.3a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8z"></path></svg>
+</button>
+
+<section class="w" aria-label="Day and time zone" style="grid-column: 1 / span 2; grid-row: 5 / span 2; border-radius: 26px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div class="mono" style="font-size: 13px; letter-spacing: 1px">{{weekday}}</div>
+<div>
+<div class="mono" style="font-size: 9px; letter-spacing: 1px; color: #8a8a86; margin-bottom: 4px">INDIA STANDARD TIME</div>
+<div class="dot" style="font-size: 25px; line-height: 1; white-space: nowrap">GMT+5:30</div>
+</div>
+</section>
+
+<button class="k" aria-label="Compass, heading {{heading}} degrees. Tap to turn" onClick="{{turn}}" style="grid-column: 3 / span 2; grid-row: 5 / span 2; border-radius: 50%; position: relative; overflow: hidden">
+<span aria-hidden="true" style="position: absolute; inset: 0; display: block; transform: rotate({{dial}}deg); transition: transform .6s cubic-bezier(.3,1.4,.5,1)">
+<span class="mono" style="position: absolute; left: 50%; top: 14px; width: 20px; margin-left: -10px; text-align: center; font-size: 11px; color: #f6f6f3">N</span>
+<span style="position: absolute; left: 50%; top: 6px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 3px; background: #D7191E; display: block"></span>
+<span class="mono" style="position: absolute; left: 50%; bottom: 14px; width: 20px; margin-left: -10px; text-align: center; font-size: 11px; color: #9a9a96">S</span>
+<span class="mono" style="position: absolute; top: 50%; right: 14px; margin-top: -8px; font-size: 11px; color: #9a9a96">E</span>
+<span class="mono" style="position: absolute; top: 50%; left: 14px; margin-top: -8px; font-size: 11px; color: #9a9a96">W</span>
+</span>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; margin: -40px 0 0 -16px; display: grid; grid-template-columns: repeat(5, 5px); gap: 2px">
+<sc-for list="{{arrow}}" as="p" hint-placeholder-count="55">
+<span style="width: 5px; height: 5px; border-radius: 3px; background: {{p}}; display: block"></span>
+</sc-for>
+</span>
+</button>
+
+<button class="w" aria-label="Calculator" style="grid-column: 1; grid-row: 7; width: 64px; height: 64px; justify-self: center; align-self: center; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h3M9.5 7.5v3M13 9h3M8 15.5h3M13 14h3M13 17h3"></path></svg></button>
+<button class="k" aria-label="Gallery" style="grid-column: 2; grid-row: 7; width: 64px; height: 64px; justify-self: center; align-self: center; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6f6f3" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l4.5-4.5 4 4 3-3 4.5 4.5"></path></svg></button>
+<button class="w" aria-label="Clock" style="grid-column: 3; grid-row: 7; width: 64px; height: 64px; justify-self: center; align-self: center; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 7.5V12l3 2"></path></svg></button>
+<button class="w" aria-label="Settings" style="grid-column: 4; grid-row: 7; width: 64px; height: 64px; justify-self: center; align-self: center; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"></path></svg></button>
+
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 740px; display: flex; justify-content: center; gap: 7px">
+<div style="width: 6px; height: 6px; border-radius: 3px; background: rgba(17,17,17,.22)"></div>
+<div style="width: 6px; height: 6px; border-radius: 3px; background: #111"></div>
+<div style="width: 6px; height: 6px; border-radius: 3px; background: rgba(17,17,17,.22)"></div>
+</div>
+
+<nav aria-label="Dock" style="position: absolute; left: 22px; top: 768px; width: 368px; height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; box-sizing: border-box">
+<button class="k" aria-label="Phone" style="width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6f6f3" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.8h3l1.8 4.7-2.3 1.5a11.5 11.5 0 0 0 6 6l1.5-2.3 4.7 1.8v3a2 2 0 0 1-2.1 2A16.4 16.4 0 0 1 3.5 5.9a2 2 0 0 1 2-2.1z"></path></svg></button>
+<button class="w" aria-label="Messages" style="width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.6C4.5 14.6 3.5 12.9 3.5 11 3.5 7.1 7.3 4 12 4z"></path></svg></button>
+<button class="w" aria-label="Browser" style="width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"></path></svg></button>
+<button class="r" aria-label="Camera" style="width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7.5"></circle><circle cx="12" cy="12" r="3"></circle></svg></button>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wallpaper":{"editor":"enum","options":["Horizon","Noir","Paper","Signal","Bauhaus","Comic"],"default":"Signal","section":"Scene"},"use24h":{"editor":"boolean","default":true,"section":"Scene"},"$preview":{"width":412,"height":892}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { rot: true, loc: true, heading: 30 };
+  }
+  componentDidMount() { this._t = setInterval(() => this.forceUpdate(), 1000); }
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() {
+    const walls = { Horizon: 'wp-hz', Noir: 'wp-nr', Paper: 'wp-pa', Signal: 'wp-sg', Bauhaus: 'wp-ba', Comic: 'wp-cm' };
+    const s = this.state;
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const use24 = this.props.use24h ?? true;
+    const h = now.getHours();
+    const W = '#f6f6f3', G = '#5a5a58', O = 'transparent';
+    const cloudRows = ['..sss......', '.sssss##...', '.ss######..', '..########.', '.##########', '.##########', '..########.'];
+    const cloud = [];
+    cloudRows.forEach((r) => r.split('').forEach((ch) => cloud.push(ch === '#' ? W : ch === 's' ? G : O)));
+    const sun = ['..#..', '.###.', '#####', '.###.', '..#..'];
+    const part = ['.#...', '#####', '#####', '.###.', '.....'];
+    const pat = (rows) => { const out = []; rows.forEach((r) => r.split('').forEach((ch) => out.push(ch === '#' ? W : '#2c2c2c'))); return out; };
+    const names = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    const his = [33, 34, 32, 31, 33, 35], los = [19, 20, 19, 18, 19, 20];
+    const days = [];
+    for (let i = 0; i < 6; i++) days.push({ name: names[(now.getDay() + i) % 7], icon: pat(i % 3 === 1 ? part : sun), hi: his[i] + '°', lo: los[i] + '°' });
+    const arrowRows = ['..#..', '.###.', '#.#.#', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..', '.#.#.', '#...#'];
+    const arrow = [];
+    arrowRows.forEach((r, ri) => r.split('').forEach((ch) => arrow.push(ch === '#' ? (ri < 3 ? '#D7191E' : W) : O)));
+    const weekdays = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    return {
+      wallClass: walls[this.props.wallpaper ?? 'Signal'] || 'wp-sg',
+      cloud: cloud,
+      days: days,
+      arrow: arrow,
+      hh: pad(use24 ? h : (h % 12 || 12)),
+      mm: pad(now.getMinutes()),
+      day: now.getDate(),
+      monthShort: months[now.getMonth()] + ' · ' + names[now.getDay()],
+      weekday: weekdays[now.getDay()],
+      rotPressed: s.rot ? 'true' : 'false',
+      rotBg: s.rot ? '#f6f6f3' : '#121212',
+      rotInk: s.rot ? '#111' : '#f6f6f3',
+      toggleRot: () => this.setState({ rot: !s.rot }),
+      locPressed: s.loc ? 'true' : 'false',
+      locBg: s.loc ? '#D7191E' : '#121212',
+      toggleLoc: () => this.setState({ loc: !s.loc }),
+      heading: s.heading,
+      dial: -s.heading,
+      turn: () => this.setState({ heading: (s.heading + 45) % 360 })
+    };
+  }
+}
+</script>
+</body>
+</html>
