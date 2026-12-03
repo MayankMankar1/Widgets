@@ -11,8 +11,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,7 +33,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -52,11 +51,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -64,12 +63,18 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hundredwidgets.app.R
+import com.hundredwidgets.app.navigation.HideTabBar
+import com.hundredwidgets.app.navigation.LocalBottomSpace
 import com.hundredwidgets.app.ui.components.BundledImage
 import com.hundredwidgets.app.ui.components.ScreenTitle
+import com.hundredwidgets.app.ui.components.WallpaperImage
 import com.hundredwidgets.app.ui.motion.LocalReducedMotion
 import com.hundredwidgets.app.ui.motion.Motion
 import com.hundredwidgets.app.ui.motion.enterOnce
 import com.hundredwidgets.app.ui.motion.pressable
+import com.hundredwidgets.app.ui.preview.PhonePreviews
+import com.hundredwidgets.app.ui.preview.PreviewPhone
+import com.hundredwidgets.app.ui.theme.ButtonHeight
 import com.hundredwidgets.app.ui.theme.Radius
 import com.hundredwidgets.app.ui.theme.Spacing
 import com.hundredwidgets.app.wallpaper.WallpaperTarget
@@ -86,7 +91,26 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun WallpapersScreen(viewModel: WallpapersViewModel = hiltViewModel()) {
     val status by viewModel.status.collectAsStateWithLifecycle()
-    var previewingId by rememberSaveable { mutableStateOf<String?>(null) }
+    WallpapersContent(
+        status = status,
+        onSetWallpaper = viewModel::setWallpaper,
+        onStatusShown = viewModel::statusShown,
+    )
+}
+
+/**
+ * The grid and the full-screen preview without the view model, for previews and screenshot
+ * tests. [initialPreviewId] opens a wallpaper's preview straight away.
+ */
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Composable
+fun WallpapersContent(
+    status: WallpaperStatus?,
+    onSetWallpaper: (Wallpaper, WallpaperTarget) -> Unit,
+    onStatusShown: () -> Unit,
+    initialPreviewId: String? = null,
+) {
+    var previewingId by rememberSaveable { mutableStateOf(initialPreviewId) }
     val haptics = LocalHapticFeedback.current
     val seen = remember { mutableSetOf<Any>() }
     // Hoisted so closing a preview returns to the same scroll position.
@@ -99,13 +123,13 @@ fun WallpapersScreen(viewModel: WallpapersViewModel = hiltViewModel()) {
             WallpaperStatus.DONE -> {
                 haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                 delay(1_200)
-                viewModel.statusShown()
+                onStatusShown()
                 previewingId = null
             }
             WallpaperStatus.FAILED -> {
                 haptics.performHapticFeedback(HapticFeedbackType.Reject)
                 delay(2_500)
-                viewModel.statusShown()
+                onStatusShown()
             }
             WallpaperStatus.APPLYING, null -> Unit
         }
@@ -126,7 +150,11 @@ fun WallpapersScreen(viewModel: WallpapersViewModel = hiltViewModel()) {
                     LazyVerticalGrid(
                         state = gridState,
                         columns = GridCells.Fixed(2),
-                        contentPadding = PaddingValues(start = Spacing.lg, end = Spacing.lg, bottom = Spacing.section),
+                        contentPadding = PaddingValues(
+                            start = Spacing.lg,
+                            end = Spacing.lg,
+                            bottom = LocalBottomSpace.current + Spacing.lg,
+                        ),
                         horizontalArrangement = Arrangement.spacedBy(Spacing.md),
                         verticalArrangement = Arrangement.spacedBy(Spacing.md),
                     ) {
@@ -141,11 +169,13 @@ fun WallpapersScreen(viewModel: WallpapersViewModel = hiltViewModel()) {
                     }
                 }
             } else {
+                // Full screen: the tab bar steps aside so the wallpaper and its buttons own the screen.
+                HideTabBar()
                 WallpaperPreview(
                     wallpaper = wallpaper,
                     status = status,
                     imageModifier = Modifier.wallpaperHero(wallpaper, this@SharedTransitionLayout, this@AnimatedContent),
-                    onSet = { target -> viewModel.setWallpaper(wallpaper, target) },
+                    onSet = { target -> onSetWallpaper(wallpaper, target) },
                     onClose = { previewingId = null },
                 )
             }
@@ -209,13 +239,13 @@ private fun WallpaperPreview(
     Box(
         modifier
             .fillMaxSize()
-            .padding(12.dp)
-            .clip(RoundedCornerShape(28.dp)),
+            .padding(start = Spacing.md, end = Spacing.md, top = Spacing.md, bottom = LocalBottomSpace.current + Spacing.md)
+            .clip(RoundedCornerShape(Radius.hero)),
     ) {
-        Image(
-            painter = painterResource(wallpaper.image),
+        WallpaperImage(
+            thumb = wallpaper.thumb,
+            full = wallpaper.image,
             contentDescription = title,
-            contentScale = ContentScale.Crop,
             modifier = imageModifier.fillMaxSize(),
         )
         IconButton(
@@ -223,7 +253,7 @@ private fun WallpaperPreview(
             colors = IconButtonDefaults.iconButtonColors(containerColor = Color(0x66000000), contentColor = Color.White),
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(12.dp),
+                .padding(Spacing.md),
         ) {
             Icon(painterResource(R.drawable.ic_close), contentDescription = stringResource(R.string.action_close))
         }
@@ -242,7 +272,7 @@ private fun WallpaperPreview(
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xCC000000))))
-                .padding(horizontal = 16.dp, vertical = 20.dp),
+                .padding(horizontal = Spacing.lg, vertical = Spacing.xl),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             AnimatedContent(
@@ -261,14 +291,20 @@ private fun WallpaperPreview(
                             color = Color.White,
                             style = MaterialTheme.typography.titleMedium,
                         )
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(Spacing.md))
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            TargetButton(R.string.wallpapers_target_home, Modifier.weight(1f)) { onSet(WallpaperTarget.HOME) }
-                            TargetButton(R.string.wallpapers_target_lock, Modifier.weight(1f)) { onSet(WallpaperTarget.LOCK) }
-                            TargetButton(R.string.wallpapers_target_both, Modifier.weight(1f)) { onSet(WallpaperTarget.BOTH) }
+                            TargetButton(R.string.wallpapers_target_home, primary = false, Modifier.weight(1f)) {
+                                onSet(WallpaperTarget.HOME)
+                            }
+                            TargetButton(R.string.wallpapers_target_lock, primary = false, Modifier.weight(1f)) {
+                                onSet(WallpaperTarget.LOCK)
+                            }
+                            TargetButton(R.string.wallpapers_target_both, primary = true, Modifier.weight(1f)) {
+                                onSet(WallpaperTarget.BOTH)
+                            }
                         }
                     }
                     WallpaperStatus.APPLYING -> StatusRow(text = stringResource(R.string.wallpapers_applying)) {
@@ -295,14 +331,29 @@ private fun WallpaperPreview(
     }
 }
 
+/**
+ * A "Set as" choice. These sit on the wallpaper, not on the app's surface, so they look the same
+ * in light and dark: Both (what most people want) is solid white, the other two are quieter.
+ */
 @Composable
-private fun TargetButton(label: Int, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    FilledTonalButton(
-        onClick = onClick,
-        contentPadding = PaddingValues(horizontal = Spacing.sm),
-        modifier = modifier.height(48.dp),
+private fun TargetButton(label: Int, primary: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .height(ButtonHeight.small)
+            .clip(CircleShape)
+            .background(if (primary) Color.White else Color(0x29FFFFFF))
+            .border(1.dp, if (primary) Color.Transparent else Color(0x4DFFFFFF), CircleShape)
+            .pressable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = Spacing.sm),
     ) {
-        Text(stringResource(label), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            stringResource(label),
+            style = MaterialTheme.typography.labelLarge,
+            color = if (primary) Color(0xFF111113) else Color.White,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -310,7 +361,28 @@ private fun TargetButton(label: Int, modifier: Modifier = Modifier, onClick: () 
 private fun StatusRow(text: String, icon: @Composable () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(88.dp)) {
         icon()
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(Spacing.md))
         Text(text, color = Color.White, style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+@PhonePreviews
+@Composable
+internal fun WallpapersPreview() {
+    PreviewPhone(selectedTab = 2) {
+        WallpapersContent(status = null, onSetWallpaper = { _, _ -> }, onStatusShown = {})
+    }
+}
+
+@PhonePreviews
+@Composable
+internal fun WallpaperDetailPreview() {
+    PreviewPhone {
+        WallpapersContent(
+            status = null,
+            onSetWallpaper = { _, _ -> },
+            onStatusShown = {},
+            initialPreviewId = WallpaperCatalog.all.first().id,
+        )
     }
 }

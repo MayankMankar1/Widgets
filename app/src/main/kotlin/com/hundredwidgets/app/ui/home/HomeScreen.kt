@@ -22,6 +22,7 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hundredwidgets.app.R
+import com.hundredwidgets.app.navigation.LocalBottomSpace
 import com.hundredwidgets.app.ui.components.BundledImage
 import com.hundredwidgets.app.ui.components.ScreenTitle
 import com.hundredwidgets.app.ui.components.SectionCard
@@ -54,6 +56,10 @@ import com.hundredwidgets.app.ui.info
 import com.hundredwidgets.app.ui.motion.Motion
 import com.hundredwidgets.app.ui.motion.enterOnce
 import com.hundredwidgets.app.ui.motion.pressable
+import com.hundredwidgets.app.ui.preview.PhonePreviews
+import com.hundredwidgets.app.ui.preview.PreviewPhone
+import com.hundredwidgets.app.ui.theme.ButtonHeight
+import com.hundredwidgets.app.ui.theme.IconSize
 import com.hundredwidgets.app.ui.theme.Radius
 import com.hundredwidgets.app.ui.theme.Spacing
 import com.hundredwidgets.core.model.DesignId
@@ -66,9 +72,21 @@ import kotlin.math.abs
 fun HomeScreen(
     onOpenTheme: (Theme) -> Unit,
     onOpenDesign: (DesignId) -> Unit,
+    onBrowseWidgets: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val placed by viewModel.placed.collectAsStateWithLifecycle()
+    HomeContent(placed = placed, onOpenTheme = onOpenTheme, onOpenDesign = onOpenDesign, onBrowseWidgets = onBrowseWidgets)
+}
+
+/** Home without its view model, so previews and screenshot tests can show it with sample data. */
+@Composable
+fun HomeContent(
+    placed: List<PlacedWidget>,
+    onOpenTheme: (Theme) -> Unit,
+    onOpenDesign: (DesignId) -> Unit,
+    onBrowseWidgets: () -> Unit,
+) {
     val pagerState = rememberPagerState { Theme.entries.size }
     val haptics = LocalHapticFeedback.current
     val seen = remember { mutableSetOf<Any>() }
@@ -82,7 +100,7 @@ fun HomeScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = 24.dp),
+        contentPadding = PaddingValues(bottom = LocalBottomSpace.current + Spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(Spacing.lg),
     ) {
         item {
@@ -111,12 +129,10 @@ fun HomeScreen(
         item { SectionTitle(stringResource(R.string.home_your_widgets)) }
         if (placed.isEmpty()) {
             item {
-                SectionCard(Modifier.enterOnce(index = 0, key = "empty", seen = seen)) {
-                    Text(
-                        stringResource(R.string.home_no_widgets),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                EmptyWidgets(
+                    onBrowseWidgets = onBrowseWidgets,
+                    modifier = Modifier.enterOnce(index = 0, key = "empty", seen = seen),
+                )
             }
         } else {
             items(placed, key = { it.appWidgetId }) { widget ->
@@ -130,13 +146,37 @@ fun HomeScreen(
         item {
             SectionCard(Modifier.enterOnce(index = 1, key = "tip", seen = seen)) {
                 Text(stringResource(R.string.home_tip_title), style = MaterialTheme.typography.titleSmall)
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(Spacing.xs))
                 Text(
                     stringResource(R.string.home_tip_body),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+        }
+    }
+}
+
+/** Nothing placed yet: say so in one line and offer the way forward, not just a dead end. */
+@Composable
+private fun EmptyWidgets(onBrowseWidgets: () -> Unit, modifier: Modifier = Modifier) {
+    SectionCard(modifier) {
+        Text(stringResource(R.string.home_no_widgets_title), style = MaterialTheme.typography.titleSmall)
+        Spacer(Modifier.height(Spacing.xs))
+        Text(
+            stringResource(R.string.home_no_widgets),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(Spacing.lg))
+        FilledTonalButton(onClick = onBrowseWidgets, modifier = Modifier.height(ButtonHeight.small)) {
+            Text(stringResource(R.string.home_browse_widgets), style = MaterialTheme.typography.labelLarge)
+            Spacer(Modifier.width(Spacing.xs))
+            Icon(
+                painterResource(R.drawable.ic_chevron_right),
+                contentDescription = null,
+                modifier = Modifier.size(IconSize.sm),
+            )
         }
     }
 }
@@ -247,5 +287,26 @@ private fun PlacedWidgetRow(widget: PlacedWidget, onClick: () -> Unit, modifier:
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+@PhonePreviews
+@Composable
+internal fun HomePreview() {
+    PreviewPhone(selectedTab = 0) {
+        HomeContent(
+            placed = WidgetRegistry.all.take(2).mapIndexed { index, design -> PlacedWidget(index, design) },
+            onOpenTheme = {},
+            onOpenDesign = {},
+            onBrowseWidgets = {},
+        )
+    }
+}
+
+@PhonePreviews
+@Composable
+internal fun HomeEmptyPreview() {
+    PreviewPhone(selectedTab = 0) {
+        HomeContent(placed = emptyList(), onOpenTheme = {}, onOpenDesign = {}, onBrowseWidgets = {})
     }
 }

@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import com.hundredwidgets.app.ui.motion.LocalReducedMotion
 import com.hundredwidgets.app.ui.motion.Motion
 import kotlinx.coroutines.Dispatchers
@@ -40,14 +41,29 @@ object BundledImages {
     fun cached(@DrawableRes res: Int): ImageBitmap? = cache.get(res)
 
     suspend fun load(context: Context, @DrawableRes res: Int): ImageBitmap = cache.get(res)
-        ?: withContext(Dispatchers.IO) {
-            BitmapFactory.decodeResource(context.resources, res).asImageBitmap()
-        }.also { cache.put(res, it) }
+        ?: withContext(Dispatchers.IO) { decode(context, res) }.also { cache.put(res, it) }
+
+    /** Decodes on the calling thread. Only for previews, which draw a single frame. */
+    fun loadNow(context: Context, @DrawableRes res: Int): ImageBitmap =
+        cache.get(res) ?: decode(context, res).also { cache.put(res, it) }
+
+    /**
+     * Decodes off the main thread without caching: for full-size wallpapers (about 18 MB each),
+     * which would push every thumbnail and backdrop out of the shared cache.
+     */
+    suspend fun loadUncached(context: Context, @DrawableRes res: Int): ImageBitmap =
+        withContext(Dispatchers.IO) { decode(context, res) }
+
+    private fun decode(context: Context, @DrawableRes res: Int): ImageBitmap =
+        BitmapFactory.decodeResource(context.resources, res).asImageBitmap()
 }
 
 @Composable
 fun rememberBundledImage(@DrawableRes res: Int): ImageBitmap? {
     val context = LocalContext.current
+    // Android Studio previews and screenshot tests draw one frame, so an async load would
+    // leave them blank. The app itself never takes this path.
+    if (LocalInspectionMode.current) return remember(res) { BundledImages.loadNow(context, res) }
     val image by produceState(BundledImages.cached(res), res) { value = BundledImages.load(context, res) }
     return image
 }
@@ -77,6 +93,45 @@ fun BundledImage(
                 bitmap = image,
                 contentDescription = contentDescription,
                 contentScale = contentScale,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer { this.alpha = alpha },
+            )
+        }
+    }
+}
+
+/**
+ * A full-size wallpaper that opens instantly: the [thumb] (already decoded for the grid) shows
+ * straight away and the full image, decoded off the main thread, fades in over it. Decoding the
+ * full image on the main thread used to stall the grow-in animation.
+ */
+@Composable
+fun WallpaperImage(
+    @DrawableRes thumb: Int,
+    @DrawableRes full: Int,
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val inspection = LocalInspectionMode.current
+    val image by produceState(
+        initialValue = if (inspection) BundledImages.loadNow(context, full) else null,
+        key1 = full,
+    ) { if (value == null) value = BundledImages.loadUncached(context, full) }
+    val reduced = LocalReducedMotion.current
+    val alpha by animateFloatAsState(
+        targetValue = if (image != null) 1f else 0f,
+        animationSpec = if (reduced) tween(0) else tween(Motion.MEDIUM),
+        label = "wallpaperFull",
+    )
+    Box(modifier) {
+        BundledImage(res = thumb, contentDescription = contentDescription, modifier = Modifier.fillMaxSize())
+        image?.let {
+            Image(
+                bitmap = it,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer { this.alpha = alpha },

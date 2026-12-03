@@ -1,12 +1,13 @@
 # Progress log
 
 Where the project stands and what comes next. Update the **Now** and **Next** sections in the
-same change as the work. Last updated: 2026-11-30.
+same change as the work. Last updated: 2026-12-03.
 
-## Now (as of commit after `9a358f4`)
+## Now (as of commit after `5526bee`)
 
-- **Builds:** `assembleDebug`, `assembleStaging`, `test` (10 tests) and `lint` pass. Lint shows 3
-  known warnings (targetSdk 36 not newest; AGP 9.5.0 available ×2).
+- **Builds:** `assembleDebug`, `assembleStaging`, `test` (10 tests) and `lint` pass. Lint shows 0
+  errors; its warnings are all "targetSdk not newest" or "newer version available" notices (11 on
+  2026-12-02, as AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00 and others came out).
 - **Runs on:** Nothing Phone A142P (Android 15) and the `Medium_Phone_API_37.0` emulator.
 - **Widgets:** 22 designs across 6 themes, all on the 6 size receivers:
   - Horizon: `clock_quote`
@@ -16,13 +17,18 @@ same change as the work. Last updated: 2026-11-30.
   - Bauhaus: `white_disc`
   - Comic: `battery`, `bubble_clock`, `calendar_page`, `city_panel`, `masthead`, `search`,
     `sound_effect`, `to_be_continued`
-- **App:** four tabs (Home, Widgets, Wallpapers, Settings) under a floating pill tab bar; design
-  detail page with add-widget sheet; design chooser for the system picker; Light/Dark/System
-  theme; violet accent; tabs rise in on switch; images load off the main thread.
+- **App:** four tabs (Home, Widgets, Wallpapers, Settings) under a floating pill tab bar that
+  content scrolls behind and that hides on detail pages and the wallpaper preview; two-column
+  design grid; design detail page with a facts card, pinned add button and add-widget sheet;
+  design chooser with selection feedback; Light/Dark/System theme; violet accent; tabs rise in on
+  switch; images and widget previews load off the main thread (previews cached).
 - **Wallpapers:** 25 in one grid: Glass ×6, Clay ×6, Clay Night ×6 (Blender renders), Landscapes ×6
   (owner's AI images), Comic ×1. About 7.3 MB including thumbnails and theme backdrops.
+- **Previews:** every screen has light/dark Android Studio previews; `./gradlew recordRoborazziDebug`
+  renders them to `app/screenshots/` without a phone or emulator (8 screens, 16 images).
 - **Not verified on the phone yet:** the 2026-11-03 round (floating tab bar, violet accent,
-  rising tab transition, new Home images, wallpaper grid). It was seen on the emulator only.
+  rising tab transition, new Home images, wallpaper grid; seen on the emulator only) and the
+  2026-12-03 UX pass (seen in screenshots only).
 
 ## History
 
@@ -33,14 +39,18 @@ same change as the work. Last updated: 2026-11-30.
 | 2026-11-02 | `1e49e8f` | Redesign: design tokens, Inter, Light/Dark/System setting, regrouped Settings with segmented controls, directional tab transitions, carousel without parallax |
 | 2026-11-03 | `b63ca4a` | Wallpaper library: Blender render pipeline (`tools/wallpapers`), 18 renders + 6 landscapes, thumbnails, collections |
 | 2026-11-03 | `9a358f4` | Smoother app: one-grid Wallpapers tab, `BundledImage` async loading, floating tab bar, rising tab transitions, violet accent, new theme backdrops, Staging build type, no tab-switch haptic, fixed "Both" button |
-| 2026-11-30 | (this commit) | Handoff: `design/` (canvas copy + source images), `docs/SETUP.md`, `docs/DECISIONS.md`, this log, `tools/dev/build-guarded.sh`, README and CLAUDE.md "start here" sections |
+| 2026-11-30 | `5526bee` | Handoff: `design/` (canvas copy + source images), `docs/SETUP.md`, `docs/DECISIONS.md`, this log, `tools/dev/build-guarded.sh`, README and CLAUDE.md "start here" sections |
+| 2026-12-02 | (this commit) | Screen previews and screenshots: every screen split into `XScreen` + stateless `XContent` with light/dark `@PhonePreviews`; Roborazzi + Robolectric screenshot test (`recordRoborazziDebug` → `app/screenshots/`, 7 screens × 2 modes), skipped by plain `test` |
+| 2026-12-03 | (this commit) | UX pass: `AppShell` (content under the floating bar, `LocalBottomSpace`, bar hidden on detail pages and the wallpaper preview), two-column design grid with a shared `DesignCard`, detail facts card and pinned add button, Home empty state with "Browse widgets", chooser with "Current" badge, selection ring, check and haptic (and reconfiguring keeps the widget's options), wallpaper preview loads the full image off the main thread, cached widget previews, `ButtonHeight` token |
 
 ## Next
 
 Roughly in priority order. Items marked **(ask)** need the owner's decision first.
 
-1. **Check the 2026-11-03 round on the phone** with the Staging build: tab bar, transitions,
-   Home images, wallpaper grid, light and dark.
+1. **Check the 2026-11-03 round and the 2026-12-03 UX pass on the phone** with the Staging
+   build: tab bar (hides on detail pages), transitions, design grid, chooser, wallpaper preview,
+   light and dark. Measure jank with `adb shell dumpsys gfxinfo com.hundredwidgets.app` while
+   scrolling the Widgets grid.
 2. **Next batch of ~10 designs.** They need new storage (Room tables) or per-widget settings:
    Comic alarm, daily strip, to-do bubble, mood; Paper to-do, water; Signal time zone, countdown,
    battery mode. Follow the checklist in CLAUDE.md and the boards in `design/canvas/`.

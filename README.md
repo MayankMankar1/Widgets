@@ -107,7 +107,7 @@ tools/dev/        build-guarded.sh (Gradle with a low-disk guard)
 | Widget engine | `HundredWidget` (one GlanceAppWidget for all sizes), 6 size receivers + widget info XML, `WidgetPinner` + `PinResultReceiver`, `WidgetUpdater` (refresh by data source, reconcile), error and "tap to choose" layouts | Responsive sizes (uses `SizeMode.Single`), generated picker previews |
 | Designs (22) | Horizon 1, Noir 2, Paper 4, Signal 6, Bauhaus 1, Comic 8 (rows marked **built** in §5); real theme fonts; pre-rendered Comic art | About 50 more v1 designs. Next batch needs new storage or a settings screen: to-dos, mood, water, countdown, time zone, alarm, daily strip, signal strength, battery saver. A midnight `DATE` refresh job (date-derived text updates on the next widget redraw today) |
 | Data | Room `widget_instances` + `favorites`, settings DataStore, `DeviceSnapshot` store, battery collector, `RefreshWorker`, `WidgetRefreshCoordinator` | Calendar, steps, alarm and DND collectors; to-do/habit/mood tables |
-| App | Four tabs (Home with a snapping scenes carousel, Widgets catalogue with live previews on wallpaper backdrops, Wallpapers with 25 bundled wallpapers (Glass, Landscapes, Clay, Clay Night and the Comic scene) in one two-column grid and a full-screen preview, Settings grouped into Appearance, Widgets, Help and About), design detail with an add-widget sheet, design chooser (`ConfigureActivity`). Floating pill tab bar, tabs that rise into place, motion system, shared-element transitions, haptics and reduced-motion support (`app/ui/motion`). Bundled images decode off the main thread (`BundledImage`); each widget theme is shown on one of the app's wallpapers (`ThemeInfo`). Design system (Inter type scale, spacing, radius and colour tokens in `app/ui/theme/Theme.kt`) with Light, Dark and System modes chosen in Settings (rules in [`docs/ux-guide.md`](docs/ux-guide.md)) | Apply-scene checklist, online wallpaper catalogue, permissions screens, Firebase |
+| App | Four tabs (Home with a snapping scenes carousel, Widgets catalogue with live previews on wallpaper backdrops, Wallpapers with 25 bundled wallpapers (Glass, Landscapes, Clay, Clay Night and the Comic scene) in one two-column grid and a full-screen preview, Settings grouped into Appearance, Widgets, Help and About), design detail with an add-widget sheet, design chooser (`ConfigureActivity`). Floating pill tab bar over the content (hidden on detail pages), two-column design grid, tabs that rise into place, motion system, shared-element transitions, haptics and reduced-motion support (`app/ui/motion`). Bundled images decode off the main thread (`BundledImage`); each widget theme is shown on one of the app's wallpapers (`ThemeInfo`). Design system (Inter type scale, spacing, radius and colour tokens in `app/ui/theme/Theme.kt`) with Light, Dark and System modes chosen in Settings (rules in [`docs/ux-guide.md`](docs/ux-guide.md)) | Apply-scene checklist, online wallpaper catalogue, permissions screens, Firebase |
 | Tests | `InstanceConfigTest`, `WidgetRegistryTest`, `EngineContractTest` (10 tests, all passing) | Glance, Room migration, screenshot tests |
 
 ---
@@ -182,7 +182,7 @@ Bottom navigation with four tabs: **Home**, **Widgets**, **Wallpapers**, **Setti
   - size
   - which permissions it needs, and why
   - favourite button
-  - **Add to home screen**
+  - **Add to home screen**, pinned at the bottom (the tab bar hides on detail pages)
 
 ### Wallpapers
 - One two-column grid of tall rounded thumbnails, no sections or captions. Collections are interleaved so neighbours differ. The grid loads only thumbnails (`wpt_*`); the full image loads in the preview.
@@ -1141,10 +1141,16 @@ With these settings a clean `assembleDebug` took about 2½ minutes on a 14 GB la
 ./gradlew test                     # unit tests (JVM)
 ./gradlew connectedDebugAndroidTest # instrumented tests on a device
 ./gradlew lint                     # Android lint
-./gradlew verifyRoborazziDebug     # screenshot tests
+./gradlew recordRoborazziDebug     # screenshots of every app screen, light and dark → app/screenshots/
+./gradlew verifyRoborazziDebug     # compare against recorded screenshots
 ./gradlew bundleRelease            # Play Store bundle (needs signing config)
 ./gradlew installStaging           # release-speed build signed with the debug key, to judge smoothness
 ```
+
+### Previews and screenshots
+- **Android Studio previews:** every screen has a `@PhonePreviews` function (light and dark, 412×892 dp, in the real app frame with the tab bar where the app shows it) at the bottom of its file. Open the file and switch the editor to **Split**. Screens are split into `XScreen` (reads the view model) and `XContent` (draws), so previews pass sample data and need no Hilt.
+- **Screenshots without a phone:** `./gradlew recordRoborazziDebug` draws the same previews with Robolectric and Roborazzi into `app/screenshots/` (not committed). `ScreenScreenshotTest` lists the screens; add new previews there. A plain `test` skips these tests because Robolectric is slow and needs about 1 GB of RAM; the first run also downloads about 300 MB of Robolectric files.
+- Previews run with reduced motion, so they show each screen settled, and load images and widget previews immediately (`LocalInspectionMode`).
 
 ### Working in VS Code
 Android Studio stays the full IDE (Compose previews, debugger). VS Code is a lighter option for editing:

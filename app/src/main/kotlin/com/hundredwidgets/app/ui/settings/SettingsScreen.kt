@@ -15,12 +15,16 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hundredwidgets.app.BuildConfig
 import com.hundredwidgets.app.R
+import com.hundredwidgets.app.navigation.LocalBottomSpace
 import com.hundredwidgets.app.ui.components.ScreenTitle
 import com.hundredwidgets.app.ui.components.SegmentedControl
 import com.hundredwidgets.app.ui.components.SettingsGroup
 import com.hundredwidgets.app.ui.components.SettingsItem
 import com.hundredwidgets.app.ui.motion.enterOnce
+import com.hundredwidgets.app.ui.preview.PhonePreviews
+import com.hundredwidgets.app.ui.preview.PreviewPhone
 import com.hundredwidgets.app.ui.theme.Spacing
+import com.hundredwidgets.core.data.DEFAULT_REFRESH_MINUTES
 import com.hundredwidgets.core.data.REFRESH_INTERVAL_OPTIONS
 import com.hundredwidgets.core.model.AppTheme
 import com.hundredwidgets.core.model.ClockFormat
@@ -31,13 +35,33 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     val appTheme by viewModel.appTheme.collectAsStateWithLifecycle()
     val clockFormat by viewModel.clockFormat.collectAsStateWithLifecycle()
     val refreshInterval by viewModel.refreshIntervalMinutes.collectAsStateWithLifecycle()
+    SettingsContent(
+        appTheme = appTheme,
+        clockFormat = clockFormat,
+        refreshInterval = refreshInterval,
+        onAppTheme = viewModel::setAppTheme,
+        onClockFormat = viewModel::setClockFormat,
+        onRefreshInterval = viewModel::setRefreshIntervalMinutes,
+    )
+}
+
+/** Settings without its view model, for previews and screenshot tests. */
+@Composable
+fun SettingsContent(
+    appTheme: AppTheme,
+    clockFormat: ClockFormat,
+    refreshInterval: Int,
+    onAppTheme: (AppTheme) -> Unit,
+    onClockFormat: (ClockFormat) -> Unit,
+    onRefreshInterval: (Int) -> Unit,
+) {
     val seen = remember { mutableSetOf<Any>() }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(bottom = Spacing.section),
+            .padding(bottom = LocalBottomSpace.current + Spacing.section),
         verticalArrangement = Arrangement.spacedBy(Spacing.xxl),
     ) {
         ScreenTitle(text = stringResource(R.string.tab_settings))
@@ -52,7 +76,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                     options = AppTheme.entries.toList(),
                     selected = appTheme,
                     label = { stringResource(it.label()) },
-                    onSelect = viewModel::setAppTheme,
+                    onSelect = onAppTheme,
                 )
             }
         }
@@ -66,7 +90,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                     options = ClockFormat.entries.toList(),
                     selected = clockFormat,
                     label = { stringResource(it.label()) },
-                    onSelect = viewModel::setClockFormat,
+                    onSelect = onClockFormat,
                 )
             }
             SettingsItem(
@@ -78,7 +102,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                     options = REFRESH_INTERVAL_OPTIONS,
                     selected = refreshInterval,
                     label = { stringResource(R.string.settings_minutes, it) },
-                    onSelect = viewModel::setRefreshIntervalMinutes,
+                    onSelect = onRefreshInterval,
                 )
             }
         }
@@ -111,4 +135,19 @@ private fun ClockFormat.label(): Int = when (this) {
     ClockFormat.SYSTEM -> R.string.settings_clock_system
     ClockFormat.H12 -> R.string.settings_clock_12
     ClockFormat.H24 -> R.string.settings_clock_24
+}
+
+@PhonePreviews
+@Composable
+internal fun SettingsPreview() {
+    PreviewPhone(selectedTab = 3) {
+        SettingsContent(
+            appTheme = AppTheme.SYSTEM,
+            clockFormat = ClockFormat.SYSTEM,
+            refreshInterval = DEFAULT_REFRESH_MINUTES,
+            onAppTheme = {},
+            onClockFormat = {},
+            onRefreshInterval = {},
+        )
+    }
 }
