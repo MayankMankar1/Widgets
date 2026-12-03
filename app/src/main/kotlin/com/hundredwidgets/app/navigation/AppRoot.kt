@@ -10,8 +10,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
@@ -19,7 +17,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
@@ -58,11 +55,11 @@ private val tabs = listOf(
     TopLevelTab(SettingsRoute, SettingsRoute::class, R.string.tab_settings, R.drawable.ic_tab_settings),
 )
 
-private val tabBarItems = tabs.map { TabBarItem(it.label, it.icon) }
+internal val tabBarItems = tabs.map { TabBarItem(it.label, it.icon) }
 
 /**
- * Tabs swap with a fade and a short rise from below. The design detail
- * page fades in while its wallpaper backdrop and title morph from the tapped card.
+ * Tabs swap with a fade and a short rise from below. The design detail page fades in while its
+ * wallpaper backdrop and title morph from the tapped card, and the tab bar slides away.
  */
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -77,21 +74,17 @@ fun AppRoot() {
     SideEffect { if (currentTab >= 0) lastTab = currentTab }
     val selectedTab = if (currentTab >= 0) currentTab else lastTab
 
-    Scaffold(
-        bottomBar = {
-            TabBar(
-                items = tabBarItems,
-                selected = selectedTab,
-                onSelect = { index -> navController.navigateToTab(tabs[index].route) },
-            )
-        },
-    ) { padding ->
+    // Detail pages hide the tab bar, so their own bottom action sits in thumb reach.
+    AppShell(
+        selectedTab = selectedTab,
+        tabBarAllowed = currentTab >= 0,
+        onSelectTab = { index -> navController.navigateToTab(tabs[index].route) },
+    ) {
         SharedTransitionLayout {
             CompositionLocalProvider(LocalSharedTransitionScope provides this) {
                 NavHost(
                     navController = navController,
                     startDestination = HomeRoute,
-                    modifier = Modifier.padding(padding),
                     enterTransition = { if (reduced) EnterTransition.None else tabEnter(initialState, targetState) },
                     exitTransition = { if (reduced) ExitTransition.None else tabExit() },
                     popEnterTransition = { if (reduced) EnterTransition.None else tabEnter(initialState, targetState) },
@@ -106,6 +99,7 @@ fun AppRoot() {
                                 onOpenDesign = { designId ->
                                     navController.navigate(DesignDetailRoute(designId.value))
                                 },
+                                onBrowseWidgets = { navController.navigateToTab(WidgetsRoute()) },
                             )
                         }
                     }

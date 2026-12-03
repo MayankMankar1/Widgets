@@ -6,7 +6,7 @@ Guidance for Claude Code (or any AI assistant) working in this repository. `READ
 
 1. Read `docs/PROGRESS.md` (what's done, what's next) and `docs/DECISIONS.md` (why, and the owner's taste). Don't reverse a decision listed there without asking.
 2. Skim this file's rules, then the README section for the area you'll touch.
-3. Check the tree builds before changing anything: `./gradlew assembleDebug test lint` (expect 10 tests passing, lint 0 errors and 3 known warnings). Machine setup and quirks: `docs/SETUP.md`.
+3. Check the tree builds before changing anything: `./gradlew assembleDebug test lint` (expect 10 tests passing and lint 0 errors; its warnings are only "newer version available" notices). Machine setup and quirks: `docs/SETUP.md`.
 4. When you finish a piece of work, update `docs/PROGRESS.md` (Now / History / Next) in the same change.
 
 ## Project in one paragraph
@@ -53,6 +53,7 @@ Run from the repo root. On Windows use `gradlew.bat` (or `./gradlew` from Git Ba
 ./gradlew lint
 ./gradlew bundleRelease
 ./gradlew installStaging   # release speed, debug key: judge smoothness here, not on debug
+./gradlew recordRoborazziDebug   # screenshots of every screen, light and dark → app/screenshots/
 ```
 
 On the dev laptop, build through the disk guard: `bash tools/dev/build-guarded.sh build.log assembleDebug test lint` (stops Gradle if C: runs out). Low-memory Gradle settings: `docs/SETUP.md`.
@@ -150,6 +151,7 @@ Outside the Gradle modules: `design/` (canvas copy and source images), `docs/` (
 - **Strings:** all user-facing text in `strings.xml` (localisation comes later). No hardcoded UI strings.
 - **Comments:** short KDoc on classes explaining *why*; avoid restating code.
 - **App UX and motion:** follow `docs/ux-guide.md`. Durations, easings and springs come only from `app/ui/motion/Motion.kt`; use `pressable`, `enterOnce`, `shimmer` and `sharedHero` rather than one-off animations, and respect `LocalReducedMotion`.
+- **Previews:** each screen is `XScreen` (view model) plus a stateless `XContent`, with a `@PhonePreviews` preview wrapped in `PreviewPhone`. A new screen gets the same, plus an entry in `ScreenScreenshotTest`.
 - **App look:** colours only via `MaterialTheme.colorScheme`, and spacing, corners, icon sizes and type from `Spacing`, `Radius`, `IconSize` and `AppTypography` in `app/ui/theme/Theme.kt`. Every screen must work in light and dark (Settings → Appearance). Widgets never follow the app theme.
 - **Dependencies:** don't add one without saying why.
 

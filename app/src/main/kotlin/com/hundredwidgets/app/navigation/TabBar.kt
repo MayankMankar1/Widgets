@@ -42,6 +42,16 @@ import com.hundredwidgets.app.ui.motion.Motion
 import com.hundredwidgets.app.ui.theme.IconSize
 import com.hundredwidgets.app.ui.theme.Spacing
 
+private val TabHeight = 48.dp
+private val TrackPadding = 6.dp
+
+/**
+ * Height the floating bar takes above the system navigation bar: a 48 dp tab, the track's
+ * padding and the bar's own top and bottom margins. Screens leave this much room (see
+ * `LocalBottomSpace`) so their last item can scroll clear of the bar.
+ */
+val TabBarHeight = TabHeight + TrackPadding * 2 + Spacing.sm + Spacing.md
+
 /** What the tab bar needs to draw one tab. */
 data class TabBarItem(@StringRes val label: Int, @DrawableRes val icon: Int)
 
@@ -72,7 +82,7 @@ fun TabBar(
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surfaceContainer)
                 .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
-                .padding(6.dp)
+                .padding(TrackPadding)
                 .selectableGroup(),
         ) {
             items.forEachIndexed { index, item ->
@@ -100,7 +110,7 @@ private fun Tab(item: TabBarItem, selected: Boolean, onClick: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .height(48.dp)
+            .height(TabHeight)
             .animateContentSize(if (reduced) snap() else Motion.gentle())
             .clip(CircleShape)
             .background(container)

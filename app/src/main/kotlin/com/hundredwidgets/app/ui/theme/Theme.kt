@@ -119,6 +119,12 @@ object Radius {
     val chip = 12.dp
 }
 
+/** Button heights: 56 dp for a screen's primary action, 48 dp (the minimum touch target) for the rest. */
+object ButtonHeight {
+    val large = 56.dp
+    val small = 48.dp
+}
+
 object IconSize {
     val sm = 18.dp
     val md = 22.dp

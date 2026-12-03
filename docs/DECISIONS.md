@@ -73,6 +73,9 @@ These came up again and again. Treat them as the brief for any UI work.
 
 | Decision | Why | When |
 |---|---|---|
+| Tab bar floats over the content and hides on detail pages and the wallpaper preview (was: shown with the parent tab highlighted) | Lets a detail page pin its main action at the bottom, in thumb reach, without stacking it on the bar; content no longer stops above an empty strip. Easy to revert: `tabBarAllowed` in `AppRoot` | 2026-12-03 |
+| Widgets tab is a two-column grid of `DesignCard`s (4-wide designs span the row); the chooser uses the same card | More designs per screen, the same proven pattern as the wallpaper grid; one card so both places look and respond alike | 2026-12-03 |
+| Chooser confirms a pick (ring, check, haptic) and closes after 450 ms | Closing instantly gave no sign the tap worked | 2026-12-03 |
 | Floating pill tab bar; selected tab expands to show its label | Owner asked for a better nav bar; calmer than Material's bar | 2026-11-03 |
 | Tabs fade in while rising ~30 dp; old tab just fades out | Owner asked for "smooth down-to-up" tab animation. Detail pages keep a plain fade so the card-to-page hero morph reads cleanly | 2026-11-03 |
 | No haptic on tab switch | Owner: it felt bad | 2026-11-03 |
@@ -103,6 +106,7 @@ These came up again and again. Treat them as the brief for any UI work.
 | Test on the real phone first; emulator second | Launchers differ by brand, and the emulator used 5–7 GB RAM on a 14 GB laptop |
 | Builds through `tools/dev/build-guarded.sh` on the dev laptop | C: was nearly full; Gradle plus pagefile growth crashed builds and other apps |
 | Android Studio is the IDE; VS Code optional | Owner tried VS Code, then preferred working through Claude |
+| Screen previews + Roborazzi screenshots (Robolectric, no emulator) | Owner wanted a side-by-side phone preview. Studio's Split view shows the previews; screenshots let a cloud session without an emulator show every screen. Test-only libraries, nothing added to the APK. Plain `test` skips them to stay fast on the 14 GB laptop (2026-12-02) |
 | Cycles renders with CUDA, not OptiX | OptiX kernel failed to load with the installed NVIDIA driver |
 
 ## Still open

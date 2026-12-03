@@ -21,3 +21,6 @@ replay_pid*.log
 
 # Rendered wallpapers (published separately, not from git)
 /tools/wallpapers/out/
+
+# Screenshot test output (./gradlew recordRoborazziDebug)
+/app/screenshots/

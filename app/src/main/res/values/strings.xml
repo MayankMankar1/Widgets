@@ -16,7 +16,9 @@
     <string name="home_subtitle">Pick a scene, set its wallpaper, add its widgets.</string>
     <string name="home_scenes">Scenes</string>
     <string name="home_your_widgets">Your widgets</string>
-    <string name="home_no_widgets">No widgets on your home screen yet. Open a scene or the Widgets tab to add one.</string>
+    <string name="home_no_widgets_title">No widgets yet</string>
+    <string name="home_no_widgets">Pick a scene above, or browse every design and add one in two taps.</string>
+    <string name="home_browse_widgets">Browse widgets</string>
     <string name="home_tip_title">Widgets not updating?</string>
     <string name="home_tip_body">Some phones pause background work to save battery. In your phone\'s battery settings, let 100Widgets run in the background.</string>
     <plurals name="home_design_count">
@@ -38,6 +40,18 @@
     <string name="detail_note_live">The clock runs live on your home screen, with no background updates.</string>
     <string name="detail_note_battery">Battery level refreshes every 15 to 60 minutes (change it in Settings).</string>
     <string name="detail_note_daily">Content changes once a day.</string>
+    <string name="detail_fact_size">Size</string>
+    <string name="detail_fact_size_value">%1$s cells</string>
+    <string name="detail_fact_theme">Theme</string>
+    <string name="detail_fact_updates">Updates</string>
+    <string name="detail_fact_updates_live">Live</string>
+    <string name="detail_fact_updates_battery">Every 15–60 min</string>
+    <string name="detail_fact_updates_daily">Once a day</string>
+    <string name="detail_fact_permissions">Permissions</string>
+    <string name="detail_fact_permissions_none">None needed</string>
+    <string name="permission_calendar">Calendar</string>
+    <string name="permission_activity">Physical activity</string>
+    <string name="permission_dnd">Do Not Disturb access</string>
     <string name="detail_favorite_add">Save to favourites</string>
     <string name="detail_favorite_remove">Remove from favourites</string>
     <string name="detail_sheet_title">Add to your home screen</string>
@@ -92,5 +106,6 @@
 
     <string name="configure_title">Choose a design</string>
     <string name="configure_subtitle">Designs for a %1$s widget</string>
+    <string name="configure_current">Current</string>
     <string name="configure_empty">No designs for this size yet. Remove this widget and try another size.</string>
 </resources>

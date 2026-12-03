@@ -5,7 +5,7 @@ and update it in the same change when a decision changes. Structure follows
 [MockFlow's UX documentation guide](https://mockflow.com/blog/UX-documentation-for-mobile-app-design);
 motion references come from [60fps.design](https://60fps.design) (see the end).
 
-Last updated: 2026-11-02.
+Last updated: 2026-12-03.
 
 ---
 
@@ -20,11 +20,12 @@ Last updated: 2026-11-02.
 ## 2. Core flows
 
 1. **Apply a scene:** Home → swipe the scenes carousel → tap a scene → that theme's designs (Widgets tab, filtered) → design detail → Add.
-2. **Add one widget:** Widgets → (filter) → tap a card (backdrop morphs into the detail page) → **Add to home screen** → sheet explains 2 steps → **Add widget** → launcher's confirm dialog → success check in the sheet.
+2. **Add one widget:** Widgets → (filter) → tap a card in the two-column grid (backdrop morphs into the detail page, the tab bar slides away) → **Add to home screen**, pinned at the bottom → sheet explains 2 steps → **Add widget** → launcher's confirm dialog → success check in the sheet.
    - Error path: the launcher can't pin → the sheet shows manual steps instead of failing silently.
 3. **Set a wallpaper:** Wallpapers → tap a thumbnail (it grows into a full-screen preview with a sample clock) → Home / Lock / Both → in-place progress → success check, preview closes by itself.
    - Error path: "Couldn't set the wallpaper" with the buttons still there to retry.
-4. **Change a placed widget:** long-press it on the home screen → widget settings → design chooser.
+4. **Change a placed widget:** long-press it on the home screen → widget settings → design chooser (its current design carries a "Current" badge) → tap a design: accent ring, check mark and confirm haptic, then the chooser closes by itself. The widget keeps its own options.
+   - Empty path: a size with no designs says so and offers the close button.
 
 ## 3. Screen map
 
@@ -38,7 +39,9 @@ Bottom tabs
 Separate activity: design chooser (opened by the launcher)
 ```
 
-Pages opened from a tab keep that tab highlighted in the bottom bar.
+The floating tab bar shows only on the four tabs. Detail pages and the full-screen wallpaper
+preview slide it away so their main action can sit at the bottom, where the thumb is. Back
+brings the bar back with the tab still selected.
 
 ## 4. Style guide
 
@@ -105,7 +108,8 @@ Theme fonts belong to widgets, not to the app.
 
 - `hero`: scene cards and full-bleed images. `card`: design cards, section cards, settings groups. `tile`: wallpaper tiles. `row`: list rows. `chip`: chips, segmented controls, small thumbnails.
 - 16 dp horizontal screen padding for lists, 20 dp for titles; 24 dp between settings groups.
-- Touch targets at least 48 dp; primary buttons 56 dp tall and full width.
+- Touch targets at least 48 dp. Button heights come from `ButtonHeight`: `large` (56 dp) for a page's main action, full width; `small` (48 dp) for secondary and in-card buttons.
+- Content scrolls behind the floating tab bar: lists end their content padding with `LocalBottomSpace` (tab bar plus navigation bar, or just the navigation bar when the bar is hidden) instead of stopping above it.
 
 ### Components (in `app/ui/components` and `app/ui/motion`)
 | Component | Rule |
@@ -113,7 +117,16 @@ Theme fonts belong to widgets, not to the app.
 | `ScreenTitle` | Every tab starts with one; optional muted subtitle |
 | `SectionCard` | Flat `surfaceContainer` card, `Radius.card`, no elevation |
 | `DesignBackdrop` | Every design is shown on its theme's wallpaper, never on a flat card |
-| `WidgetPreview` | The real widget render; shimmer while it draws, then fades and grows in |
+| `WidgetPreview` | The real widget render, composed off the main thread and cached (32 entries); shimmer while it draws, then fades and grows in. A cached preview appears at once with no reveal |
+| `DesignCard` | One card for the Widgets grid and the chooser: design on its backdrop (square for small sizes at 0.8 scale, a full-width band for 4-wide at 0.75), title and "Theme · size" below. Optional `selected` ring + `SelectionMark`, and a `Badge` in the backdrop's top-left corner |
+| Design grid | Two columns; 4-wide designs span both. `packedForGrid()` holds a wide design back until a half row is filled, so the grid has no holes |
+| `Badge` | Small `primaryContainer` label (`labelSmall`), for example "Current" |
+| `SelectionMark` | 28 dp accent circle with a check; springs in (`bouncy`), fades out (`SHORT`) |
+| Detail facts | One `SectionCard` of label / value rows (size, theme, updates, permissions) split by `outlineVariant` dividers |
+| Pinned action | A detail page's main button sits below its scrolling content, `ButtonHeight.large`, above the navigation bar |
+| Empty state | A `SectionCard` with a title, one line of help and one tonal button to the next step (for example "Browse widgets") |
+| `WallpaperImage` | Shows the shared thumbnail at once, decodes the full wallpaper off the main thread without caching it, then cross-fades it in (`MEDIUM`) |
+| Wallpaper target buttons | Pills on the wallpaper, 48 dp: white with dark text for the main choice ("Both"), translucent white with a 1 dp light border for the others. Fixed colours because they sit on a photo |
 | Scene card | Pager card, 400 dp tall, the theme's backdrop (`ThemeInfo.backdrop`) with a dark scrim for text |
 | `BundledImage` | Every bundled bitmap in a list or card: decoded once off the main thread, shared, fades in. Never `painterResource` for photos in lists |
 | Placed widget row | Wallpaper thumbnail, title, theme · size, chevron |
@@ -121,7 +134,7 @@ Theme fonts belong to widgets, not to the app.
 | `SegmentedControl` | For 2–4 mutually exclusive options (theme, clock format, interval); a pill slides to the choice. Prefer it over radio lists |
 | Bottom sheet | For multi-step actions (add widget); never an alert dialog |
 | Filter chips | `Radius.chip`; selected chip uses `primaryContainer`, shows a check and grows to fit it |
-| `TabBar` | Floating pill (`surfaceContainer`, 1 dp `outlineVariant` border) inset 20 dp from the sides. The selected tab is a `primaryContainer` pill with icon and label; the others show only their icon |
+| `TabBar` | Floating pill (`surfaceContainer`, 1 dp `outlineVariant` border) inset 20 dp from the sides, drawn over the content by `AppShell` (which the previews use too). The selected tab is a `primaryContainer` pill with icon and label; the others show only their icon. A full-screen view hides it with `HideTabBar()` |
 
 ## 5. Motion
 
@@ -141,9 +154,10 @@ All values live in `app/ui/motion/Motion.kt`. Never hard-code a duration or spri
 
 **Patterns**
 - **Tabs:** the old screen fades out (`SHORT`); the new one fades in and rises 4 % of its height (about 30 dp) over `LONG` with `EmphasizedDecelerate`. Opening or leaving a detail page only fades.
-- **Tab bar:** the selected pill widens to show its label and the old one shrinks back (`gentle`); colours cross-fade over `MEDIUM`.
+- **Tab bar:** the selected pill widens to show its label and the old one shrinks back (`gentle`); colours cross-fade over `MEDIUM`. Leaving the tabs, the bar slides down and fades (`MEDIUM`, `EmphasizedAccelerate`); coming back it slides up with `gentle`.
+- **Choosing a design (chooser):** the card's ring turns accent (`MEDIUM`) and a check springs in, with a confirm haptic; the chooser closes after `LONG` so the choice is seen. Further taps are ignored.
 - **Card → detail:** the wallpaper backdrop and the title morph (shared element); the rest fades.
-- **Thumbnail → wallpaper preview:** the image grows to full screen (shared element).
+- **Thumbnail → wallpaper preview:** the thumbnail grows to full screen (shared element), then the sharp full-size image fades in over it (`MEDIUM`).
 - **Press:** cards shrink to 0.96 and spring back (`Modifier.pressable`).
 - **Lists:** items fade and rise 24 dp, staggered, only the first time (`Modifier.enterOnce`); filter changes animate placement (`animateItem`).
 - **Carousel:** snaps with the pager's spring; off-centre cards scale to 0.92 and dim to 60 %. No parallax.
@@ -163,7 +177,7 @@ instantly.
 | Filter chip, setting, carousel settles | `SegmentTick` haptic |
 | Switch tab | Nothing: the bar's own animation is enough, and a tick on every tab change felt noisy |
 | Favourite on / off | `ToggleOn` / `ToggleOff` haptic, heart pops |
-| Widget add requested, wallpaper set | `Confirm` haptic + check mark |
+| Widget add requested, wallpaper set, design chosen in the chooser | `Confirm` haptic + check mark |
 | Wallpaper failed | `Reject` haptic + message, buttons stay for retry |
 | Anything that takes time | Visible progress in place (shimmer or spinner), never a silent wait |
 

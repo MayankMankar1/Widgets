@@ -12,12 +12,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -25,7 +25,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,30 +34,29 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hundredwidgets.app.R
-import com.hundredwidgets.app.ui.components.DesignBackdrop
+import com.hundredwidgets.app.navigation.LocalBottomSpace
+import com.hundredwidgets.app.ui.components.DesignCard
 import com.hundredwidgets.app.ui.components.ScreenTitle
-import com.hundredwidgets.app.ui.components.WidgetPreview
-import com.hundredwidgets.app.ui.components.previewSize
-import com.hundredwidgets.app.ui.motion.HeroKeys
+import com.hundredwidgets.app.ui.components.gridSpan
+import com.hundredwidgets.app.ui.components.packedForGrid
 import com.hundredwidgets.app.ui.motion.Motion
 import com.hundredwidgets.app.ui.motion.enterOnce
-import com.hundredwidgets.app.ui.motion.pressable
-import com.hundredwidgets.app.ui.motion.sharedHero
+import com.hundredwidgets.app.ui.preview.PhonePreviews
+import com.hundredwidgets.app.ui.preview.PreviewPhone
+import com.hundredwidgets.app.ui.theme.IconSize
 import com.hundredwidgets.app.ui.theme.Radius
+import com.hundredwidgets.app.ui.theme.Spacing
 import com.hundredwidgets.core.model.ClockFormat
 import com.hundredwidgets.core.model.DesignId
 import com.hundredwidgets.core.model.Theme
-import com.hundredwidgets.widget.designs.WidgetDesign
 import com.hundredwidgets.widget.designs.WidgetRegistry
 
 @Composable
@@ -68,9 +66,19 @@ fun WidgetsScreen(
     viewModel: WidgetsViewModel = hiltViewModel(),
 ) {
     val clockFormat by viewModel.clockFormat.collectAsStateWithLifecycle()
+    WidgetsContent(initialThemeId = initialThemeId, clockFormat = clockFormat, onOpenDesign = onOpenDesign)
+}
+
+/** The catalogue without its view model, for previews and screenshot tests. */
+@Composable
+fun WidgetsContent(
+    initialThemeId: String?,
+    clockFormat: ClockFormat,
+    onOpenDesign: (DesignId) -> Unit,
+) {
     var selectedThemeId by rememberSaveable(initialThemeId) { mutableStateOf(initialThemeId) }
     val designs = remember(selectedThemeId) {
-        selectedThemeId?.let { Theme.fromId(it) }?.let(WidgetRegistry::forTheme) ?: WidgetRegistry.all
+        (selectedThemeId?.let { Theme.fromId(it) }?.let(WidgetRegistry::forTheme) ?: WidgetRegistry.all).packedForGrid()
     }
     val haptics = LocalHapticFeedback.current
     val seen = remember { mutableSetOf<Any>() }
@@ -90,7 +98,7 @@ fun WidgetsScreen(
                     (slideOutVertically { if (up) -it else it } + fadeOut())
             },
             label = "designCount",
-            modifier = Modifier.padding(start = 20.dp, bottom = 8.dp),
+            modifier = Modifier.padding(start = Spacing.screen, bottom = Spacing.sm),
         ) { count ->
             Text(
                 pluralStringResource(R.plurals.home_design_count, count, count),
@@ -104,8 +112,8 @@ fun WidgetsScreen(
         LaunchedEffect(selectedChip) { chipState.animateScrollToItem(selectedChip) }
         LazyRow(
             state = chipState,
-            contentPadding = PaddingValues(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(horizontal = Spacing.lg),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
             item(key = "all") {
                 ThemeChip(
@@ -122,11 +130,19 @@ fun WidgetsScreen(
                 )
             }
         }
-        LazyColumn(
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            contentPadding = PaddingValues(
+                start = Spacing.lg,
+                end = Spacing.lg,
+                top = Spacing.lg,
+                bottom = LocalBottomSpace.current + Spacing.lg,
+            ),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+            verticalArrangement = Arrangement.spacedBy(Spacing.md),
+            modifier = Modifier.fillMaxSize(),
         ) {
-            items(designs, key = { it.id.value }) { design ->
+            items(designs, key = { it.id.value }, span = { it.gridSpan() }) { design ->
                 DesignCard(
                     design = design,
                     clockFormat = clockFormat,
@@ -151,7 +167,7 @@ private fun ThemeChip(label: String, selected: Boolean, onClick: () -> Unit) {
         onClick = onClick,
         label = { Text(label) },
         leadingIcon = if (selected) {
-            { Icon(painterResource(R.drawable.ic_check), contentDescription = null, Modifier.size(18.dp)) }
+            { Icon(painterResource(R.drawable.ic_check), contentDescription = null, Modifier.size(IconSize.sm)) }
         } else {
             null
         },
@@ -172,46 +188,11 @@ private fun ThemeChip(label: String, selected: Boolean, onClick: () -> Unit) {
     )
 }
 
+
+@PhonePreviews
 @Composable
-private fun DesignCard(
-    design: WidgetDesign,
-    clockFormat: ClockFormat,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val shape = RoundedCornerShape(Radius.card)
-    val title = stringResource(design.title)
-    Surface(
-        shape = shape,
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .pressable(onClickLabel = stringResource(R.string.action_open), onClick = onClick),
-    ) {
-        Column {
-            DesignBackdrop(
-                design = design,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(design.size.previewSize().height * cardScale(design) + 48.dp),
-            ) {
-                WidgetPreview(design = design, clockFormat = clockFormat, scale = cardScale(design))
-            }
-            Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
-                Text(
-                    title,
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.sharedHero(HeroKeys.designTitle(design.id.value)),
-                )
-                Text(
-                    "${design.theme.displayName} · ${design.size.label}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
+internal fun WidgetsPreview() {
+    PreviewPhone(selectedTab = 1) {
+        WidgetsContent(initialThemeId = null, clockFormat = ClockFormat.H24, onOpenDesign = {})
     }
 }
-
-private fun cardScale(design: WidgetDesign): Float = if (design.size.columns == 4) 0.75f else 0.8f

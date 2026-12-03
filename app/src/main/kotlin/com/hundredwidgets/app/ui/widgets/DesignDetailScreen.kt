@@ -27,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconToggleButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -53,16 +54,26 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hundredwidgets.app.R
+import com.hundredwidgets.app.navigation.LocalBottomSpace
 import com.hundredwidgets.app.ui.components.DesignBackdrop
 import com.hundredwidgets.app.ui.components.WidgetPreview
+import com.hundredwidgets.app.ui.components.isWide
 import com.hundredwidgets.app.ui.motion.HeroKeys
 import com.hundredwidgets.app.ui.motion.LocalReducedMotion
 import com.hundredwidgets.app.ui.motion.Motion
 import com.hundredwidgets.app.ui.motion.enterOnce
 import com.hundredwidgets.app.ui.motion.sharedHero
+import com.hundredwidgets.app.ui.preview.PhonePreviews
+import com.hundredwidgets.app.ui.preview.PreviewPhone
+import com.hundredwidgets.app.ui.theme.ButtonHeight
+import com.hundredwidgets.app.ui.theme.IconSize
+import com.hundredwidgets.app.ui.theme.Radius
+import com.hundredwidgets.app.ui.theme.Spacing
+import com.hundredwidgets.core.model.AppPermission
 import com.hundredwidgets.core.model.ClockFormat
 import com.hundredwidgets.core.model.DataSource
 import com.hundredwidgets.widget.designs.WidgetDesign
+import com.hundredwidgets.widget.designs.WidgetRegistry
 import kotlinx.coroutines.launch
 
 @Composable
@@ -72,7 +83,7 @@ fun DesignDetailScreen(
 ) {
     val design = viewModel.design
     if (design == null) {
-        Column(Modifier.padding(20.dp)) {
+        Column(Modifier.padding(Spacing.screen)) {
             Text(stringResource(R.string.detail_not_found))
             TextButton(onClick = onBack) { Text(stringResource(R.string.action_back)) }
         }
@@ -80,79 +91,104 @@ fun DesignDetailScreen(
     }
     val clockFormat by viewModel.clockFormat.collectAsStateWithLifecycle()
     val isFavorite by viewModel.isFavorite.collectAsStateWithLifecycle()
+    DesignDetailContent(
+        design = design,
+        clockFormat = clockFormat,
+        isFavorite = isFavorite,
+        onBack = onBack,
+        onToggleFavorite = viewModel::toggleFavorite,
+        onAdd = viewModel::addToHomeScreen,
+    )
+}
+
+/** The detail page without its view model, for previews and screenshot tests. */
+@Composable
+fun DesignDetailContent(
+    design: WidgetDesign,
+    clockFormat: ClockFormat,
+    isFavorite: Boolean,
+    onBack: () -> Unit,
+    onToggleFavorite: () -> Unit,
+    onAdd: () -> PinOutcome,
+) {
     var showAddSheet by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
     val seen = remember { mutableSetOf<Any>() }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState()),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(start = 4.dp, end = 12.dp, top = 4.dp),
-        ) {
-            IconButton(onClick = onBack) {
-                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.action_back))
-            }
-            Spacer(Modifier.weight(1f))
-            FavoriteButton(
-                isFavorite = isFavorite,
-                onToggle = {
-                    haptics.performHapticFeedback(
-                        if (isFavorite) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn,
-                    )
-                    viewModel.toggleFavorite()
-                },
-            )
-        }
-        DesignBackdrop(
-            design = design,
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .fillMaxWidth()
-                .height(340.dp)
-                .clip(RoundedCornerShape(32.dp)),
-        ) {
-            WidgetPreview(
-                design = design,
-                clockFormat = clockFormat,
-                scale = if (design.size.columns == 4) 0.85f else 1f,
-            )
-        }
+    Column(Modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState()),
         ) {
-            Text(
-                stringResource(design.title),
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.sharedHero(HeroKeys.designTitle(design.id.value)),
-            )
-            Text(
-                "${design.theme.displayName} · ${design.size.label}",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.enterOnce(index = 1, key = "meta", seen = seen),
-            )
-            Text(
-                stringResource(updateNote(design)),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.enterOnce(index = 2, key = "note", seen = seen),
-            )
-            Spacer(Modifier.height(12.dp))
-            Button(
-                onClick = { showAddSheet = true },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp)
-                    .enterOnce(index = 3, key = "add", seen = seen),
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(start = Spacing.xs, end = Spacing.md, top = Spacing.xs),
             ) {
-                Icon(painterResource(R.drawable.ic_add), contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.detail_add), style = MaterialTheme.typography.titleSmall)
+                IconButton(onClick = onBack) {
+                    Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.action_back))
+                }
+                Spacer(Modifier.weight(1f))
+                FavoriteButton(
+                    isFavorite = isFavorite,
+                    onToggle = {
+                        haptics.performHapticFeedback(
+                            if (isFavorite) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn,
+                        )
+                        onToggleFavorite()
+                    },
+                )
             }
+            DesignBackdrop(
+                design = design,
+                modifier = Modifier
+                    .padding(horizontal = Spacing.lg)
+                    .fillMaxWidth()
+                    .height(340.dp)
+                    .clip(RoundedCornerShape(Radius.hero)),
+            ) {
+                WidgetPreview(
+                    design = design,
+                    clockFormat = clockFormat,
+                    scale = if (design.isWide) 0.85f else 1f,
+                )
+            }
+            Column(
+                modifier = Modifier.padding(horizontal = Spacing.screen, vertical = Spacing.xl),
+                verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+            ) {
+                Text(
+                    stringResource(design.title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.sharedHero(HeroKeys.designTitle(design.id.value)),
+                )
+                Text(
+                    stringResource(updateNote(design)),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.enterOnce(index = 1, key = "note", seen = seen),
+                )
+            }
+            DesignFacts(
+                design = design,
+                modifier = Modifier
+                    .padding(horizontal = Spacing.lg)
+                    .padding(bottom = Spacing.xl)
+                    .enterOnce(index = 2, key = "facts", seen = seen),
+            )
+        }
+        // The one action on this page stays at the bottom, in thumb reach, however far it scrolls.
+        Button(
+            onClick = { showAddSheet = true },
+            modifier = Modifier
+                .padding(horizontal = Spacing.lg)
+                .padding(top = Spacing.sm, bottom = LocalBottomSpace.current + Spacing.md)
+                .fillMaxWidth()
+                .height(ButtonHeight.large),
+        ) {
+            Icon(painterResource(R.drawable.ic_add), contentDescription = null, modifier = Modifier.size(IconSize.md))
+            Spacer(Modifier.width(Spacing.sm))
+            Text(stringResource(R.string.detail_add), style = MaterialTheme.typography.titleSmall)
         }
     }
 
@@ -160,10 +196,53 @@ fun DesignDetailScreen(
         AddWidgetSheet(
             design = design,
             clockFormat = clockFormat,
-            onAdd = viewModel::addToHomeScreen,
+            onAdd = onAdd,
             onDismiss = { showAddSheet = false },
         )
     }
+}
+
+/** Size, how the widget updates, and what it needs: the questions people ask before adding one. */
+@Composable
+private fun DesignFacts(design: WidgetDesign, modifier: Modifier = Modifier) {
+    val permissions = design.permissions.map { stringResource(it.label()) }
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(Radius.card))
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
+    ) {
+        FactRow(stringResource(R.string.detail_fact_size), stringResource(R.string.detail_fact_size_value, design.size.label))
+        FactDivider()
+        FactRow(stringResource(R.string.detail_fact_theme), design.theme.displayName)
+        FactDivider()
+        FactRow(stringResource(R.string.detail_fact_updates), stringResource(updateShort(design)))
+        FactDivider()
+        FactRow(
+            stringResource(R.string.detail_fact_permissions),
+            if (permissions.isEmpty()) stringResource(R.string.detail_fact_permissions_none) else permissions.joinToString(),
+        )
+    }
+}
+
+@Composable
+private fun FactRow(label: String, value: String) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = Spacing.md),
+    ) {
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.weight(1f))
+        Text(value, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun FactDivider() {
+    HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
 }
 
 /** Heart that pops when toggled on; its label tells screen readers what a tap will do. */
@@ -223,11 +302,11 @@ private fun AddWidgetSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 24.dp),
+                .padding(horizontal = Spacing.xxl)
+                .padding(bottom = Spacing.xxl),
         ) { step ->
             when (step) {
-                null -> Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                null -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.lg)) {
                     Text(stringResource(R.string.detail_sheet_title), style = MaterialTheme.typography.titleLarge)
                     DesignBackdrop(
                         design = design,
@@ -235,7 +314,7 @@ private fun AddWidgetSheet(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(200.dp)
-                            .clip(RoundedCornerShape(24.dp)),
+                            .clip(RoundedCornerShape(Radius.card)),
                     ) {
                         WidgetPreview(design = design, clockFormat = clockFormat, scale = 0.6f)
                     }
@@ -251,7 +330,7 @@ private fun AddWidgetSheet(
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp),
+                            .height(ButtonHeight.large),
                     ) {
                         Text(stringResource(R.string.detail_sheet_add), style = MaterialTheme.typography.titleSmall)
                     }
@@ -284,7 +363,7 @@ private fun SheetStep(number: Int, text: String) {
         ) {
             Text(number.toString(), style = MaterialTheme.typography.labelLarge)
         }
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(Spacing.md))
         Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -296,7 +375,7 @@ private fun SheetResult(success: Boolean, title: String, body: String, onDone: (
     LaunchedEffect(Unit) { mark.animateTo(1f, Motion.bouncy()) }
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.md),
         modifier = Modifier.fillMaxWidth(),
     ) {
         if (success) {
@@ -324,15 +403,43 @@ private fun SheetResult(success: Boolean, title: String, body: String, onDone: (
             onClick = onDone,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(56.dp),
+                .height(ButtonHeight.large),
         ) {
             Text(stringResource(R.string.action_done))
         }
     }
 }
 
+private fun updateShort(design: WidgetDesign): Int = when {
+    DataSource.BATTERY in design.needs -> R.string.detail_fact_updates_battery
+    design.needs.isEmpty() -> R.string.detail_fact_updates_live
+    else -> R.string.detail_fact_updates_daily
+}
+
+private fun AppPermission.label(): Int = when (this) {
+    AppPermission.READ_CALENDAR -> R.string.permission_calendar
+    AppPermission.ACTIVITY_RECOGNITION -> R.string.permission_activity
+    AppPermission.NOTIFICATION_POLICY -> R.string.permission_dnd
+}
+
 private fun updateNote(design: WidgetDesign): Int = when {
     DataSource.BATTERY in design.needs -> R.string.detail_note_battery
     design.needs.isEmpty() -> R.string.detail_note_live
     else -> R.string.detail_note_daily
+}
+
+@PhonePreviews
+@Composable
+internal fun DesignDetailPreview() {
+    // No tab bar: the app hides it on detail pages.
+    PreviewPhone {
+        DesignDetailContent(
+            design = WidgetRegistry.all.first(),
+            clockFormat = ClockFormat.H24,
+            isFavorite = true,
+            onBack = {},
+            onToggleFavorite = {},
+            onAdd = { PinOutcome.REQUESTED },
+        )
+    }
 }

@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+    alias(libs.plugins.roborazzi)
 }
 
 android {
@@ -52,6 +53,23 @@ android {
         compose = true
         buildConfig = true
     }
+
+    testOptions {
+        // Robolectric needs the app's resources (fonts, images) to draw screenshots.
+        unitTests.isIncludeAndroidResources = true
+    }
+}
+
+roborazzi {
+    // `./gradlew recordRoborazziDebug` writes one PNG per screen, light and dark, here.
+    outputDir.set(layout.projectDirectory.dir("screenshots"))
+}
+
+// Screenshot tests start Robolectric (slow, ~1 GB RAM), so a plain `test` skips them; only the
+// Roborazzi tasks (record/compare/verify) run them.
+tasks.withType<Test>().configureEach {
+    val roborazziRun = gradle.startParameter.taskNames.any { "Roborazzi" in it }
+    if (!roborazziRun) exclude("**/screenshots/**")
 }
 
 dependencies {
@@ -79,4 +97,10 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
