@@ -89,6 +89,11 @@ fun AppRoot() {
                     exitTransition = { if (reduced) ExitTransition.None else tabExit() },
                     popEnterTransition = { if (reduced) EnterTransition.None else tabEnter(initialState, targetState) },
                     popExitTransition = { if (reduced) ExitTransition.None else tabExit() },
+                    // A back swipe plays the same animation as the back arrow, following the finger.
+                    // Without these, Navigation's default shrinks the old page to 70 % on top of
+                    // our fade and the hero morph, and the two pages overlap mid-swipe.
+                    predictivePopEnterTransition = { _ -> if (reduced) EnterTransition.None else tabEnter(initialState, targetState) },
+                    predictivePopExitTransition = { _ -> if (reduced) ExitTransition.None else tabExit() },
                 ) {
                     composable<HomeRoute> {
                         ProvideNavAnimatedScope(this) {

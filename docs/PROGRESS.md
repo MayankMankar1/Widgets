@@ -42,6 +42,7 @@ same change as the work. Last updated: 2026-12-03.
 | 2026-11-30 | `5526bee` | Handoff: `design/` (canvas copy + source images), `docs/SETUP.md`, `docs/DECISIONS.md`, this log, `tools/dev/build-guarded.sh`, README and CLAUDE.md "start here" sections |
 | 2026-12-02 | (this commit) | Screen previews and screenshots: every screen split into `XScreen` + stateless `XContent` with light/dark `@PhonePreviews`; Roborazzi + Robolectric screenshot test (`recordRoborazziDebug` → `app/screenshots/`, 7 screens × 2 modes), skipped by plain `test` |
 | 2026-12-03 | (this commit) | UX pass: `AppShell` (content under the floating bar, `LocalBottomSpace`, bar hidden on detail pages and the wallpaper preview), two-column design grid with a shared `DesignCard`, detail facts card and pinned add button, Home empty state with "Browse widgets", chooser with "Current" badge, selection ring, check and haptic (and reconfiguring keeps the widget's options), wallpaper preview loads the full image off the main thread, cached widget previews, `ButtonHeight` token |
+| 2026-12-04 | (this commit) | Back-swipe fix: the predictive back gesture now plays the app's own fade (and the hero morph) instead of Navigation's default 70 % shrink, which overlapped the detail page with the grid mid-swipe |
 
 ## Next
 
