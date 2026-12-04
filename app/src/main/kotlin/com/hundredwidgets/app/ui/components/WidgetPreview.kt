@@ -2,6 +2,8 @@ package com.hundredwidgets.app.ui.components
 
 import android.content.Context
 import android.util.LruCache
+import android.view.View
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.RemoteViews
 import androidx.compose.animation.core.animateFloatAsState
@@ -16,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -100,11 +103,27 @@ fun WidgetPreview(
                     .shimmer(RoundedCornerShape(Radius.card)),
             )
         } else {
+            // The widget's layout is inflated on a background thread. Inflating it on the main
+            // thread for every card made going back to the grid stall: six cards were built in
+            // one ~90 ms frame at the start of the return morph.
+            val inflated by produceState<View?>(
+                initialValue = if (inspection) current.apply(context, FrameLayout(context)) else null,
+                current,
+            ) { if (value == null) value = WidgetPreviews.inflate(context, current) }
             AndroidView(
                 factory = { FrameLayout(it) },
                 update = { frame ->
-                    frame.removeAllViews()
-                    frame.addView(current.apply(frame.context, frame))
+                    val view = inflated
+                    if (view != null && view.parent !== frame) {
+                        (view.parent as? ViewGroup)?.removeView(view)
+                        frame.removeAllViews()
+                        frame.addView(view)
+                        if (!reduced && !inspection) {
+                            // It lands a frame or two after its card, so it fades in rather than pops.
+                            view.alpha = 0f
+                            view.animate().alpha(1f).setDuration(Motion.SHORT.toLong()).start()
+                        }
+                    }
                 },
                 modifier = Modifier
                     .requiredSize(size.width, size.height)
@@ -121,6 +140,15 @@ fun WidgetPreview(
 
 /** Composed previews, keyed by design and clock format. RemoteViews hold no bitmaps here, so 32 is small. */
 private object WidgetPreviews {
+    /**
+     * Inflates [views] into real Views off the main thread (they're not attached yet, which is
+     * safe, as with AsyncLayoutInflater). If a view in it ever refuses to be built there, it's
+     * inflated on the caller's (main) thread instead: one slow frame beats a missing preview.
+     */
+    suspend fun inflate(context: Context, views: RemoteViews): View =
+        withContext(Dispatchers.Default) { runCatching { views.apply(context, FrameLayout(context)) }.getOrNull() }
+            ?: views.apply(context, FrameLayout(context))
+
     private val cache = LruCache<String, RemoteViews>(32)
 
     fun key(design: WidgetDesign, clockFormat: ClockFormat) = "${design.id.value}|${clockFormat.name}"

@@ -150,7 +150,7 @@ Outside the Gradle modules: `design/` (canvas copy and source images), `docs/` (
   - app wallpapers are `wp_<name>` (theme ones `wp_<theme>`), with a `wpt_<name>` thumbnail
 - **Strings:** all user-facing text in `strings.xml` (localisation comes later). No hardcoded UI strings.
 - **Comments:** short KDoc on classes explaining *why*; avoid restating code.
-- **App UX and motion:** follow `docs/ux-guide.md`. Durations, easings and springs come only from `app/ui/motion/Motion.kt`; use `pressable`, `enterOnce`, `shimmer` and `sharedHero` rather than one-off animations, and respect `LocalReducedMotion`.
+- **App UX and motion:** follow `docs/ux-guide.md`. Durations, easings and springs come only from `app/ui/motion/Motion.kt`; use `pressable`, `enterOnce`, `shimmer`, `sharedHero` and `sharedHeroScaled` rather than one-off animations, and respect `LocalReducedMotion`. Read the shared-element rules in the ux-guide before adding a morph. Check animations on the phone frame by frame (raw `screencap` bursts take ~150 ms each) and with `dumpsys gfxinfo`, not by eye on Debug.
 - **Previews:** each screen is `XScreen` (view model) plus a stateless `XContent`, with a `@PhonePreviews` preview wrapped in `PreviewPhone`. A new screen gets the same, plus an entry in `ScreenScreenshotTest`.
 - **App look:** colours only via `MaterialTheme.colorScheme`, and spacing, corners, icon sizes and type from `Spacing`, `Radius`, `IconSize` and `AppTypography` in `app/ui/theme/Theme.kt`. Every screen must work in light and dark (Settings → Appearance). Widgets never follow the app theme.
 - **Dependencies:** don't add one without saying why.

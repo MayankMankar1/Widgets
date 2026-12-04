@@ -35,7 +35,7 @@ import com.hundredwidgets.app.ui.motion.HeroKeys
 import com.hundredwidgets.app.ui.motion.LocalReducedMotion
 import com.hundredwidgets.app.ui.motion.Motion
 import com.hundredwidgets.app.ui.motion.pressable
-import com.hundredwidgets.app.ui.motion.sharedHero
+import com.hundredwidgets.app.ui.motion.sharedHeroScaled
 import com.hundredwidgets.app.ui.theme.IconSize
 import com.hundredwidgets.app.ui.theme.Radius
 import com.hundredwidgets.app.ui.theme.Spacing
@@ -112,6 +112,8 @@ fun DesignCard(
         DesignBackdrop(
             design = design,
             hero = hero,
+            // The card's wallpaper is rounded only on top; the title sits below it.
+            heroShape = RoundedCornerShape(topStart = Radius.card, topEnd = Radius.card),
             modifier = Modifier
                 .fillMaxWidth()
                 .then(
@@ -122,7 +124,12 @@ fun DesignCard(
                     },
                 ),
         ) {
-            WidgetPreview(design = design, clockFormat = clockFormat, scale = scale)
+            WidgetPreview(
+                design = design,
+                clockFormat = clockFormat,
+                scale = scale,
+                modifier = if (hero) Modifier.sharedHeroScaled(HeroKeys.designWidget(design.id.value), zIndex = 1f) else Modifier,
+            )
             if (badge != null) {
                 Badge(
                     badge,
@@ -144,7 +151,7 @@ fun DesignCard(
                 style = MaterialTheme.typography.titleSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = if (hero) Modifier.sharedHero(HeroKeys.designTitle(design.id.value)) else Modifier,
+                modifier = if (hero) Modifier.sharedHeroScaled(HeroKeys.designTitle(design.id.value)) else Modifier,
             )
             Text(
                 "${design.theme.displayName} · ${design.size.label}",

@@ -81,6 +81,10 @@ import com.hundredwidgets.app.wallpaper.WallpaperTarget
 import kotlinx.coroutines.delay
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.ui.graphics.Shape
+import java.time.Duration
+import java.time.temporal.ChronoUnit
 
 /**
  * Every wallpaper in one two-column grid, mixed across collections so neighbours differ. Tapping
@@ -163,7 +167,12 @@ fun WallpapersContent(
                                 wallpaper = item,
                                 onClick = { previewingId = item.id },
                                 modifier = Modifier.enterOnce(index = index, key = item.id, seen = seen),
-                                imageModifier = Modifier.wallpaperHero(item, this@SharedTransitionLayout, this@AnimatedContent),
+                                imageModifier = Modifier.wallpaperHero(
+                                    item,
+                                    this@SharedTransitionLayout,
+                                    this@AnimatedContent,
+                                    RoundedCornerShape(Radius.card),
+                                ),
                             )
                         }
                     }
@@ -171,10 +180,28 @@ fun WallpapersContent(
             } else {
                 // Full screen: the tab bar steps aside so the wallpaper and its buttons own the screen.
                 HideTabBar()
+                val reduced = LocalReducedMotion.current
                 WallpaperPreview(
                     wallpaper = wallpaper,
                     status = status,
-                    imageModifier = Modifier.wallpaperHero(wallpaper, this@SharedTransitionLayout, this@AnimatedContent),
+                    imageModifier = Modifier.wallpaperHero(
+                        wallpaper,
+                        this@SharedTransitionLayout,
+                        this@AnimatedContent,
+                        RoundedCornerShape(Radius.hero),
+                    ),
+                    // The morphing picture flies above everything, so the controls would sit
+                    // hidden under it and pop in when it lands. They fade in once it has landed.
+                    controlsModifier = if (reduced) {
+                        Modifier
+                    } else {
+                        with(this@AnimatedContent) {
+                            Modifier.animateEnterExit(
+                                enter = fadeIn(tween(Motion.MEDIUM, delayMillis = Motion.LONG)),
+                                exit = fadeOut(tween(Motion.SHORT)),
+                            )
+                        }
+                    },
                     onSet = { target -> onSetWallpaper(wallpaper, target) },
                     onClose = { previewingId = null },
                 )
@@ -189,6 +216,8 @@ private fun Modifier.wallpaperHero(
     wallpaper: Wallpaper,
     shared: SharedTransitionScope,
     scope: AnimatedVisibilityScope,
+    // Rounds the picture while it flies (it moves on a layer above both screens, outside their clips).
+    clip: Shape,
 ): Modifier {
     if (LocalReducedMotion.current) return this
     return with(shared) {
@@ -196,6 +225,7 @@ private fun Modifier.wallpaperHero(
             sharedContentState = rememberSharedContentState("wallpaper-${wallpaper.id}"),
             animatedVisibilityScope = scope,
             boundsTransform = { _, _ -> tween(Motion.LONG, easing = Motion.Emphasized) },
+            clipInOverlayDuringTransition = OverlayClip(clip),
         )
     }
 }
@@ -227,10 +257,19 @@ private fun WallpaperPreview(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     imageModifier: Modifier = Modifier,
+    controlsModifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val title = wallpaper.title()
-    val now = remember { LocalDateTime.now() }
+    // The sample clock ticks over on the minute, like the real lock screen.
+    var now by remember { mutableStateOf(LocalDateTime.now()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            val nextMinute = now.truncatedTo(ChronoUnit.MINUTES).plusMinutes(1)
+            delay(Duration.between(LocalDateTime.now(), nextMinute).toMillis().coerceAtLeast(0) + 50)
+            now = LocalDateTime.now()
+        }
+    }
     val time = remember(now) {
         now.format(DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm"))
     }
@@ -239,7 +278,11 @@ private fun WallpaperPreview(
     Box(
         modifier
             .fillMaxSize()
-            .padding(start = Spacing.md, end = Spacing.md, top = Spacing.md, bottom = LocalBottomSpace.current + Spacing.md)
+            // The preview hides the tab bar, so it leaves room for the system navigation bar only.
+            // (LocalBottomSpace changes as the bar hides and returns, which moved the bottom edge
+            // while the picture was morphing in and out.)
+            .navigationBarsPadding()
+            .padding(Spacing.md)
             .clip(RoundedCornerShape(Radius.hero)),
     ) {
         WallpaperImage(
@@ -251,7 +294,7 @@ private fun WallpaperPreview(
         IconButton(
             onClick = onClose,
             colors = IconButtonDefaults.iconButtonColors(containerColor = Color(0x66000000), contentColor = Color.White),
-            modifier = Modifier
+            modifier = controlsModifier
                 .align(Alignment.TopStart)
                 .padding(Spacing.md),
         ) {
@@ -260,7 +303,7 @@ private fun WallpaperPreview(
         // Sample lock-screen clock, so the wallpaper is judged with something on top of it.
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier
+            modifier = controlsModifier
                 .align(Alignment.TopCenter)
                 .padding(top = 72.dp),
         ) {
@@ -268,7 +311,7 @@ private fun WallpaperPreview(
             Text(date, color = Color(0xE6FFFFFF), style = MaterialTheme.typography.titleMedium)
         }
         Column(
-            modifier = Modifier
+            modifier = controlsModifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xCC000000))))

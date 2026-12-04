@@ -42,16 +42,20 @@ same change as the work. Last updated: 2026-12-03.
 | 2026-11-30 | `5526bee` | Handoff: `design/` (canvas copy + source images), `docs/SETUP.md`, `docs/DECISIONS.md`, this log, `tools/dev/build-guarded.sh`, README and CLAUDE.md "start here" sections |
 | 2026-12-02 | (this commit) | Screen previews and screenshots: every screen split into `XScreen` + stateless `XContent` with light/dark `@PhonePreviews`; Roborazzi + Robolectric screenshot test (`recordRoborazziDebug` → `app/screenshots/`, 7 screens × 2 modes), skipped by plain `test` |
 | 2026-12-03 | (this commit) | UX pass: `AppShell` (content under the floating bar, `LocalBottomSpace`, bar hidden on detail pages and the wallpaper preview), two-column design grid with a shared `DesignCard`, detail facts card and pinned add button, Home empty state with "Browse widgets", chooser with "Current" badge, selection ring, check and haptic (and reconfiguring keeps the widget's options), wallpaper preview loads the full image off the main thread, cached widget previews, `ButtonHeight` token |
-| 2026-12-04 | (this commit) | Back-swipe fix: the predictive back gesture now plays the app's own fade (and the hero morph) instead of Navigation's default 70 % shrink, which overlapped the detail page with the grid mid-swipe |
+| 2026-12-04 | `087d660` | Back-swipe fix: the predictive back gesture now plays the app's own fade (and the hero morph) instead of Navigation's default 70 % shrink, which overlapped the detail page with the grid mid-swipe |
+| 2026-12-04 | (this commit) | Full test on the phone (frame-by-frame screenshots and `gfxinfo`); eight animation fixes. Card → detail: the widget flies with its wallpaper (`sharedHeroScaled`, it used to vanish and pop in), corners stay round in flight (`OverlayClip`), the title scales instead of re-wrapping to "Analog", the scrim moves with the wallpaper, the description rises in after the title lands, and the Add button no longer jumps up on back. Wallpaper preview: rounded in flight, controls fade in after landing instead of popping, steady bottom edge, the sample clock ticks. Widget previews inflate off the main thread, cutting the stall when returning to the grid from ~100 ms to ~70 ms |
 
 ## Next
 
 Roughly in priority order. Items marked **(ask)** need the owner's decision first.
 
-1. **Check the 2026-11-03 round and the 2026-12-03 UX pass on the phone** with the Staging
-   build: tab bar (hides on detail pages), transitions, design grid, chooser, wallpaper preview,
-   light and dark. Measure jank with `adb shell dumpsys gfxinfo com.hundredwidgets.app` while
-   scrolling the Widgets grid.
+1. **Smoothness follow-ups (ask).** Checked on the phone on 2026-12-04: 2.6–3.8 % janky frames
+   everywhere, cold start 353 ms. Left: going back to the grid still has one ~70 ms frame (the
+   grid composes six cards at once); a Baseline Profile (`profileinstaller` + a benchmark module)
+   is the usual fix. On Home, the last card's text shows below the floating tab bar; a soft fade
+   behind the bar would hide it, but DECISIONS says no gradients in the app UI. Not yet checked on
+   the phone: the chooser (`ConfigureActivity`), and finishing "Add widget" and "Set wallpaper"
+   (they change the real home screen).
 2. **Next batch of ~10 designs.** They need new storage (Room tables) or per-widget settings:
    Comic alarm, daily strip, to-do bubble, mood; Paper to-do, water; Signal time zone, countdown,
    battery mode. Follow the checklist in CLAUDE.md and the boards in `design/canvas/`.

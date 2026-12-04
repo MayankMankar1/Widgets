@@ -90,8 +90,10 @@ release-optimised build (R8, ~10 MB) signed with the debug key, as a second "100
 
 ### On the emulator
 
-There's one AVD, `Medium_Phone_API_37.0` (2 GB RAM). Its files are on C:, so start it without
-writing a snapshot:
+There's one AVD, `Medium_Phone_API_37.0` (2 GB RAM). Since 2026-12-04 its files (7.8 GB with
+snapshots) live in `E:\AndroidAvd`, found through the user environment variable
+`ANDROID_AVD_HOME=E:\AndroidAvd`; a new machine without it keeps AVDs in `%USERPROFILE%\.android\avd`.
+To save disk, start it without writing a snapshot:
 
 ```bash
 "$LOCALAPPDATA/Android/Sdk/emulator/emulator.exe" -avd Medium_Phone_API_37.0 -no-snapshot-save -no-boot-anim -gpu host

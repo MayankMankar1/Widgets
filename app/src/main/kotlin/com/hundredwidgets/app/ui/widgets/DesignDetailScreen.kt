@@ -54,7 +54,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hundredwidgets.app.R
-import com.hundredwidgets.app.navigation.LocalBottomSpace
 import com.hundredwidgets.app.ui.components.DesignBackdrop
 import com.hundredwidgets.app.ui.components.WidgetPreview
 import com.hundredwidgets.app.ui.components.isWide
@@ -62,7 +61,7 @@ import com.hundredwidgets.app.ui.motion.HeroKeys
 import com.hundredwidgets.app.ui.motion.LocalReducedMotion
 import com.hundredwidgets.app.ui.motion.Motion
 import com.hundredwidgets.app.ui.motion.enterOnce
-import com.hundredwidgets.app.ui.motion.sharedHero
+import com.hundredwidgets.app.ui.motion.sharedHeroScaled
 import com.hundredwidgets.app.ui.preview.PhonePreviews
 import com.hundredwidgets.app.ui.preview.PreviewPhone
 import com.hundredwidgets.app.ui.theme.ButtonHeight
@@ -151,6 +150,8 @@ fun DesignDetailContent(
                     design = design,
                     clockFormat = clockFormat,
                     scale = if (design.isWide) 0.85f else 1f,
+                    // Flies with the wallpaper from the card, above it.
+                    modifier = Modifier.sharedHeroScaled(HeroKeys.designWidget(design.id.value), zIndex = 1f),
                 )
             }
             Column(
@@ -160,13 +161,15 @@ fun DesignDetailContent(
                 Text(
                     stringResource(design.title),
                     style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.sharedHero(HeroKeys.designTitle(design.id.value)),
+                    modifier = Modifier.sharedHeroScaled(HeroKeys.designTitle(design.id.value)),
                 )
                 Text(
                     stringResource(updateNote(design)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.enterOnce(index = 1, key = "note", seen = seen),
+                    // Steps 6 and 7 of the stagger (~270 ms): the text rises in as the title lands,
+                    // instead of under it while it's still flying in from the card.
+                    modifier = Modifier.enterOnce(index = 6, key = "note", seen = seen),
                 )
             }
             DesignFacts(
@@ -174,7 +177,7 @@ fun DesignDetailContent(
                 modifier = Modifier
                     .padding(horizontal = Spacing.lg)
                     .padding(bottom = Spacing.xl)
-                    .enterOnce(index = 2, key = "facts", seen = seen),
+                    .enterOnce(index = 7, key = "facts", seen = seen),
             )
         }
         // The one action on this page stays at the bottom, in thumb reach, however far it scrolls.
@@ -182,7 +185,11 @@ fun DesignDetailContent(
             onClick = { showAddSheet = true },
             modifier = Modifier
                 .padding(horizontal = Spacing.lg)
-                .padding(top = Spacing.sm, bottom = LocalBottomSpace.current + Spacing.md)
+                // This page never shows the tab bar, so it leaves room for the system navigation
+                // bar only. (LocalBottomSpace grows the moment you go back, as the bar returns,
+                // which made the button jump up while the page was leaving.)
+                .navigationBarsPadding()
+                .padding(top = Spacing.sm, bottom = Spacing.md)
                 .fillMaxWidth()
                 .height(ButtonHeight.large),
         ) {
