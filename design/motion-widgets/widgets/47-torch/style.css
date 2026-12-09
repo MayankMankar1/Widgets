@@ -1,0 +1,14 @@
+@keyframes e08-fk { 0%,100% { opacity: 1 } 8% { opacity: .86 } 12% { opacity: 1 } 54% { opacity: .92 } 58% { opacity: 1 } }
+@keyframes e08-mo { 0% { transform: translate(0,0); opacity: 0 } 30% { opacity: .9 } 100% { transform: translate(10px,-40px); opacity: 0 } }
+.e08-x { position: absolute; opacity: 0; width: 1px; height: 1px }
+.e08-beam { animation: e08-fk 2.6s linear infinite }
+.e08-m { animation: e08-mo linear infinite }
+.e08-lit { transition: opacity .25s ease }
+.e08-off { display: none }
+.e08-l { cursor: pointer }
+.e08-x:checked ~ .e08-w .e08-lit { opacity: 0 }
+.e08-x:checked ~ .e08-w .e08-on { display: none }
+.e08-x:checked ~ .e08-w .e08-off { display: block }
+.e08-x:checked ~ .e08-w .e08-sw { transform: translateY(14px) }
+.e08-sw { transition: transform .2s ease }
+.e08-x:focus-visible ~ .e08-w .e08-l { outline: 3px solid #FFE680; outline-offset: -8px }

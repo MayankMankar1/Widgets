@@ -1,0 +1,6 @@
+@keyframes b10-ring { from { stroke-dashoffset: 0 } to { stroke-dashoffset: 653.45 } }
+@keyframes b10-sec { from { transform: translateY(0) } to { transform: translateY(-1320px) } }
+@keyframes b10-orb { to { transform: rotate(360deg) } }
+.b10-r { animation: b10-ring 60s linear infinite; animation-delay: -30s; stroke-dasharray: 653.45 }
+.b10-s { animation: b10-sec 60s steps(60) infinite; animation-delay: -30s }
+.b10-o { animation: b10-orb linear infinite; transform-origin: 170px 146px }

@@ -1,0 +1,6 @@
+@keyframes a06-drift { from { transform: translateX(-70px) } to { transform: translateX(70px) } }
+@keyframes a06-beam { 0% { transform: scaleX(1); opacity: .5 } 50% { transform: scaleX(.04); opacity: .12 } 100% { transform: scaleX(-1); opacity: .5 } }
+@keyframes a06-lamp { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.a06-f { animation: a06-drift ease-in-out infinite alternate }
+.a06-b { animation: a06-beam 3.2s ease-in-out infinite alternate; transform-origin: 612px 150px }
+.a06-l { animation: a06-lamp 3.2s ease-in-out infinite }

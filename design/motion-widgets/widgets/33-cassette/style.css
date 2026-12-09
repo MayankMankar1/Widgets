@@ -1,0 +1,2 @@
+@keyframes d03-spin { to { transform: rotate(360deg) } }
+.d03-r { animation: d03-spin 3.2s linear infinite; transform-box: fill-box; transform-origin: center }

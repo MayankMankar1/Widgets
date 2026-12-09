@@ -1,0 +1,4 @@
+@keyframes c07-m { 0%,100% { border-radius: 58% 42% 48% 52% / 46% 54% 46% 54%; transform: rotate(0deg) translateY(0) } 33% { border-radius: 44% 56% 60% 40% / 56% 42% 58% 44%; transform: rotate(7deg) translateY(-6px) } 66% { border-radius: 54% 46% 40% 60% / 42% 60% 40% 58%; transform: rotate(-6deg) translateY(4px) } }
+@keyframes c07-bl { 0%,92%,100% { transform: scaleY(1) } 96% { transform: scaleY(.1) } }
+.c07-b { animation: c07-m 8s ease-in-out infinite; background: linear-gradient(140deg, #FF8FB1, #8F6BFF) }
+.c07-e { animation: c07-bl 4s ease-in-out infinite }

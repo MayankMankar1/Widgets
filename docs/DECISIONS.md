@@ -99,6 +99,19 @@ These came up again and again. Treat them as the brief for any UI work.
 | Renders 1440×3200 at WebP q85, thumbnails 540×1200, backdrops 900×1350 | q85 showed no banding even brightened 3×; thumbnails sized to a grid tile on xxhdpi | 2026-11-03 |
 | "Silk" and "Dunes" 3D scenes dropped | They looked blurry or blotchy; convincing fabric needs cloth simulation | 2026-11-03 |
 
+## V2 (the redesign)
+
+| Decision | Why | When |
+|---|---|---|
+| V2 is a second app module (`app-v2`) next to V1, not a rewrite of `app` | Owner: "call it V2 … let V1 stay there". Both install side by side to compare; V1 keeps working | 2026-12-10 |
+| V2 is the real Android app; the web prototype was skipped | Owner's choice when asked | 2026-12-10 |
+| V2's widgets are the 50 "Motion Widgets, Vol. 2" (owner's zip), all on the same black (#000000) | Owner's call (9 Dec). Light-background widgets had their dark ink turned light so they stay readable | 2026-12-09 |
+| The first screen shows only widgets: no categories, no featured row | Owner's call (9 Dec) | 2026-12-09 |
+| Dark foundation, one accent (Lime by default, Violet / Amber / Teal selectable), Manrope + Doto | From the Figma redesign; the owner's brief asked for four accents explored and one used | 2026-12-09 |
+| Sky and weather widgets stay, for now | Owner's call (9 Dec), although v1 ruled weather out; they need a weather source before they can be built for the home screen | 2026-12-09 |
+| Wallpapers are copied from `app` at build time, not duplicated in git | Same images in both apps without a second 7 MB copy, and without moving files out of V1 | 2026-12-10 |
+| Widgets show as images in V2 Milestone 1; motion and home-screen versions come later | The app experience first; native home-screen widgets need each one rebuilt (docs/V2.md) | 2026-12-10 |
+
 ## Testing and tooling
 
 | Decision | Why |

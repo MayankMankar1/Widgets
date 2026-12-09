@@ -1,0 +1,13 @@
+@keyframes b07-sky { from { opacity: 0 } to { opacity: 1 } }
+@keyframes b07-sun { from { transform: translateY(0) } to { transform: translateY(-190px) } }
+.b07-sky { animation: b07-sky 8s ease-in-out infinite alternate }
+.b07-sun { animation: b07-sun 8s ease-in-out infinite alternate }
+.b07-x { position: absolute; opacity: 0; width: 1px; height: 1px }
+.b07-k { transition: transform .25s ease }
+.b07-tr { transition: background .25s ease; cursor: pointer }
+.b07-x:checked ~ .b07-w .b07-sky { animation: none; opacity: 0 }
+.b07-x:checked ~ .b07-w .b07-sun { animation: none; transform: translateY(0) }
+.b07-x:checked ~ .b07-w .b07-k { transform: translateX(-32px) }
+.b07-x:checked ~ .b07-w .b07-tr { background: #3A3358 }
+.b07-x:checked ~ .b07-w .b07-tm { opacity: .4 }
+.b07-x:focus-visible ~ .b07-w .b07-tr { outline: 3px solid #FFFFFF; outline-offset: 3px }

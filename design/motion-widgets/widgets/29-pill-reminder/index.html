@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Pill reminder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@400;600;700;800&display=swap">
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #8d8a86; }
+@keyframes c10-wig { 0%,68%,100% { transform: rotate(-28deg) } 74% { transform: rotate(-38deg) } 80% { transform: rotate(-19deg) } 86% { transform: rotate(-35deg) } 92% { transform: rotate(-24deg) } }
+.c10-x { position: absolute; opacity: 0; width: 1px; height: 1px }
+.c10-cap { animation: c10-wig 3s ease-in-out infinite; transition: opacity .3s ease }
+.c10-ok { opacity: 0; transition: opacity .3s ease }
+.c10-tick { stroke-dasharray: 90; stroke-dashoffset: 90; transition: stroke-dashoffset .5s ease .15s }
+.c10-b, .c10-u { display: none }
+.c10-l { cursor: pointer; transition: transform .12s ease }
+.c10-l:active { transform: scale(.94) }
+.c10-x:checked ~ .c10-w .c10-cap { opacity: 0; animation: none }
+.c10-x:checked ~ .c10-w .c10-ok { opacity: 1 }
+.c10-x:checked ~ .c10-w .c10-tick { stroke-dashoffset: 0 }
+.c10-x:checked ~ .c10-w .c10-a, .c10-x:checked ~ .c10-w .c10-m { display: none }
+.c10-x:checked ~ .c10-w .c10-b, .c10-x:checked ~ .c10-w .c10-u { display: block }
+.c10-x:focus-visible ~ .c10-w .c10-l { outline: 3px solid #2F6BFF; outline-offset: 3px }
+</style></head>
+<body>
+<div style="width: 340px; height: 340px; position: relative; overflow: hidden; border-radius: 72px; background: #EEF2F8; font-family: 'Inter',sans-serif; color: #162033"><input type="checkbox" id="c10-in" class="c10-x" aria-label="Vitamin D taken" /><div class="c10-w"><div class="c10-cap" style="position: absolute; left: 92px; top: 76px; width: 156px; height: 64px; border-radius: 32px; overflow: hidden; display: flex; box-shadow: 0 16px 24px rgba(22,32,51,.18)"><div style="width: 78px; height: 64px; background: #2F6BFF"></div><div style="width: 78px; height: 64px; background: #FFFFFF"></div></div><svg viewBox="0 0 340 340" width="340" height="340" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block; "><g class="c10-ok"><circle cx="170" cy="108" r="56" fill="#12A870"></circle><path class="c10-tick" d="M144 110 l18 18 l34 -38" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><div style="position: absolute; top: 198px; font-size: 27px; font-weight: 700; line-height: 1; white-space: nowrap; left: 30px; color: #162033; font-family: 'Bricolage Grotesque','Inter',sans-serif;">Vitamin D</div><div class="c10-a" style="position: absolute; top: 236px; font-size: 15px; font-weight: 500; line-height: 1; white-space: nowrap; left: 30px; color: #4E5B75;">Due at 9:00 AM</div><div class="c10-b" style="position: absolute; top: 236px; font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; left: 30px; color: #0B7A50;">Taken at 9:02 AM</div><label for="c10-in" class="c10-l" style="position: absolute; left: 30px; top: 270px; height: 48px; padding: 0 22px; border-radius: 24px; background: #162033; color: #FFFFFF; font-size: 16px; font-weight: 700; line-height: 48px; display: block"><span class="c10-m">Mark as taken</span><span class="c10-u">Undo</span></label></div></div>
+</body></html>

@@ -1,0 +1,12 @@
+@keyframes d01-spin { to { transform: rotate(360deg) } }
+.d01-x { position: absolute; opacity: 0; width: 1px; height: 1px }
+.d01-d { animation: d01-spin 2.6s linear infinite; transform-origin: 150px 146px }
+.d01-a { transition: transform .5s ease; transform-origin: 296px 46px }
+.d01-pl { display: none }
+.d01-l { cursor: pointer; transition: transform .12s ease }
+.d01-l:active { transform: scale(.92) }
+.d01-x:checked ~ .d01-w .d01-d { animation-play-state: paused }
+.d01-x:checked ~ .d01-w .d01-a { transform: rotate(-20deg) }
+.d01-x:checked ~ .d01-w .d01-pa { display: none }
+.d01-x:checked ~ .d01-w .d01-pl { display: block }
+.d01-x:focus-visible ~ .d01-w .d01-l { outline: 3px solid #2F5BFF; outline-offset: 3px }

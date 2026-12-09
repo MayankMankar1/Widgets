@@ -1,0 +1,9 @@
+@keyframes e01-x { from { transform: translateX(0) } to { transform: translateX(-170px) } }
+@keyframes e01-up { 0% { transform: translateY(0); opacity: 0 } 15% { opacity: .9 } 100% { transform: translateY(-110px); opacity: 0 } }
+@keyframes e01-lv { from { transform: translateY(6px) } to { transform: translateY(-8px) } }
+@keyframes e01-bo { 0%,100% { opacity: 1 } 50% { opacity: .45 } }
+.e01-w1 { animation: e01-x 2.6s linear infinite }
+.e01-w2 { animation: e01-x 1.9s linear infinite reverse }
+.e01-b { animation: e01-up linear infinite }
+.e01-l { animation: e01-lv 2.4s ease-in-out infinite alternate }
+.e01-z { animation: e01-bo 1.4s ease-in-out infinite }

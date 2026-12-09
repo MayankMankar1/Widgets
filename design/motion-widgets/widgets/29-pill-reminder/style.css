@@ -1,0 +1,14 @@
+@keyframes c10-wig { 0%,68%,100% { transform: rotate(-28deg) } 74% { transform: rotate(-38deg) } 80% { transform: rotate(-19deg) } 86% { transform: rotate(-35deg) } 92% { transform: rotate(-24deg) } }
+.c10-x { position: absolute; opacity: 0; width: 1px; height: 1px }
+.c10-cap { animation: c10-wig 3s ease-in-out infinite; transition: opacity .3s ease }
+.c10-ok { opacity: 0; transition: opacity .3s ease }
+.c10-tick { stroke-dasharray: 90; stroke-dashoffset: 90; transition: stroke-dashoffset .5s ease .15s }
+.c10-b, .c10-u { display: none }
+.c10-l { cursor: pointer; transition: transform .12s ease }
+.c10-l:active { transform: scale(.94) }
+.c10-x:checked ~ .c10-w .c10-cap { opacity: 0; animation: none }
+.c10-x:checked ~ .c10-w .c10-ok { opacity: 1 }
+.c10-x:checked ~ .c10-w .c10-tick { stroke-dashoffset: 0 }
+.c10-x:checked ~ .c10-w .c10-a, .c10-x:checked ~ .c10-w .c10-m { display: none }
+.c10-x:checked ~ .c10-w .c10-b, .c10-x:checked ~ .c10-w .c10-u { display: block }
+.c10-x:focus-visible ~ .c10-w .c10-l { outline: 3px solid #2F6BFF; outline-offset: 3px }

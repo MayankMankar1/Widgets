@@ -1,0 +1,2 @@
+@keyframes b04-sw { from { transform: rotate(-23deg) } to { transform: rotate(23deg) } }
+.b04-p { animation: b04-sw 1s ease-in-out infinite alternate; transform-origin: 170px 146px }

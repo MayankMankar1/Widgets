@@ -1,13 +1,17 @@
 # Progress log
 
 Where the project stands and what comes next. Update the **Now** and **Next** sections in the
-same change as the work. Last updated: 2026-12-03.
+same change as the work. Last updated: 2026-12-10.
 
 ## Now (as of commit after `5526bee`)
 
 - **Builds:** `assembleDebug`, `assembleStaging`, `test` (10 tests) and `lint` pass. Lint shows 0
   errors; its warnings are all "targetSdk not newest" or "newer version available" notices (11 on
   2026-12-02, as AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00 and others came out).
+- **V2 (`app-v2`, docs/V2.md):** the redesign as a second app, "100Widgets V2". Milestone 1 is
+  built: splash, widgets-only home with the 50 motion widgets (images, all on black), Customize,
+  Wallpapers + full-screen preview, Collection, Settings (accent picker). Compiles, lint 0 errors,
+  Staging APK 9.3 MB. **Not yet checked on the phone.** V1 is unchanged.
 - **Runs on:** Nothing Phone A142P (Android 15) and the `Medium_Phone_API_37.0` emulator.
 - **Widgets:** 22 designs across 6 themes, all on the 6 size receivers:
   - Horizon: `clock_quote`
@@ -43,16 +47,17 @@ same change as the work. Last updated: 2026-12-03.
 | 2026-12-02 | (this commit) | Screen previews and screenshots: every screen split into `XScreen` + stateless `XContent` with light/dark `@PhonePreviews`; Roborazzi + Robolectric screenshot test (`recordRoborazziDebug` → `app/screenshots/`, 7 screens × 2 modes), skipped by plain `test` |
 | 2026-12-03 | (this commit) | UX pass: `AppShell` (content under the floating bar, `LocalBottomSpace`, bar hidden on detail pages and the wallpaper preview), two-column design grid with a shared `DesignCard`, detail facts card and pinned add button, Home empty state with "Browse widgets", chooser with "Current" badge, selection ring, check and haptic (and reconfiguring keeps the widget's options), wallpaper preview loads the full image off the main thread, cached widget previews, `ButtonHeight` token |
 | 2026-12-04 | `087d660` | Back-swipe fix: the predictive back gesture now plays the app's own fade (and the hero morph) instead of Navigation's default 70 % shrink, which overlapped the detail page with the grid mid-swipe |
-| 2026-12-05 | (this commit) | Figma design file (link in README "Start here"): colour/dimension/motion variables and text styles mirroring Theme.kt and Motion.kt, foundation boards, all 7 screens in dark and light from the phone, all 22 built widgets on their wallpapers with the 80 planned ones listed by status, and four motion flows frame by frame. `tools/figma/` holds the capture scripts |
+| 2026-12-05 | `589fe6d` | Figma design file (link in README "Start here"): colour/dimension/motion variables and text styles mirroring Theme.kt and Motion.kt, foundation boards, all 7 screens in dark and light from the phone, all 22 built widgets on their wallpapers with the 80 planned ones listed by status, and four motion flows frame by frame. `tools/figma/` holds the capture scripts |
 | 2026-12-04 | `2e753bd` | Full test on the phone (frame-by-frame screenshots and `gfxinfo`); eight animation fixes. Card → detail: the widget flies with its wallpaper (`sharedHeroScaled`, it used to vanish and pop in), corners stay round in flight (`OverlayClip`), the title scales instead of re-wrapping to "Analog", the scrim moves with the wallpaper, the description rises in after the title lands, and the Add button no longer jumps up on back. Wallpaper preview: rounded in flight, controls fade in after landing instead of popping, steady bottom edge, the sample clock ticks. Widget previews inflate off the main thread, cutting the stall when returning to the grid from ~100 ms to ~70 ms |
+| 2026-12-10 | (this commit) | **V2 Milestone 1**: new `app-v2` module next to V1 (shares `core:model`/`core:data`; wallpapers copied in at build time). Design system from the Figma redesign (lime accent with three alternates, Manrope + Doto, V2Motion tokens), floating nav, lime splash, widgets-only home, Customize, Wallpapers + preview, Collection, Settings. The 50 motion widgets from the owner's zip in `design/motion-widgets/`, made black by `tools/v2/make_black_svgs.py` and rendered by `tools/v2/render_widgets.py` (0.7 MB) |
 
 ## Next
 
 Roughly in priority order. Items marked **(ask)** need the owner's decision first.
 
-0. **Finalize UI, motion and widgets in Figma (in progress).** The owner reviews the
-   [design file](https://www.figma.com/design/T9xvw7q1RbACobHoyevgh3) and comments on what to
-   change; Claude applies it in code and refreshes the frames (`tools/figma/README.md`).
+0. **V2.** Check Milestone 1 on the phone (Staging), then Milestone 2: widgets that move in the
+   app (Compose ports of each widget's CSS animation, clocks first), then Milestone 3: home-screen
+   versions. Plan in `docs/V2.md`. Sky and weather widgets need a weather source first **(ask)**.
 
 1. **Smoothness follow-ups (ask).** Checked on the phone on 2026-12-04: 2.6–3.8 % janky frames
    everywhere, cold start 353 ms. Left: going back to the grid still has one ~70 ms frame (the

@@ -1,0 +1,2 @@
+@keyframes e07-cy { 0% { transform: translateY(74px); opacity: 0 } 5%,33% { transform: translateY(0); opacity: 1 } 38%,66% { transform: translateY(-74px); opacity: 1 } 71%,95% { transform: translateY(-148px); opacity: 1 } 100% { transform: translateY(-222px); opacity: 0 } }
+.e07-c { animation: e07-cy 9s cubic-bezier(.5,0,.2,1) infinite }

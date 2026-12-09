@@ -1,0 +1,4 @@
+@keyframes a03-flow { from { stroke-dashoffset: 400 } to { stroke-dashoffset: 0 } }
+@keyframes a03-vane { from { transform: rotate(124deg) } to { transform: rotate(146deg) } }
+.a03-l { animation: a03-flow linear infinite; stroke-dasharray: 70 330 }
+.a03-v { animation: a03-vane 1.3s ease-in-out infinite alternate; transform-origin: 272px 70px }

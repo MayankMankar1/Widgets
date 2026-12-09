@@ -1,0 +1,4 @@
+@keyframes d09-go { from { offset-distance: 0% } to { offset-distance: 100% } }
+@keyframes d09-ap { from { transform: scale(.8) } to { transform: scale(1.15) } }
+.d09-s { position: absolute; left: 0; top: 0; width: 17px; height: 17px; border-radius: 5px; offset-path: path('M50 76 H290 V150 H130 V224 H290 V290 H50 Z'); offset-rotate: auto; animation: d09-go 9s linear infinite }
+.d09-a { animation: d09-ap .7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center }

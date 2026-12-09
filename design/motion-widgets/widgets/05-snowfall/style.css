@@ -1,0 +1,4 @@
+@keyframes a05-fall { from { transform: translateY(-20px) } to { transform: translateY(370px) } }
+@keyframes a05-sway { from { transform: translateX(-9px) } to { transform: translateX(9px) } }
+.a05-f { animation: a05-fall linear infinite }
+.a05-s { animation: a05-sway ease-in-out infinite alternate }

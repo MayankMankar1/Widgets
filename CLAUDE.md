@@ -72,6 +72,11 @@ app ──► widget:data ──► widget:engine ──► widget:designs ─�
 - `:widget:engine`: `HundredWidget`, 6 size receivers, `WidgetPinner`, `WidgetUpdater`, widget info XML
 - `:widget:data`: collectors, `RefreshWorker`, `RefreshScheduler`, `WidgetRefreshCoordinator`
 - `:core:data`, `:core:database`, `:core:model`: repositories, Room, plain models
+- `:app-v2`: **V2**, the redesign, a second app (`com.hundredwidgets.v2`) that installs next to V1.
+  Uses `:core:model` and `:core:data` only. Read `docs/V2.md` before touching it. **Leave V1
+  (`:app` and the widget modules) unchanged** unless the owner asks: V2 is built beside it.
+  V2 has its own tokens (`ui/theme/V2Theme.kt`) and motion (`ui/motion/V2Motion.kt`); the V1 rules
+  below about `Theme.kt`, `Motion.kt` and `ux-guide.md` apply to `:app`.
 
 Versions live only in `gradle/libs.versions.toml`.
 

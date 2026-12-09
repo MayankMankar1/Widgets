@@ -1,0 +1,2 @@
+@keyframes d05-up { from { transform: translateY(0) scale(1,1) } 50% { transform: translateY(-90px) scale(.92,1.14) } to { transform: translateY(-176px) scale(1.06,.94) } }
+.d05-b { animation: d05-up ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center }

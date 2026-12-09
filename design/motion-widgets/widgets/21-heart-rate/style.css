@@ -1,0 +1,4 @@
+@keyframes c01-sw { from { stroke-dashoffset: 1393.49 } to { stroke-dashoffset: 0 } }
+@keyframes c01-hb { 0%,100% { transform: scale(1) } 12% { transform: scale(1.28) } 26% { transform: scale(1) } 38% { transform: scale(1.14) } 52% { transform: scale(1) } }
+.c01-l { animation: c01-sw 3.4s linear infinite; stroke-dasharray: 1198.4 195.09 }
+.c01-h { animation: c01-hb .83s ease-in-out infinite; transform-origin: 66px 62px }

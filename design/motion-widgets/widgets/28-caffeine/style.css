@@ -1,0 +1,2 @@
+@keyframes c09-st { 0% { transform: translateY(8px); opacity: 0 } 35% { opacity: .7 } 100% { transform: translateY(-14px); opacity: 0 } }
+.c09-s { animation: c09-st 3s ease-in-out infinite }

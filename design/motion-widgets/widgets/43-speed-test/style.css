@@ -1,0 +1,4 @@
+@keyframes e02-nd { 0% { transform: rotate(-90deg) } 30% { transform: rotate(46deg) } 36% { transform: rotate(36deg) } 43% { transform: rotate(43deg) } 52% { transform: rotate(38deg) } 62% { transform: rotate(42deg) } 74% { transform: rotate(39deg) } 86% { transform: rotate(41deg) } 100% { transform: rotate(-90deg) } }
+@keyframes e02-arc { 0% { stroke-dashoffset: 376.99 } 30% { stroke-dashoffset: 92.15 } 36% { stroke-dashoffset: 113.1 } 43% { stroke-dashoffset: 98.44 } 52% { stroke-dashoffset: 108.91 } 62% { stroke-dashoffset: 100.53 } 74% { stroke-dashoffset: 106.81 } 86% { stroke-dashoffset: 102.63 } 100% { stroke-dashoffset: 376.99 } }
+.e02-n { animation: e02-nd 6s cubic-bezier(.4,0,.2,1) infinite; transform-origin: 170px 196px }
+.e02-a { animation: e02-arc 6s cubic-bezier(.4,0,.2,1) infinite; stroke-dasharray: 376.99 }

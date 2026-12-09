@@ -1,0 +1,6 @@
+@keyframes a02-arc { from { transform: rotate(-76deg) } to { transform: rotate(76deg) } }
+@keyframes a02-tint { from { opacity: .6 } to { opacity: 0 } }
+@keyframes a02-halo { from { transform: scale(1); opacity: .45 } to { transform: scale(1.5); opacity: .1 } }
+.a02-s { animation: a02-arc 14s ease-in-out infinite alternate; transform-origin: 170px 236px }
+.a02-t { animation: a02-tint 7s ease-in-out infinite alternate }
+.a02-h { animation: a02-halo 1.8s ease-in-out infinite alternate; transform-origin: 170px 112px }

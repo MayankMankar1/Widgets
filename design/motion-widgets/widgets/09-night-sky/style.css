@@ -1,0 +1,6 @@
+@keyframes a10-tw { from { opacity: .15 } to { opacity: 1 } }
+@keyframes a10-draw { 0% { stroke-dashoffset: 420; opacity: 1 } 45%,86% { stroke-dashoffset: 0; opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+@keyframes a10-shoot { 0%,78% { transform: translate(0,0); opacity: 0 } 80% { opacity: 1 } 92%,100% { transform: translate(-190px,110px); opacity: 0 } }
+.a10-t { animation: a10-tw ease-in-out infinite alternate }
+.a10-c { animation: a10-draw 10s ease-in-out infinite; stroke-dasharray: 420 }
+.a10-s { animation: a10-shoot 7s ease-in infinite }

@@ -1,0 +1,2 @@
+@keyframes b01-o { to { transform: rotate(360deg) } }
+.b01-d { animation: b01-o linear infinite; transform-origin: 170px 170px }

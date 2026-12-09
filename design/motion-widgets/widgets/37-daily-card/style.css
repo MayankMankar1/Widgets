@@ -1,0 +1,8 @@
+@keyframes d07-fl { from { transform: translateY(-5px) } to { transform: translateY(6px) } }
+.d07-x { position: absolute; opacity: 0; width: 1px; height: 1px }
+.d07-p { perspective: 900px; animation: d07-fl 3s ease-in-out infinite alternate }
+.d07-i { transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,.9,.3,1); cursor: pointer }
+.d07-f, .d07-k { backface-visibility: hidden; -webkit-backface-visibility: hidden }
+.d07-k { transform: rotateY(180deg) }
+.d07-x:checked ~ .d07-p .d07-i { transform: rotateY(180deg) }
+.d07-x:focus-visible ~ .d07-p .d07-i { outline: 3px solid #F2C94C; outline-offset: 4px }

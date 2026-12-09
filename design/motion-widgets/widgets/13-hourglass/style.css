@@ -1,0 +1,8 @@
+@keyframes b02-top { 0% { transform: scaleY(1) } 88%,100% { transform: scaleY(0) } }
+@keyframes b02-bot { 0% { transform: scaleY(0) } 88%,100% { transform: scaleY(1) } }
+@keyframes b02-flip { 0%,90% { transform: rotate(0deg) } 100% { transform: rotate(180deg) } }
+@keyframes b02-str { 0% { stroke-dashoffset: 0; opacity: 1 } 86% { stroke-dashoffset: -160; opacity: 1 } 88%,100% { opacity: 0 } }
+.b02-t { animation: b02-top 10s linear infinite; transform-origin: 170px 146px }
+.b02-b { animation: b02-bot 10s linear infinite; transform-origin: 170px 240px }
+.b02-f { animation: b02-flip 10s cubic-bezier(.6,0,.3,1) infinite; transform-origin: 170px 150px }
+.b02-s { animation: b02-str 10s linear infinite; stroke-dasharray: 4 6 }

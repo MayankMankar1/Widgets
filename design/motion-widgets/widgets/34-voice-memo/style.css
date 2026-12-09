@@ -1,0 +1,4 @@
+@keyframes d04-x { from { transform: translateX(0) } to { transform: translateX(-300px) } }
+@keyframes d04-rec { 0%,55% { opacity: 1 } 56%,100% { opacity: .2 } }
+.d04-s { animation: d04-x 5s linear infinite }
+.d04-r { animation: d04-rec 1.2s linear infinite }

@@ -1,0 +1,6 @@
+@keyframes c05-r0 { 0% { stroke-dashoffset: 628.32 } 38%,86% { stroke-dashoffset: 100.53 } 100% { stroke-dashoffset: 628.32 } }
+.c05-r0 { animation: c05-r0 7s cubic-bezier(.3,0,.2,1) infinite; animation-delay: 0s; stroke-dasharray: 628.32; stroke-dashoffset: 628.32 }
+@keyframes c05-r1 { 0% { stroke-dashoffset: 464.96 } 38%,86% { stroke-dashoffset: 176.68 } 100% { stroke-dashoffset: 464.96 } }
+.c05-r1 { animation: c05-r1 7s cubic-bezier(.3,0,.2,1) infinite; animation-delay: 0.25s; stroke-dasharray: 464.96; stroke-dashoffset: 464.96 }
+@keyframes c05-r2 { 0% { stroke-dashoffset: 301.59 } 38%,86% { stroke-dashoffset: 27.14 } 100% { stroke-dashoffset: 301.59 } }
+.c05-r2 { animation: c05-r2 7s cubic-bezier(.3,0,.2,1) infinite; animation-delay: 0.5s; stroke-dasharray: 301.59; stroke-dashoffset: 301.59 }

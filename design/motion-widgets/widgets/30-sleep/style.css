@@ -1,0 +1,6 @@
+@keyframes c04-rev { 0% { transform: translateX(0) } 55%,100% { transform: translateX(680px) } }
+@keyframes c04-moon { 0% { transform: translateX(0) } 55%,100% { transform: translateX(664px) } }
+@keyframes c04-tw { from { opacity: .15 } to { opacity: .9 } }
+.c04-c { animation: c04-rev 9s cubic-bezier(.4,0,.3,1) infinite }
+.c04-m { animation: c04-moon 9s cubic-bezier(.4,0,.3,1) infinite }
+.c04-t { animation: c04-tw ease-in-out infinite alternate }

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hourglass</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@400;600;700;800&display=swap">
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #8d8a86; }
+@keyframes b02-top { 0% { transform: scaleY(1) } 88%,100% { transform: scaleY(0) } }
+@keyframes b02-bot { 0% { transform: scaleY(0) } 88%,100% { transform: scaleY(1) } }
+@keyframes b02-flip { 0%,90% { transform: rotate(0deg) } 100% { transform: rotate(180deg) } }
+@keyframes b02-str { 0% { stroke-dashoffset: 0; opacity: 1 } 86% { stroke-dashoffset: -160; opacity: 1 } 88%,100% { opacity: 0 } }
+.b02-t { animation: b02-top 10s linear infinite; transform-origin: 170px 146px }
+.b02-b { animation: b02-bot 10s linear infinite; transform-origin: 170px 240px }
+.b02-f { animation: b02-flip 10s cubic-bezier(.6,0,.3,1) infinite; transform-origin: 170px 150px }
+.b02-s { animation: b02-str 10s linear infinite; stroke-dasharray: 4 6 }
+</style></head>
+<body>
+<div style="width: 340px; height: 340px; position: relative; overflow: hidden; border-radius: 72px; background: #24303B; font-family: 'Inter',sans-serif; color: #FFFFFF"><svg viewBox="0 0 340 340" width="340" height="340" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block; "><defs><clipPath id="b02-ct"><path d="M112 62 H228 L177 146 H163 Z"></path></clipPath><clipPath id="b02-cb"><path d="M163 154 H177 L228 238 H112 Z"></path></clipPath></defs><g class="b02-f"><path d="M112 62 H228 L177 146 H163 Z" fill="#F3E9D2" fill-opacity=".1"></path><path d="M163 154 H177 L228 238 H112 Z" fill="#F3E9D2" fill-opacity=".1"></path><g clip-path="url(#b02-ct)"><rect class="b02-t" x="100" y="62" width="140" height="84" fill="#F2B544"></rect></g><g clip-path="url(#b02-cb)"><rect class="b02-b" x="100" y="154" width="140" height="86" fill="#F2B544"></rect></g><path class="b02-s" d="M170 146 V238" stroke="#F2B544" stroke-width="3"></path><path d="M112 62 H228 L177 146 H163 Z" fill="none" stroke="#F3E9D2" stroke-width="3" stroke-linejoin="round"></path><path d="M163 154 H177 L228 238 H112 Z" fill="none" stroke="#F3E9D2" stroke-width="3" stroke-linejoin="round"></path><rect x="98" y="48" width="144" height="12" rx="6" fill="#F3E9D2"></rect><rect x="98" y="240" width="144" height="12" rx="6" fill="#F3E9D2"></rect></g></svg><div style="position: absolute; top: 270px; font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap; left: 0px; color: #F3E9D2; font-family: 'Bricolage Grotesque','Inter',sans-serif; width: 340px; text-align: center;">12 min left</div><div style="position: absolute; top: 302px; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; left: 0px; color: #B9C4CF; width: 340px; text-align: center;">Deep work, round 2 of 4</div></div>
+</body></html>

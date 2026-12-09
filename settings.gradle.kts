@@ -23,6 +23,8 @@ dependencyResolutionManagement {
 rootProject.name = "HundredWidgets"
 
 include(":app")
+// V2: the redesign, a second app next to V1 (installs as "100Widgets V2"). docs/V2.md.
+include(":app-v2")
 include(":core:model")
 include(":core:database")
 include(":core:data")

@@ -1,0 +1,6 @@
+@keyframes d10-fall { from { transform: translateY(-40px) } to { transform: translateY(390px) } }
+@keyframes d10-tum { from { transform: rotate3d(1,.6,.2,0deg) } to { transform: rotate3d(1,.6,.2,360deg) } }
+.d10-f { position: absolute; top: 0; animation: d10-fall linear infinite }
+.d10-t { animation: d10-tum linear infinite }
+.d10-btn { transition: transform .12s ease; cursor: pointer }
+.d10-btn:active { transform: scale(.94) }

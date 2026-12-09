@@ -1,0 +1,9 @@
+@keyframes d02-k0 { 0% { transform: scaleY(0.96) } 25% { transform: scaleY(0.95) } 50% { transform: scaleY(0.17) } 75% { transform: scaleY(0.19) } 100% { transform: scaleY(0.86) } }
+@keyframes d02-k1 { 0% { transform: scaleY(0.77) } 25% { transform: scaleY(0.71) } 50% { transform: scaleY(0.39) } 75% { transform: scaleY(0.65) } 100% { transform: scaleY(0.65) } }
+@keyframes d02-k2 { 0% { transform: scaleY(0.63) } 25% { transform: scaleY(0.26) } 50% { transform: scaleY(0.5) } 75% { transform: scaleY(0.47) } 100% { transform: scaleY(0.76) } }
+@keyframes d02-k3 { 0% { transform: scaleY(1) } 25% { transform: scaleY(0.96) } 50% { transform: scaleY(0.6) } 75% { transform: scaleY(0.51) } 100% { transform: scaleY(0.36) } }
+@keyframes d02-k4 { 0% { transform: scaleY(0.15) } 25% { transform: scaleY(0.14) } 50% { transform: scaleY(0.53) } 75% { transform: scaleY(0.4) } 100% { transform: scaleY(0.45) } }
+.d02-b { transform-box: fill-box; transform-origin: 50% 100%; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate }
+.d02-m { transform-box: fill-box; transform-origin: 50% 0%; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate }
+@keyframes d02-spin { to { transform: rotate(360deg) } }
+.d02-c { animation: d02-spin 9s linear infinite; transform-origin: 96px 96px }

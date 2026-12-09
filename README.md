@@ -21,6 +21,7 @@ New to the project (another account, another AI, or you months from now)? Read i
 | 7 | [`design/`](design/README.md) | The design canvas (visual spec for every widget) and its source images |
 | 8 | [`tools/wallpapers/README.md`](tools/wallpapers/README.md) | How the bundled wallpapers are rendered and packed |
 | 9 | [Figma: 100Widgets — App design](https://www.figma.com/design/T9xvw7q1RbACobHoyevgh3) and [`tools/figma/README.md`](tools/figma/README.md) | The shared design file (tokens, every screen dark and light, every widget, motion flows) and how it's kept in sync with the phone. Discuss UI changes there first |
+| 10 | [`docs/V2.md`](docs/V2.md) | **V2**: the redesign as a second app (`app-v2`) next to V1, with the 50 motion widgets. Build, design system, milestones |
 
 Quick start (Windows, Git Bash; details in `docs/SETUP.md`):
 
@@ -34,7 +35,8 @@ export JAVA_HOME="E:/Android/jbr"        # Android Studio's JDK, if you have no 
 ### Repository map
 
 ```
-app/              Compose app: tabs, design detail, wallpapers, settings, ConfigureActivity
+app/              V1 Compose app: tabs, design detail, wallpapers, settings, ConfigureActivity
+app-v2/           V2, the redesign: a second app ("100Widgets V2") with the motion widgets (docs/V2.md)
 widget/designs/   Every widget design (Glance), one folder per theme, fonts, widget art
 widget/engine/    HundredWidget, 6 size receivers, pinning, WidgetUpdater
 widget/data/      Data collectors, refresh worker and scheduler
@@ -44,6 +46,8 @@ docs/             DECISIONS, PROGRESS, SETUP, ux-guide
 tools/wallpapers/ Blender render + bundling scripts for the wallpaper library
 tools/dev/        build-guarded.sh (Gradle with a low-disk guard)
 tools/figma/      phone capture scripts that keep the Figma design file current
+tools/v2/         make_black_svgs.py, render_widgets.py: the motion widgets for V2
+design/motion-widgets/  the 50 motion widgets' design source (animated HTML/CSS, SVGs, black versions)
 ```
 
 ---

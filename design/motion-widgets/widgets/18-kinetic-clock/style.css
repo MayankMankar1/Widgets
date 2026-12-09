@@ -1,0 +1,2 @@
+@keyframes b09-sq { 0%,100% { transform: scaleY(1) } 30% { transform: scaleY(.62) } 60% { transform: scaleY(1.1) } 80% { transform: scaleY(.97) } }
+.b09-d { display: inline-block; animation: b09-sq 1.8s cubic-bezier(.5,0,.3,1) infinite; transform-origin: 50% 100% }

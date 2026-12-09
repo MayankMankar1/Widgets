@@ -1,0 +1,2 @@
+@keyframes e03-w { 0% { transform: rotate(40deg) } 14% { transform: rotate(64deg) } 30% { transform: rotate(38deg) } 46% { transform: rotate(54deg) } 60% { transform: rotate(45deg) } 74%,100% { transform: rotate(48deg) } }
+.e03-d { animation: e03-w 7s ease-in-out infinite alternate; transform-origin: 170px 170px }

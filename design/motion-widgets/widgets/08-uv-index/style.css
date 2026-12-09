@@ -1,0 +1,4 @@
+@keyframes a09-ring { 0% { transform: scale(.5); opacity: .7 } 100% { transform: scale(3.4); opacity: 0 } }
+@keyframes a09-spin { to { transform: rotate(360deg) } }
+.a09-r { animation: a09-ring 4s linear infinite; transform-origin: 292px 48px }
+.a09-s { animation: a09-spin 24s linear infinite; transform-origin: 292px 48px }

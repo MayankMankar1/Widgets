@@ -1,0 +1,8 @@
+@keyframes a04-bolt { 0%,60% { opacity: 0 } 61% { opacity: 1 } 63% { opacity: .1 } 65% { opacity: 1 } 72%,100% { opacity: 0 } }
+@keyframes a04-flash { 0%,60% { opacity: 0 } 61% { opacity: .45 } 63% { opacity: .05 } 65% { opacity: .55 } 74%,100% { opacity: 0 } }
+@keyframes a04-bob { from { transform: translateY(-3px) } to { transform: translateY(4px) } }
+@keyframes a04-rain { 0% { transform: translateY(0); opacity: 0 } 20% { opacity: .8 } 100% { transform: translateY(64px); opacity: 0 } }
+.a04-b { animation: a04-bolt 5s linear infinite }
+.a04-f { animation: a04-flash 5s linear infinite }
+.a04-c { animation: a04-bob 3s ease-in-out infinite alternate }
+.a04-r { animation: a04-rain .9s linear infinite }

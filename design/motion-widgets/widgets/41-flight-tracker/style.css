@@ -1,0 +1,6 @@
+@keyframes e04-fly { 0% { offset-distance: 0%; opacity: 0 } 6% { opacity: 1 } 82% { offset-distance: 100%; opacity: 1 } 90%,100% { offset-distance: 100%; opacity: 0 } }
+@keyframes e04-tr { 0% { stroke-dashoffset: 561.52; opacity: 1 } 82% { stroke-dashoffset: 0; opacity: 1 } 90%,100% { stroke-dashoffset: 0; opacity: 0 } }
+@keyframes e04-cl { from { transform: translateX(0) } to { transform: translateX(-900px) } }
+.e04-p { position: absolute; left: 0; top: 0; width: 40px; height: 40px; offset-path: path('M130 226 Q380 0 630 226'); offset-rotate: auto; animation: e04-fly 9s cubic-bezier(.45,0,.4,1) infinite }
+.e04-t { animation: e04-tr 9s cubic-bezier(.45,0,.4,1) infinite; stroke-dasharray: 561.52 }
+.e04-c { animation: e04-cl linear infinite }

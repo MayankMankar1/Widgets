@@ -1,0 +1,5 @@
+@keyframes e09-ty { 0%,4% { width: 0 } 24%,84% { width: 7ch } 94%,100% { width: 0 } }
+@keyframes e09-ca { 0%,49% { border-color: #FFB84D } 50%,100% { border-color: transparent } }
+@keyframes e09-df { 0%,26% { opacity: 0; transform: translateY(8px) } 33%,82% { opacity: 1; transform: translateY(0) } 88%,100% { opacity: 0; transform: translateY(0) } }
+.e09-w { animation: e09-ty 9s steps(7) infinite, e09-ca .8s linear infinite; overflow: hidden; border-right: 3px solid #FFB84D }
+.e09-d { animation: e09-df 9s ease-out infinite }

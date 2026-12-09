@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Kinetic clock</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@400;600;700;800&display=swap">
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #8d8a86; }
+@keyframes b09-sq { 0%,100% { transform: scaleY(1) } 30% { transform: scaleY(.62) } 60% { transform: scaleY(1.1) } 80% { transform: scaleY(.97) } }
+.b09-d { display: inline-block; animation: b09-sq 1.8s cubic-bezier(.5,0,.3,1) infinite; transform-origin: 50% 100% }
+</style></head>
+<body>
+<div style="width: 340px; height: 340px; position: relative; overflow: hidden; border-radius: 72px; background: #2424F0; font-family: 'Inter',sans-serif; color: #FFFFFF"><div style="position: absolute; top: 26px; font-size: 136px; font-weight: 800; line-height: 1; white-space: nowrap; left: 24px; color: #D7FF3E; font-family: 'Unbounded','Inter',sans-serif; letter-spacing: -6px"><span class="b09-d" style="animation-delay: -1.8s">1</span><span class="b09-d" style="animation-delay: -1.64s">6</span></div><div style="position: absolute; top: 170px; font-size: 136px; font-weight: 800; line-height: 1; white-space: nowrap; left: 24px; color: #D7FF3E; font-family: 'Unbounded','Inter',sans-serif; letter-spacing: -6px"><span class="b09-d" style="animation-delay: -1.48s">2</span><span class="b09-d" style="animation-delay: -1.32s">2</span></div><div style="position: absolute; top: 36px; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; right: 28px; color: #D7FF3E; writing-mode: vertical-rl">Saturday</div></div>
+</body></html>

@@ -1,0 +1,9 @@
+@keyframes c03-x { from { transform: translateX(0) } to { transform: translateX(-340px) } }
+@keyframes c03-up { 0% { transform: translateY(0); opacity: 0 } 15% { opacity: .9 } 100% { transform: translateY(-150px); opacity: 0 } }
+@keyframes c03-lv { from { transform: translateY(5px) } to { transform: translateY(-5px) } }
+.c03-w1 { animation: c03-x 5s linear infinite }
+.c03-w2 { animation: c03-x 3.2s linear infinite reverse }
+.c03-b { animation: c03-up linear infinite }
+.c03-l { animation: c03-lv 3s ease-in-out infinite alternate }
+.c03-btn { transition: transform .12s ease; cursor: pointer }
+.c03-btn:active { transform: scale(.93) }

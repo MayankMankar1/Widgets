@@ -1,0 +1,16 @@
+@keyframes c08-st { 0% { stroke-dashoffset: 200 } 40%,100% { stroke-dashoffset: 0 } }
+@keyframes c08-all { 0%,90% { opacity: 1 } 97%,100% { opacity: 0 } }
+@keyframes c08-ray { to { transform: rotate(360deg) } }
+.c08-s { animation: c08-st 10s ease-in-out infinite; stroke-dasharray: 200 }
+.c08-a { animation: c08-all 10s linear infinite }
+.c08-r { animation: c08-ray 20s linear infinite; transform-origin: 276px 64px }
+@keyframes c08-l0 { 0%,10% { transform: scale(0) } 16% { transform: scale(1.12) } 19%,100% { transform: scale(1) } }
+.c08-l0 { animation: c08-l0 10s ease-out infinite }
+@keyframes c08-l1 { 0%,17% { transform: scale(0) } 23% { transform: scale(1.12) } 26%,100% { transform: scale(1) } }
+.c08-l1 { animation: c08-l1 10s ease-out infinite }
+@keyframes c08-l2 { 0%,25% { transform: scale(0) } 31% { transform: scale(1.12) } 34%,100% { transform: scale(1) } }
+.c08-l2 { animation: c08-l2 10s ease-out infinite }
+@keyframes c08-l3 { 0%,32% { transform: scale(0) } 38% { transform: scale(1.12) } 41%,100% { transform: scale(1) } }
+.c08-l3 { animation: c08-l3 10s ease-out infinite }
+@keyframes c08-fw { 0%,42% { transform: scale(0) } 50% { transform: scale(1.15) } 54%,100% { transform: scale(1) } }
+.c08-fw { animation: c08-fw 10s ease-out infinite }

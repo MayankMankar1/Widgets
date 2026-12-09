@@ -1,0 +1,6 @@
+@keyframes d08-x { from { transform: translateX(0) } to { transform: translateX(204px) } }
+@keyframes d08-y { from { transform: translateY(0) } to { transform: translateY(282px) } }
+@keyframes d08-c { 0% { background: #FF5252 } 25% { background: #FFD23F } 50% { background: #3DFFA2 } 75% { background: #4FA8FF } 100% { background: #E36BFF } }
+.d08-x { animation: d08-x 3.7s linear infinite alternate }
+.d08-y { animation: d08-y 2.9s linear infinite alternate }
+.d08-p { animation: d08-c 11s linear infinite alternate }

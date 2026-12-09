@@ -1,0 +1,10 @@
+@keyframes e05-road { from { transform: translateX(0) } to { transform: translateX(-68px) } }
+@keyframes e05-city { from { transform: translateX(0) } to { transform: translateX(-340px) } }
+@keyframes e05-bob { from { transform: translateY(0) } to { transform: translateY(-2.500px) } }
+@keyframes e05-spin { to { transform: rotate(360deg) } }
+@keyframes e05-sp { 0% { transform: translateX(0); opacity: 0 } 30% { opacity: .8 } 100% { transform: translateX(-50px); opacity: 0 } }
+.e05-r { animation: e05-road .45s linear infinite }
+.e05-c { animation: e05-city 9s linear infinite }
+.e05-t { animation: e05-bob .28s ease-in-out infinite alternate }
+.e05-w { animation: e05-spin .5s linear infinite; transform-box: fill-box; transform-origin: center }
+.e05-s { animation: e05-sp .8s linear infinite }

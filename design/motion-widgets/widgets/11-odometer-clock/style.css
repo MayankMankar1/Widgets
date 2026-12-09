@@ -1,0 +1,4 @@
+@keyframes b03-r6 { from { transform: translateY(0) } to { transform: translateY(-792px) } }
+@keyframes b03-r10 { from { transform: translateY(0) } to { transform: translateY(-1320px) } }
+@keyframes b03-blink { 0%,49% { opacity: 1 } 50%,100% { opacity: .25 } }
+.b03-c { animation: b03-blink 1s linear infinite }

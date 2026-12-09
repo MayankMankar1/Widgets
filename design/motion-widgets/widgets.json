@@ -1,0 +1,802 @@
+[
+ {
+  "id": "01-rain",
+  "title": "Rain",
+  "category": "Sky and weather",
+  "size": "wide",
+  "width_px": 760,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/01-rain/index.html",
+   "css": "widgets/01-rain/style.css",
+   "markup": "widgets/01-rain/markup.html",
+   "static_svg": "widgets/01-rain/static.svg"
+  }
+ },
+ {
+  "id": "02-sun-path",
+  "title": "Sun path",
+  "category": "Sky and weather",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/02-sun-path/index.html",
+   "css": "widgets/02-sun-path/style.css",
+   "markup": "widgets/02-sun-path/markup.html",
+   "static_svg": "widgets/02-sun-path/static.svg"
+  }
+ },
+ {
+  "id": "03-wind",
+  "title": "Wind",
+  "category": "Sky and weather",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/03-wind/index.html",
+   "css": "widgets/03-wind/style.css",
+   "markup": "widgets/03-wind/markup.html",
+   "static_svg": "widgets/03-wind/static.svg"
+  }
+ },
+ {
+  "id": "04-thunder",
+  "title": "Thunder",
+  "category": "Sky and weather",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/04-thunder/index.html",
+   "css": "widgets/04-thunder/style.css",
+   "markup": "widgets/04-thunder/markup.html",
+   "static_svg": "widgets/04-thunder/static.svg"
+  }
+ },
+ {
+  "id": "05-snowfall",
+  "title": "Snowfall",
+  "category": "Sky and weather",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/05-snowfall/index.html",
+   "css": "widgets/05-snowfall/style.css",
+   "markup": "widgets/05-snowfall/markup.html",
+   "static_svg": "widgets/05-snowfall/static.svg"
+  }
+ },
+ {
+  "id": "06-aurora",
+  "title": "Aurora",
+  "category": "Sky and weather",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/06-aurora/index.html",
+   "css": "widgets/06-aurora/style.css",
+   "markup": "widgets/06-aurora/markup.html",
+   "static_svg": "widgets/06-aurora/static.svg"
+  }
+ },
+ {
+  "id": "07-tide",
+  "title": "Tide",
+  "category": "Sky and weather",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/07-tide/index.html",
+   "css": "widgets/07-tide/style.css",
+   "markup": "widgets/07-tide/markup.html",
+   "static_svg": "widgets/07-tide/static.svg"
+  }
+ },
+ {
+  "id": "08-uv-index",
+  "title": "UV index",
+  "category": "Sky and weather",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/08-uv-index/index.html",
+   "css": "widgets/08-uv-index/style.css",
+   "markup": "widgets/08-uv-index/markup.html",
+   "static_svg": "widgets/08-uv-index/static.svg"
+  }
+ },
+ {
+  "id": "09-night-sky",
+  "title": "Night sky",
+  "category": "Sky and weather",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/09-night-sky/index.html",
+   "css": "widgets/09-night-sky/style.css",
+   "markup": "widgets/09-night-sky/markup.html",
+   "static_svg": "widgets/09-night-sky/static.svg"
+  }
+ },
+ {
+  "id": "10-fog",
+  "title": "Fog",
+  "category": "Sky and weather",
+  "size": "wide",
+  "width_px": 760,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/10-fog/index.html",
+   "css": "widgets/10-fog/style.css",
+   "markup": "widgets/10-fog/markup.html",
+   "static_svg": "widgets/10-fog/static.svg"
+  }
+ },
+ {
+  "id": "11-odometer-clock",
+  "title": "Odometer clock",
+  "category": "Clocks and timers",
+  "size": "wide",
+  "width_px": 760,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/11-odometer-clock/index.html",
+   "css": "widgets/11-odometer-clock/style.css",
+   "markup": "widgets/11-odometer-clock/markup.html",
+   "static_svg": "widgets/11-odometer-clock/static.svg"
+  }
+ },
+ {
+  "id": "12-orbit-clock",
+  "title": "Orbit clock",
+  "category": "Clocks and timers",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/12-orbit-clock/index.html",
+   "css": "widgets/12-orbit-clock/style.css",
+   "markup": "widgets/12-orbit-clock/markup.html",
+   "static_svg": "widgets/12-orbit-clock/static.svg"
+  }
+ },
+ {
+  "id": "13-hourglass",
+  "title": "Hourglass",
+  "category": "Clocks and timers",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/13-hourglass/index.html",
+   "css": "widgets/13-hourglass/style.css",
+   "markup": "widgets/13-hourglass/markup.html",
+   "static_svg": "widgets/13-hourglass/static.svg"
+  }
+ },
+ {
+  "id": "14-pendulum",
+  "title": "Pendulum",
+  "category": "Clocks and timers",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/14-pendulum/index.html",
+   "css": "widgets/14-pendulum/style.css",
+   "markup": "widgets/14-pendulum/markup.html",
+   "static_svg": "widgets/14-pendulum/static.svg"
+  }
+ },
+ {
+  "id": "15-finder-radar",
+  "title": "Finder radar",
+  "category": "Clocks and timers",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/15-finder-radar/index.html",
+   "css": "widgets/15-finder-radar/style.css",
+   "markup": "widgets/15-finder-radar/markup.html",
+   "static_svg": "widgets/15-finder-radar/static.svg"
+  }
+ },
+ {
+  "id": "16-breathe",
+  "title": "Breathe",
+  "category": "Clocks and timers",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/16-breathe/index.html",
+   "css": "widgets/16-breathe/style.css",
+   "markup": "widgets/16-breathe/markup.html",
+   "static_svg": "widgets/16-breathe/static.svg"
+  }
+ },
+ {
+  "id": "17-binary-clock",
+  "title": "Binary clock",
+  "category": "Clocks and timers",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/17-binary-clock/index.html",
+   "css": "widgets/17-binary-clock/style.css",
+   "markup": "widgets/17-binary-clock/markup.html",
+   "static_svg": "widgets/17-binary-clock/static.svg"
+  }
+ },
+ {
+  "id": "18-kinetic-clock",
+  "title": "Kinetic clock",
+  "category": "Clocks and timers",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/18-kinetic-clock/index.html",
+   "css": "widgets/18-kinetic-clock/style.css",
+   "markup": "widgets/18-kinetic-clock/markup.html",
+   "static_svg": "widgets/18-kinetic-clock/static.svg"
+  }
+ },
+ {
+  "id": "19-countdown",
+  "title": "Countdown",
+  "category": "Clocks and timers",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/19-countdown/index.html",
+   "css": "widgets/19-countdown/style.css",
+   "markup": "widgets/19-countdown/markup.html",
+   "static_svg": "widgets/19-countdown/static.svg"
+  }
+ },
+ {
+  "id": "20-sunrise-alarm",
+  "title": "Sunrise alarm",
+  "category": "Clocks and timers",
+  "size": "wide",
+  "width_px": 760,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": true,
+  "files": {
+   "preview": "widgets/20-sunrise-alarm/index.html",
+   "css": "widgets/20-sunrise-alarm/style.css",
+   "markup": "widgets/20-sunrise-alarm/markup.html",
+   "static_svg": "widgets/20-sunrise-alarm/static.svg"
+  }
+ },
+ {
+  "id": "21-heart-rate",
+  "title": "Heart rate",
+  "category": "Health and habits",
+  "size": "wide",
+  "width_px": 760,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/21-heart-rate/index.html",
+   "css": "widgets/21-heart-rate/style.css",
+   "markup": "widgets/21-heart-rate/markup.html",
+   "static_svg": "widgets/21-heart-rate/static.svg"
+  }
+ },
+ {
+  "id": "22-steps",
+  "title": "Steps",
+  "category": "Health and habits",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/22-steps/index.html",
+   "css": "widgets/22-steps/style.css",
+   "markup": "widgets/22-steps/markup.html",
+   "static_svg": "widgets/22-steps/static.svg"
+  }
+ },
+ {
+  "id": "23-hydration",
+  "title": "Hydration",
+  "category": "Health and habits",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": true,
+  "files": {
+   "preview": "widgets/23-hydration/index.html",
+   "css": "widgets/23-hydration/style.css",
+   "markup": "widgets/23-hydration/markup.html",
+   "static_svg": "widgets/23-hydration/static.svg"
+  }
+ },
+ {
+  "id": "24-activity-rings",
+  "title": "Activity rings",
+  "category": "Health and habits",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/24-activity-rings/index.html",
+   "css": "widgets/24-activity-rings/style.css",
+   "markup": "widgets/24-activity-rings/markup.html",
+   "static_svg": "widgets/24-activity-rings/static.svg"
+  }
+ },
+ {
+  "id": "25-streak-flame",
+  "title": "Streak flame",
+  "category": "Health and habits",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/25-streak-flame/index.html",
+   "css": "widgets/25-streak-flame/style.css",
+   "markup": "widgets/25-streak-flame/markup.html",
+   "static_svg": "widgets/25-streak-flame/static.svg"
+  }
+ },
+ {
+  "id": "26-mood",
+  "title": "Mood",
+  "category": "Health and habits",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/26-mood/index.html",
+   "css": "widgets/26-mood/style.css",
+   "markup": "widgets/26-mood/markup.html",
+   "static_svg": "widgets/26-mood/static.svg"
+  }
+ },
+ {
+  "id": "27-plant-care",
+  "title": "Plant care",
+  "category": "Health and habits",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/27-plant-care/index.html",
+   "css": "widgets/27-plant-care/style.css",
+   "markup": "widgets/27-plant-care/markup.html",
+   "static_svg": "widgets/27-plant-care/static.svg"
+  }
+ },
+ {
+  "id": "28-caffeine",
+  "title": "Caffeine",
+  "category": "Health and habits",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/28-caffeine/index.html",
+   "css": "widgets/28-caffeine/style.css",
+   "markup": "widgets/28-caffeine/markup.html",
+   "static_svg": "widgets/28-caffeine/static.svg"
+  }
+ },
+ {
+  "id": "29-pill-reminder",
+  "title": "Pill reminder",
+  "category": "Health and habits",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": true,
+  "files": {
+   "preview": "widgets/29-pill-reminder/index.html",
+   "css": "widgets/29-pill-reminder/style.css",
+   "markup": "widgets/29-pill-reminder/markup.html",
+   "static_svg": "widgets/29-pill-reminder/static.svg"
+  }
+ },
+ {
+  "id": "30-sleep",
+  "title": "Sleep",
+  "category": "Health and habits",
+  "size": "wide",
+  "width_px": 760,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/30-sleep/index.html",
+   "css": "widgets/30-sleep/style.css",
+   "markup": "widgets/30-sleep/markup.html",
+   "static_svg": "widgets/30-sleep/static.svg"
+  }
+ },
+ {
+  "id": "31-equalizer",
+  "title": "Equalizer",
+  "category": "Music and play",
+  "size": "wide",
+  "width_px": 760,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/31-equalizer/index.html",
+   "css": "widgets/31-equalizer/style.css",
+   "markup": "widgets/31-equalizer/markup.html",
+   "static_svg": "widgets/31-equalizer/static.svg"
+  }
+ },
+ {
+  "id": "32-turntable",
+  "title": "Turntable",
+  "category": "Music and play",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": true,
+  "files": {
+   "preview": "widgets/32-turntable/index.html",
+   "css": "widgets/32-turntable/style.css",
+   "markup": "widgets/32-turntable/markup.html",
+   "static_svg": "widgets/32-turntable/static.svg"
+  }
+ },
+ {
+  "id": "33-cassette",
+  "title": "Cassette",
+  "category": "Music and play",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/33-cassette/index.html",
+   "css": "widgets/33-cassette/style.css",
+   "markup": "widgets/33-cassette/markup.html",
+   "static_svg": "widgets/33-cassette/static.svg"
+  }
+ },
+ {
+  "id": "34-voice-memo",
+  "title": "Voice memo",
+  "category": "Music and play",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/34-voice-memo/index.html",
+   "css": "widgets/34-voice-memo/style.css",
+   "markup": "widgets/34-voice-memo/markup.html",
+   "static_svg": "widgets/34-voice-memo/static.svg"
+  }
+ },
+ {
+  "id": "35-lava-lamp",
+  "title": "Lava lamp",
+  "category": "Music and play",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/35-lava-lamp/index.html",
+   "css": "widgets/35-lava-lamp/style.css",
+   "markup": "widgets/35-lava-lamp/markup.html",
+   "static_svg": "widgets/35-lava-lamp/static.svg"
+  }
+ },
+ {
+  "id": "36-pixel-pet",
+  "title": "Pixel pet",
+  "category": "Music and play",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/36-pixel-pet/index.html",
+   "css": "widgets/36-pixel-pet/style.css",
+   "markup": "widgets/36-pixel-pet/markup.html",
+   "static_svg": "widgets/36-pixel-pet/static.svg"
+  }
+ },
+ {
+  "id": "37-daily-card",
+  "title": "Daily card",
+  "category": "Music and play",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": true,
+  "files": {
+   "preview": "widgets/37-daily-card/index.html",
+   "css": "widgets/37-daily-card/style.css",
+   "markup": "widgets/37-daily-card/markup.html",
+   "static_svg": "widgets/37-daily-card/static.svg"
+  }
+ },
+ {
+  "id": "38-bounce-clock",
+  "title": "Bounce clock",
+  "category": "Music and play",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/38-bounce-clock/index.html",
+   "css": "widgets/38-bounce-clock/style.css",
+   "markup": "widgets/38-bounce-clock/markup.html",
+   "static_svg": "widgets/38-bounce-clock/static.svg"
+  }
+ },
+ {
+  "id": "39-snake",
+  "title": "Snake",
+  "category": "Music and play",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/39-snake/index.html",
+   "css": "widgets/39-snake/style.css",
+   "markup": "widgets/39-snake/markup.html",
+   "static_svg": "widgets/39-snake/static.svg"
+  }
+ },
+ {
+  "id": "40-birthday-confetti",
+  "title": "Birthday confetti",
+  "category": "Music and play",
+  "size": "wide",
+  "width_px": 760,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": true,
+  "files": {
+   "preview": "widgets/40-birthday-confetti/index.html",
+   "css": "widgets/40-birthday-confetti/style.css",
+   "markup": "widgets/40-birthday-confetti/markup.html",
+   "static_svg": "widgets/40-birthday-confetti/static.svg"
+  }
+ },
+ {
+  "id": "41-flight-tracker",
+  "title": "Flight tracker",
+  "category": "Tools and ambient",
+  "size": "wide",
+  "width_px": 760,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/41-flight-tracker/index.html",
+   "css": "widgets/41-flight-tracker/style.css",
+   "markup": "widgets/41-flight-tracker/markup.html",
+   "static_svg": "widgets/41-flight-tracker/static.svg"
+  }
+ },
+ {
+  "id": "42-battery",
+  "title": "Battery",
+  "category": "Tools and ambient",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/42-battery/index.html",
+   "css": "widgets/42-battery/style.css",
+   "markup": "widgets/42-battery/markup.html",
+   "static_svg": "widgets/42-battery/static.svg"
+  }
+ },
+ {
+  "id": "43-speed-test",
+  "title": "Speed test",
+  "category": "Tools and ambient",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/43-speed-test/index.html",
+   "css": "widgets/43-speed-test/style.css",
+   "markup": "widgets/43-speed-test/markup.html",
+   "static_svg": "widgets/43-speed-test/static.svg"
+  }
+ },
+ {
+  "id": "44-compass",
+  "title": "Compass",
+  "category": "Tools and ambient",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/44-compass/index.html",
+   "css": "widgets/44-compass/style.css",
+   "markup": "widgets/44-compass/markup.html",
+   "static_svg": "widgets/44-compass/static.svg"
+  }
+ },
+ {
+  "id": "45-delivery",
+  "title": "Delivery",
+  "category": "Tools and ambient",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/45-delivery/index.html",
+   "css": "widgets/45-delivery/style.css",
+   "markup": "widgets/45-delivery/markup.html",
+   "static_svg": "widgets/45-delivery/static.svg"
+  }
+ },
+ {
+  "id": "46-messages",
+  "title": "Messages",
+  "category": "Tools and ambient",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/46-messages/index.html",
+   "css": "widgets/46-messages/style.css",
+   "markup": "widgets/46-messages/markup.html",
+   "static_svg": "widgets/46-messages/static.svg"
+  }
+ },
+ {
+  "id": "47-torch",
+  "title": "Torch",
+  "category": "Tools and ambient",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": true,
+  "files": {
+   "preview": "widgets/47-torch/index.html",
+   "css": "widgets/47-torch/style.css",
+   "markup": "widgets/47-torch/markup.html",
+   "static_svg": "widgets/47-torch/static.svg"
+  }
+ },
+ {
+  "id": "48-word-of-the-day",
+  "title": "Word of the day",
+  "category": "Tools and ambient",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/48-word-of-the-day/index.html",
+   "css": "widgets/48-word-of-the-day/style.css",
+   "markup": "widgets/48-word-of-the-day/markup.html",
+   "static_svg": "widgets/48-word-of-the-day/static.svg"
+  }
+ },
+ {
+  "id": "49-koi-pond",
+  "title": "Koi pond",
+  "category": "Tools and ambient",
+  "size": "small",
+  "width_px": 340,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/49-koi-pond/index.html",
+   "css": "widgets/49-koi-pond/style.css",
+   "markup": "widgets/49-koi-pond/markup.html",
+   "static_svg": "widgets/49-koi-pond/static.svg"
+  }
+ },
+ {
+  "id": "50-stock-ticker",
+  "title": "Stock ticker",
+  "category": "Tools and ambient",
+  "size": "wide",
+  "width_px": 760,
+  "height_px": 340,
+  "corner_radius_px": 72,
+  "interactive": false,
+  "files": {
+   "preview": "widgets/50-stock-ticker/index.html",
+   "css": "widgets/50-stock-ticker/style.css",
+   "markup": "widgets/50-stock-ticker/markup.html",
+   "static_svg": "widgets/50-stock-ticker/static.svg"
+  }
+ }
+]

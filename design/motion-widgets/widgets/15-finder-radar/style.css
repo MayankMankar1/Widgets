@@ -1,0 +1,4 @@
+@keyframes b05-sw { to { transform: rotate(360deg) } }
+@keyframes b05-bl { 0% { opacity: 1; transform: scale(1.5) } 30% { transform: scale(1) } 100% { opacity: .12; transform: scale(1) } }
+.b05-s { animation: b05-sw 3.2s linear infinite; background: conic-gradient(from 0deg, rgba(70,255,150,0) 0deg, rgba(70,255,150,0) 250deg, rgba(70,255,150,.6) 360deg) }
+.b05-b { animation: b05-bl 3.2s linear infinite; transform-box: fill-box; transform-origin: center }

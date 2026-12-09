@@ -1,0 +1,7 @@
+@keyframes a08-x { from { transform: translateX(0) } to { transform: translateX(-340px) } }
+@keyframes a08-lvl { from { transform: translateY(14px) } to { transform: translateY(-16px) } }
+@keyframes a08-buoy { from { transform: translateY(4px) rotate(-9deg) } to { transform: translateY(-5px) rotate(8deg) } }
+.a08-w1 { animation: a08-x 6s linear infinite }
+.a08-w2 { animation: a08-x 3.8s linear infinite reverse }
+.a08-l { animation: a08-lvl 7s ease-in-out infinite alternate }
+.a08-b { animation: a08-buoy 2.2s ease-in-out infinite alternate; transform-origin: 96px 204px }
