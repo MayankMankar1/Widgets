@@ -108,6 +108,9 @@ These came up again and again. Treat them as the brief for any UI work.
 | Android Studio is the IDE; VS Code optional | Owner tried VS Code, then preferred working through Claude |
 | Screen previews + Roborazzi screenshots (Robolectric, no emulator) | Owner wanted a side-by-side phone preview. Studio's Split view shows the previews; screenshots let a cloud session without an emulator show every screen. Test-only libraries, nothing added to the APK. Plain `test` skips them to stay fast on the 14 GB laptop (2026-12-02) |
 | Cycles renders with CUDA, not OptiX | OptiX kernel failed to load with the installed NVIDIA driver |
+| A shared Figma file for design decisions; code stays the source of truth | Owner asked for one place where both of us can see how the app should look and feel before finalizing UI, motion and widgets. Screens and widgets in it are real phone captures (not redraws), refreshed after changes; tokens are variables named like the code (2026-12-05) |
+| Figma on the free Starter plan for now | 3 pages per file, one mode per variable collection, ~20 MCP reads a month. Enough for occasional review; a Professional Full seat ($16/month) if we iterate in Figma daily (2026-12-05) |
+| Phone captures never include notifications | A capture once caught the open notification shade. The scripts close the shade and stop unless 100Widgets has focus, and every frame is reviewed before upload (2026-12-05) |
 
 ## Still open
 

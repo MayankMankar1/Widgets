@@ -20,6 +20,7 @@ New to the project (another account, another AI, or you months from now)? Read i
 | 6 | [`docs/ux-guide.md`](docs/ux-guide.md) | App look and motion: colours, type, spacing, components, animation |
 | 7 | [`design/`](design/README.md) | The design canvas (visual spec for every widget) and its source images |
 | 8 | [`tools/wallpapers/README.md`](tools/wallpapers/README.md) | How the bundled wallpapers are rendered and packed |
+| 9 | [Figma: 100Widgets — App design](https://www.figma.com/design/T9xvw7q1RbACobHoyevgh3) and [`tools/figma/README.md`](tools/figma/README.md) | The shared design file (tokens, every screen dark and light, every widget, motion flows) and how it's kept in sync with the phone. Discuss UI changes there first |
 
 Quick start (Windows, Git Bash; details in `docs/SETUP.md`):
 
@@ -42,6 +43,7 @@ design/           Design canvas copy (the widget spec) and its source images
 docs/             DECISIONS, PROGRESS, SETUP, ux-guide
 tools/wallpapers/ Blender render + bundling scripts for the wallpaper library
 tools/dev/        build-guarded.sh (Gradle with a low-disk guard)
+tools/figma/      phone capture scripts that keep the Figma design file current
 ```
 
 ---
