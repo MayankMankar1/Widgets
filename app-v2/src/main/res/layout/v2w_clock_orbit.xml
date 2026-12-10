@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orbit clock time, Bricolage ExtraBold at its 50 px optical size. Size, colour, gravity and (for TextClock) formats are set at runtime. -->
+<TextClock xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/v2w_text"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fontFamily="@font/v2w_bricolage"
+    android:fontVariationSettings="'wght' 800, 'opsz' 50"
+    android:letterSpacing="-0.02"
+    android:includeFontPadding="false"
+    android:maxLines="1"
+    android:textColor="#FFFFFFFF"
+    tools:ignore="UnusedAttribute" />

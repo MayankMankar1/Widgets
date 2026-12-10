@@ -1,9 +1,11 @@
 package com.hundredwidgets.v2.ui.wallpapers
 
 import android.text.format.DateFormat
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -32,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -66,6 +69,7 @@ import com.hundredwidgets.v2.ui.components.RoundIconButton
 import com.hundredwidgets.v2.ui.components.Segmented
 import com.hundredwidgets.v2.ui.components.V2Icon
 import com.hundredwidgets.v2.ui.components.V2Image
+import com.hundredwidgets.v2.ui.components.V2Images
 import com.hundredwidgets.v2.ui.motion.HeroKeys
 import com.hundredwidgets.v2.ui.motion.LocalNavScope
 import com.hundredwidgets.v2.ui.motion.V2Motion
@@ -76,6 +80,10 @@ import com.hundredwidgets.v2.ui.theme.LocalReducedMotion
 import com.hundredwidgets.v2.ui.theme.V2Colors
 import com.hundredwidgets.v2.ui.theme.V2Type
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
+import javax.inject.Inject
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -84,10 +92,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit
-import javax.inject.Inject
 
 enum class ApplyStatus { IDLE, APPLYING, DONE, FAILED }
 
@@ -195,7 +199,7 @@ fun WallpaperPreviewScreen(onClose: () -> Unit, viewModel: WallpaperPreviewViewM
                         { viewModel.toggle(current.favoriteKey) }, size = 44.dp, iconSize = 22.dp, background = Color(0x730A0A0B), idleTint = V2Colors.Text,
                     )
                 }
-                LockClock(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 88.dp))
+                LockClock(current.thumb, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 88.dp))
                 Controls(
                     wp = current,
                     page = pager.currentPage,
@@ -211,10 +215,15 @@ fun WallpaperPreviewScreen(onClose: () -> Unit, viewModel: WallpaperPreviewViewM
     }
 }
 
-/** A sample lock-screen clock that ticks over on the minute, in Doto. */
+/**
+ * A sample lock-screen clock that ticks over on the minute, in Doto. Like Android's own lock
+ * screen it turns dark over a light wallpaper (white was hard to read on the Clay ones).
+ */
 @Composable
-private fun LockClock(modifier: Modifier = Modifier) {
+private fun LockClock(@DrawableRes thumb: Int, modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val light by produceState<Boolean?>(null, thumb) { value = V2Images.isLightBehindClock(context, thumb) }
+    val ink by animateColorAsState(if (light == true) V2Colors.Bg else Color.White, tween(V2Motion.QUICK), label = "clockInk")
     var now by remember { mutableStateOf(LocalDateTime.now()) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -225,8 +234,8 @@ private fun LockClock(modifier: Modifier = Modifier) {
     }
     val time = now.format(DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm"))
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier) {
-        Text(time, style = V2Type.DotDisplay.copy(fontSize = 76.sp, lineHeight = 76.sp), color = Color.White)
-        Text(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM")), style = V2Type.CardTitle, color = Color.White)
+        Text(time, style = V2Type.DotDisplay.copy(fontSize = 76.sp, lineHeight = 76.sp), color = ink)
+        Text(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM")), style = V2Type.CardTitle, color = ink)
     }
 }
 

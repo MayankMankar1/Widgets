@@ -111,6 +111,11 @@ These came up again and again. Treat them as the brief for any UI work.
 | Sky and weather widgets stay, for now | Owner's call (9 Dec), although v1 ruled weather out; they need a weather source before they can be built for the home screen | 2026-12-09 |
 | Wallpapers are copied from `app` at build time, not duplicated in git | Same images in both apps without a second 7 MB copy, and without moving files out of V1 | 2026-12-10 |
 | Widgets show as images in V2 Milestone 1; motion and home-screen versions come later | The app experience first; native home-screen widgets need each one rebuilt (docs/V2.md) | 2026-12-10 |
+| Website in `website/`: Next.js + Tailwind + GSAP, static export for Cloudflare Pages, V2's look | Owner's brief named the stack; static export keeps hosting free and serverless, and Cloudflare is already planned for R2. Play also needs a hosted privacy policy | 2026-12-10 |
+| The site shows the real motion widgets live (their HTML/CSS spec runs as-is on the web) and reads counts from the catalogue | No second set of widget art to maintain, and the site can't claim more widgets than the app has (50 today, not "100+") | 2026-12-10 |
+| V2 home-screen widgets are drawn by the app from SVG templates at the exact widget size, with system views (TextClock, AnalogClock, Chronometer, ViewFlipper) for motion | The HTML/CSS can't run in a widget; this keeps every design exact on any grid, and the launcher animates the live parts with no wake-ups. One renderer serves all 50 | 2026-12-10 |
+| A V2 widget's chosen design is stored in its Glance state, not Room | Owner found V1's widgets slow to appear; drawing no longer opens the database | 2026-12-10 |
+| Android's add dialog shows the design picture, not the live widget | The dialog draws its preview at one size and shows it at another, so live parts drift | 2026-12-10 |
 
 ## Testing and tooling
 

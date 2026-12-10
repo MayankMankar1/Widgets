@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V2 motion widgets, 4 × 2. targetCellWidth/Height (API 31+) and widgetFeatures (API 28+) are skipped on older
+     Android, where minWidth/minHeight size the widget. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UnusedAttribute"
+    android:configure="com.hundredwidgets.v2.widget.WidgetChooserActivity"
+    android:description="@string/v2w_description"
+    android:initialLayout="@layout/v2w_loading"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="250dp"
+    android:minResizeHeight="110dp"
+    android:previewImage="@drawable/mw_11_odometer_clock"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" />

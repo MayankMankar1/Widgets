@@ -28,9 +28,10 @@ import com.hundredwidgets.v2.ui.motion.V2Motion
 import com.hundredwidgets.v2.ui.splash.SplashScreen
 import com.hundredwidgets.v2.ui.theme.Accent
 import com.hundredwidgets.v2.ui.theme.V2Theme
+import com.hundredwidgets.v2.widget.WidgetUpdates
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.delay
 import javax.inject.Inject
+import kotlinx.coroutines.delay
 
 /** Shows the lime splash briefly, then V2's dark app with the person's chosen accent. */
 @AndroidEntryPoint
@@ -42,6 +43,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // Opening the app is a good moment to bring battery widgets up to date.
+        WidgetUpdates.refreshAsync(this) { it.periodic }
+        WidgetUpdates.ensureScheduled(this)
         setContent {
             val accent by prefs.accent.collectAsStateWithLifecycle(initialValue = Accent.LIME)
             val haptics by prefs.haptics.collectAsStateWithLifecycle(initialValue = true)

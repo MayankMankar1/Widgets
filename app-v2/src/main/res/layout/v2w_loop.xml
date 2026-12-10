@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slow loops: a bolt breathing, water, a beam's dust. The launcher plays it; it pauses when the screen is off. Frames are added at runtime. -->
+<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/v2w_flipper"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:animateFirstView="false"
+    android:autoStart="true"
+    android:flipInterval="700"
+    android:inAnimation="@anim/v2w_fade_in"
+    android:outAnimation="@anim/v2w_fade_out" />

@@ -1,5 +1,6 @@
 package com.hundredwidgets.v2.ui.customize
 
+import android.content.Context
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -7,7 +8,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -38,6 +38,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -45,8 +46,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PointMode
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -64,6 +68,7 @@ import com.hundredwidgets.v2.R
 import com.hundredwidgets.v2.data.MotionWidget
 import com.hundredwidgets.v2.data.MotionWidgets
 import com.hundredwidgets.v2.data.Wallpapers
+import com.hundredwidgets.v2.data.title
 import com.hundredwidgets.v2.nav.CustomizeRoute
 import com.hundredwidgets.v2.ui.components.Chip
 import com.hundredwidgets.v2.ui.components.HeartButton
@@ -78,18 +83,22 @@ import com.hundredwidgets.v2.ui.theme.LocalReducedMotion
 import com.hundredwidgets.v2.ui.theme.Radii
 import com.hundredwidgets.v2.ui.theme.V2Colors
 import com.hundredwidgets.v2.ui.theme.V2Type
+import com.hundredwidgets.v2.widget.MotionDesigns
+import com.hundredwidgets.v2.widget.WidgetPinning
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 class CustomizeViewModel @Inject constructor(
     savedState: SavedStateHandle,
     private val favorites: FavoritesRepository,
+    @ApplicationContext private val context: Context,
 ) : ViewModel() {
     val widget: MotionWidget? = MotionWidgets.find(savedState.toRoute<CustomizeRoute>().widgetId)
 
@@ -101,7 +110,23 @@ class CustomizeViewModel @Inject constructor(
         val w = widget ?: return
         viewModelScope.launch { favorites.toggle(DesignId(w.favoriteKey)) }
     }
+
+    /** Whether this widget already works on the home screen (MotionDesigns). */
+    val live: Boolean = widget?.let { MotionDesigns.forWidget(it.id) } != null
+
+    /** Asks the launcher to place it; reports when a sheet should explain instead. */
+    fun addToHome(onSheet: (AddSheet) -> Unit) {
+        val design = widget?.let { MotionDesigns.forWidget(it.id) }
+        if (design == null) {
+            onSheet(AddSheet.NOT_READY)
+            return
+        }
+        viewModelScope.launch { if (!WidgetPinning.pin(context, design)) onSheet(AddSheet.MANUAL) }
+    }
 }
+
+/** Why "Add to home screen" shows a sheet instead of Android's add dialog. */
+enum class AddSheet { NOT_READY, MANUAL }
 
 /** A size the widget can be previewed at, and how wide it draws on the 361 dp stage. */
 private data class SizeOption(val label: String, val width: Dp)
@@ -123,10 +148,10 @@ fun CustomizeScreen(onBack: () -> Unit, viewModel: CustomizeViewModel = hiltView
     val saved by viewModel.saved.collectAsStateWithLifecycle()
     val title = stringResource(widget.title)
     val sizes = sizesFor(widget)
-    var sizeIndex by rememberSaveable { mutableStateOf(0) }
+    var sizeIndex by rememberSaveable { mutableIntStateOf(0) }
     var backdrop by rememberSaveable { mutableStateOf<String?>(null) }
     var tab by rememberSaveable { mutableStateOf(Tab.BACKGROUND) }
-    var showSheet by rememberSaveable { mutableStateOf(false) }
+    var sheet by rememberSaveable { mutableStateOf<AddSheet?>(null) }
     val reduced = LocalReducedMotion.current
     val width by animateDpAsState(sizes[sizeIndex].width, if (reduced) tween(0) else V2Motion.touch(), label = "widgetSize")
 
@@ -188,7 +213,7 @@ fun CustomizeScreen(onBack: () -> Unit, viewModel: CustomizeViewModel = hiltView
             ) { current ->
                 when (current) {
                     Tab.BACKGROUND -> BackdropPicker(backdrop) { backdrop = it }
-                    Tab.DETAILS -> Details(widget)
+                    Tab.DETAILS -> Details(widget, viewModel.live)
                 }
             }
         }
@@ -202,23 +227,24 @@ fun CustomizeScreen(onBack: () -> Unit, viewModel: CustomizeViewModel = hiltView
                 icon = if (saved) R.drawable.ic_v2_check else R.drawable.ic_v2_heart,
                 iconTint = if (saved) LocalAccent.current else V2Colors.Text,
             )
-            PrimaryButton(stringResource(R.string.customize_add), { showSheet = true }, Modifier.weight(1f), icon = R.drawable.ic_v2_plus)
+            PrimaryButton(stringResource(R.string.customize_add), { viewModel.addToHome { sheet = it } }, Modifier.weight(1f), icon = R.drawable.ic_v2_plus)
         }
     }
 
-    if (showSheet) {
+    sheet?.let { reason ->
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         val scope = rememberCoroutineScope()
-        ModalBottomSheet(onDismissRequest = { showSheet = false }, sheetState = sheetState, containerColor = V2Colors.Surface) {
+        ModalBottomSheet(onDismissRequest = { sheet = null }, sheetState = sheetState, containerColor = V2Colors.Surface) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.navigationBarsPadding().padding(horizontal = 24.dp).padding(bottom = 24.dp),
             ) {
-                Text(stringResource(R.string.sheet_add_title), style = V2Type.Section, color = V2Colors.Text)
-                Text(stringResource(R.string.sheet_add_body), style = V2Type.Body, color = V2Colors.Text2)
+                val notReady = reason == AddSheet.NOT_READY
+                Text(stringResource(if (notReady) R.string.sheet_add_title else R.string.customize_add_manual_title), style = V2Type.Section, color = V2Colors.Text)
+                Text(stringResource(if (notReady) R.string.sheet_add_body else R.string.customize_add_manual_body), style = V2Type.Body, color = V2Colors.Text2)
                 Spacer(Modifier.height(4.dp))
                 PrimaryButton(stringResource(R.string.action_done), {
-                    scope.launch { sheetState.hide() }.invokeOnCompletion { showSheet = false }
+                    scope.launch { sheetState.hide() }.invokeOnCompletion { sheet = null }
                 }, Modifier.fillMaxWidth())
             }
         }
@@ -240,19 +266,28 @@ private fun LivePill(modifier: Modifier = Modifier) {
 /** A quiet dot grid, the default stage (Nothing-style dot matrix). */
 @Composable
 private fun DotGrid(modifier: Modifier) {
-    Canvas(modifier) {
-        val step = 14.dp.toPx()
-        val r = 1.3.dp.toPx()
-        var y = step / 2
-        while (y < size.height) {
-            var x = step / 2
-            while (x < size.width) {
-                drawCircle(Color(0xFF2A2A2E), r, Offset(x, y))
-                x += step
+    // One cached drawPoints call instead of ~500 drawCircle calls: the stage is drawn while the
+    // widget flies in, and the old version cost up to 20 ms on the first frame (phone, 10 Dec).
+    Spacer(
+        modifier.drawWithCache {
+            val step = 14.dp.toPx()
+            val w = size.width
+            val h = size.height
+            val dots = buildList {
+                var y = step / 2
+                while (y < h) {
+                    var x = step / 2
+                    while (x < w) {
+                        add(Offset(x, y))
+                        x += step
+                    }
+                    y += step
+                }
             }
-            y += step
-        }
-    }
+            val diameter = 2.6.dp.toPx()
+            onDrawBehind { drawPoints(dots, PointMode.Points, Color(0xFF2A2A2E), strokeWidth = diameter, cap = StrokeCap.Round) }
+        },
+    )
 }
 
 @Composable
@@ -291,7 +326,7 @@ private fun BackdropPicker(selected: String?, onSelect: (String?) -> Unit) {
         items(Wallpapers.all, key = { it.id }) { wp ->
             val on = selected == wp.id
             V2Image(
-                wp.thumb, null,
+                wp.thumb, wp.title(),
                 Modifier
                     .size(64.dp, 112.dp)
                     .clip(RoundedCornerShape(Radii.s))
@@ -303,7 +338,7 @@ private fun BackdropPicker(selected: String?, onSelect: (String?) -> Unit) {
 }
 
 @Composable
-private fun Details(widget: MotionWidget) {
+private fun Details(widget: MotionWidget, live: Boolean) {
     Column(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(Radii.xl)).background(V2Colors.Surface).border(1.dp, V2Colors.Border, RoundedCornerShape(Radii.xl)).padding(horizontal = 16.dp, vertical = 4.dp),
     ) {
@@ -311,7 +346,7 @@ private fun Details(widget: MotionWidget) {
             R.string.customize_category to stringResource(widget.category.title),
             R.string.customize_shape to stringResource(if (widget.wide) R.string.customize_shape_wide else R.string.customize_shape_small),
             R.string.customize_tap to stringResource(if (widget.interactive) R.string.customize_tap_yes else R.string.customize_tap_no),
-            R.string.customize_motion to stringResource(R.string.customize_motion_value),
+            R.string.customize_motion to stringResource(if (live) R.string.customize_motion_live else R.string.customize_motion_value),
         )
         rows.forEachIndexed { i, (label, value) ->
             if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(V2Colors.Border))

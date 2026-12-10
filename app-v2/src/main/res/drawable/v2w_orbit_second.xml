@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orbit clock second dot (1 min orbit, radius 76; Android 12+). -->
+<!-- 340 dp on purpose: AnalogClock only scales hands down, so they must be at least the widget size. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="VectorRaster"
+    android:width="340dp"
+    android:height="340dp"
+    android:viewportWidth="340"
+    android:viewportHeight="340">
+    <path
+        android:fillColor="#FFD8D4EB"
+        android:pathData="M164.5,94a5.5,5.5 0 1,0 11.0,0a5.5,5.5 0 1,0 -11.0,0" />
+</vector>

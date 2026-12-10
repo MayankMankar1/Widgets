@@ -10,8 +10,22 @@ same change as the work. Last updated: 2026-12-10.
   2026-12-02, as AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00 and others came out).
 - **V2 (`app-v2`, docs/V2.md):** the redesign as a second app, "100Widgets V2". Milestone 1 is
   built: splash, widgets-only home with the 50 motion widgets (images, all on black), Customize,
-  Wallpapers + full-screen preview, Collection, Settings (accent picker). Compiles, lint 0 errors,
-  Staging APK 9.3 MB. **Not yet checked on the phone.** V1 is unchanged.
+  Wallpapers + full-screen preview, Collection, Settings (accent picker). Lint 0 errors, Staging
+  APK 9.3 MB. **Checked on the phone on 2026-12-10** (every screen and transition). Once ART has
+  compiled it (overnight, or `adb shell cmd package compile -m speed-profile -f
+  com.hundredwidgets.v2.staging` right after an install): cold start 361 ms, 0.8–2.0 % janky frames.
+  Straight after an `adb install` it's uncompiled and runs at ~5 % on Customize and the preview,
+  so compile before judging smoothness. V1 is unchanged.
+- **V2 home-screen widgets:** 6 of the 50 motion widgets work on the home screen (Odometer clock,
+  Orbit clock, Battery, Hourglass, Hydration, Torch), placed from "Add to home screen" or the
+  launcher's list. Checked on the phone on 2026-12-10: clocks and the countdown tick, the orbit
+  dots turn, taps work (focus round, water, real torch), loops play (charging bolt, sand, waves,
+  torch dust), Android's add dialog shows the design. Staging APK 10.7 MB, lint 0 errors.
+- **Website (`website/`, not committed yet):** Next.js 16 + Tailwind 4 + GSAP 3, static export.
+  Built so far: design tokens from V2, nav, hero (owner's artwork, entrance + gentle float +
+  scroll parallax, reduced-motion safe) and a first row of six live motion widgets. `npm run
+  build` passes. Remaining sections: full gallery, customization, wallpapers, app screens,
+  features, final CTA, footer, privacy and help pages.
 - **Runs on:** Nothing Phone A142P (Android 15) and the `Medium_Phone_API_37.0` emulator.
 - **Widgets:** 22 designs across 6 themes, all on the 6 size receivers:
   - Horizon: `clock_quote`
@@ -50,14 +64,16 @@ same change as the work. Last updated: 2026-12-10.
 | 2026-12-05 | `589fe6d` | Figma design file (link in README "Start here"): colour/dimension/motion variables and text styles mirroring Theme.kt and Motion.kt, foundation boards, all 7 screens in dark and light from the phone, all 22 built widgets on their wallpapers with the 80 planned ones listed by status, and four motion flows frame by frame. `tools/figma/` holds the capture scripts |
 | 2026-12-04 | `2e753bd` | Full test on the phone (frame-by-frame screenshots and `gfxinfo`); eight animation fixes. Card → detail: the widget flies with its wallpaper (`sharedHeroScaled`, it used to vanish and pop in), corners stay round in flight (`OverlayClip`), the title scales instead of re-wrapping to "Analog", the scrim moves with the wallpaper, the description rises in after the title lands, and the Add button no longer jumps up on back. Wallpaper preview: rounded in flight, controls fade in after landing instead of popping, steady bottom edge, the sample clock ticks. Widget previews inflate off the main thread, cutting the stall when returning to the grid from ~100 ms to ~70 ms |
 | 2026-12-10 | (this commit) | **V2 Milestone 1**: new `app-v2` module next to V1 (shares `core:model`/`core:data`; wallpapers copied in at build time). Design system from the Figma redesign (lime accent with three alternates, Manrope + Doto, V2Motion tokens), floating nav, lime splash, widgets-only home, Customize, Wallpapers + preview, Collection, Settings. The 50 motion widgets from the owner's zip in `design/motion-widgets/`, made black by `tools/v2/make_black_svgs.py` and rendered by `tools/v2/render_widgets.py` (0.7 MB) |
+| 2026-12-10 | (this commit) | **V2 home-screen widgets**, first 6: a widget engine in `app-v2/.../widget/` (SVG templates drawn at the exact widget size, live `TextClock`/`AnalogClock`/`Chronometer` views and `ViewFlipper` loops for motion, design in Glance state instead of Room, pin with adoption, chooser), Bricolage Grotesque font, `tools/v2/make_widget_templates.py` |
+| 2026-12-10 | (this commit) | V2 phone check and fixes: the sample lock-screen clock turns dark over light wallpapers (Clay 2–6, Comic), full-size wallpapers are cached at screen width and decoded as hardware bitmaps (the Featured card no longer reloads on every visit), the Customize dot grid draws in one cached call (removed a 17–25 ms frame), wallpaper thumbnails in Customize have TalkBack labels |
 
 ## Next
 
 Roughly in priority order. Items marked **(ask)** need the owner's decision first.
 
-0. **V2.** Check Milestone 1 on the phone (Staging), then Milestone 2: widgets that move in the
-   app (Compose ports of each widget's CSS animation, clocks first), then Milestone 3: home-screen
-   versions. Plan in `docs/V2.md`. Sky and weather widgets need a weather source first **(ask)**.
+0. **V2.** The next batch of home-screen widgets, and the six's animations inside the app
+   (Milestone 2). Full Inter (600/700) needs a download
+   **(ask)**. Sky and weather widgets need a weather source first **(ask)**. Plan in `docs/V2.md`.
 
 1. **Smoothness follow-ups (ask).** Checked on the phone on 2026-12-04: 2.6–3.8 % janky frames
    everywhere, cold start 353 ms. Left: going back to the grid still has one ~70 ms frame (the

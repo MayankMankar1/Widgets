@@ -1,5 +1,6 @@
 package com.hundredwidgets.v2.ui.settings
 
+import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -50,16 +51,19 @@ import com.hundredwidgets.v2.ui.theme.LocalAccent
 import com.hundredwidgets.v2.ui.theme.Radii
 import com.hundredwidgets.v2.ui.theme.V2Colors
 import com.hundredwidgets.v2.ui.theme.V2Type
+import com.hundredwidgets.v2.widget.WidgetUpdates
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val prefs: V2Prefs,
+    @ApplicationContext private val context: Context,
 ) : ViewModel() {
     val accent = prefs.accent.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Accent.LIME)
     val haptics = prefs.haptics.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
@@ -70,8 +74,14 @@ class SettingsViewModel @Inject constructor(
     fun setAccent(a: Accent) = viewModelScope.launch { prefs.setAccent(a) }
     fun setHaptics(on: Boolean) = viewModelScope.launch { prefs.setHaptics(on) }
     fun setReduceMotion(on: Boolean) = viewModelScope.launch { prefs.setReduceMotion(on) }
-    fun setClockFormat(f: ClockFormat) = viewModelScope.launch { settings.setClockFormat(f) }
-    fun setRefresh(minutes: Int) = viewModelScope.launch { settings.setRefreshIntervalMinutes(minutes) }
+    fun setClockFormat(f: ClockFormat) = viewModelScope.launch {
+        settings.setClockFormat(f)
+        WidgetUpdates.refresh(context) // placed clocks switch format right away
+    }
+    fun setRefresh(minutes: Int) = viewModelScope.launch {
+        settings.setRefreshIntervalMinutes(minutes)
+        WidgetUpdates.ensureScheduled(context)
+    }
 }
 
 /** Grouped, minimal settings. The accent choice re-colours the whole app at once. */

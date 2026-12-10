@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orbit clock hour dot (12 h orbit, radius 132). -->
+<!-- 340 dp on purpose: AnalogClock only scales hands down, so they must be at least the widget size. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="VectorRaster"
+    android:width="340dp"
+    android:height="340dp"
+    android:viewportWidth="340"
+    android:viewportHeight="340">
+    <path
+        android:fillColor="#FF9784F5"
+        android:pathData="M158,38a12,12 0 1,0 24,0a12,12 0 1,0 -24,0" />
+</vector>

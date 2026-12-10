@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">100Widgets V2</string>
     <string name="tab_widgets">Widgets</string>
     <string name="tab_wallpapers">Wallpapers</string>
@@ -152,4 +152,42 @@
         <item quantity="one">%1$d wallpaper</item>
         <item quantity="other">%1$d wallpapers</item>
     </plurals>
+    <!-- Home-screen motion widgets (widget/) -->
+    <string name="v2w_small_label">Motion · 2 × 2</string>
+    <string name="v2w_wide_label">Motion · 4 × 2</string>
+    <string name="v2w_description">Live clocks, timers and more from the V2 designs</string>
+    <string name="v2w_tap_to_choose">Tap to choose a widget</string>
+    <string name="v2w_error">Couldn\'t draw this widget</string>
+    <string name="v2w_next_alarm">Next alarm, %1$s</string>
+    <string name="v2w_percent">%1$d%%</string>
+    <string name="v2w_battery_charging">Charging</string>
+    <string name="v2w_battery_full">Fully charged</string>
+    <string name="v2w_battery_low">Low battery</string>
+    <string name="v2w_battery_on">On battery</string>
+    <string name="v2w_battery_full_by">Full by %1$s</string>
+    <string name="v2w_battery_description">Battery %1$d%%, %2$s</string>
+    <string name="v2w_focus_idle">%1$d min focus</string>
+    <string name="v2w_focus_left" formatted="false">%s left</string>
+    <string name="v2w_focus_round">Deep work, round %1$d of %2$d</string>
+    <string name="v2w_focus_start">Tap to start round %1$d of %2$d</string>
+    <string name="v2w_focus_done" tools:ignore="PluralsCandidate">Round %1$d done</string>
+    <plurals name="v2w_focus_all_done">
+        <item quantity="one">All %1$d round done</item>
+        <item quantity="other">All %1$d rounds done</item>
+    </plurals>
+    <string name="v2w_focus_next">Tap for round %1$d</string>
+    <string name="v2w_focus_again">Tap to start again</string>
+    <string name="v2w_water_amount">%1$s L</string>
+    <string name="v2w_water_goal">of %1$s L today</string>
+    <string name="v2w_water_reached">Goal reached today</string>
+    <string name="v2w_water_add">Add %1$d ml</string>
+    <string name="v2w_water_description">Water today, %1$s of %2$s litres. Tap to add a glass.</string>
+    <string name="v2w_torch_on">On</string>
+    <string name="v2w_torch_off">Off</string>
+    <string name="v2w_torch_description">Torch, %1$s. Tap to switch.</string>
+    <string name="v2w_choose_title">Choose a widget</string>
+    <string name="v2w_choose_body">It stays live on your home screen. More motion widgets come in later updates.</string>
+    <string name="customize_add_manual_title">Add it from your home screen</string>
+    <string name="customize_add_manual_body">Your launcher can\'t add widgets from apps. Long-press an empty spot on the home screen, tap Widgets, then find 100Widgets V2.</string>
+    <string name="customize_motion_live">Live on your home screen</string>
 </resources>

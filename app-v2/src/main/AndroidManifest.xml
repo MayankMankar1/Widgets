@@ -23,6 +23,58 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Motion widgets: the launcher opens this to choose a design for a new widget. -->
+        <activity
+            android:name=".widget.WidgetChooserActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.V2.Chooser">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- One receiver per size, both drawing MotionWidget (README: one receiver per size, never per design). -->
+        <receiver
+            android:name=".widget.MotionSmallReceiver"
+            android:exported="true"
+            android:label="@string/v2w_small_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/v2w_info_small" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.MotionWideReceiver"
+            android:exported="true"
+            android:label="@string/v2w_wide_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/v2w_info_wide" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.PinResultReceiver"
+            android:exported="false" />
+
+        <!-- Protected system broadcasts (only the system can send them), exempt from Android 8's limits. -->
+        <receiver
+            android:name=".widget.WidgetSystemReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.app.action.NEXT_ALARM_CLOCK_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

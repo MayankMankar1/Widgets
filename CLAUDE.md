@@ -76,11 +76,13 @@ app ──► widget:data ──► widget:engine ──► widget:designs ─�
   Uses `:core:model` and `:core:data` only. Read `docs/V2.md` before touching it. **Leave V1
   (`:app` and the widget modules) unchanged** unless the owner asks: V2 is built beside it.
   V2 has its own tokens (`ui/theme/V2Theme.kt`) and motion (`ui/motion/V2Motion.kt`); the V1 rules
-  below about `Theme.kt`, `Motion.kt` and `ux-guide.md` apply to `:app`.
+  below about `Theme.kt`, `Motion.kt` and `ux-guide.md` apply to `:app`. V2's home-screen widgets
+  live in `app-v2/.../widget/` (docs/V2.md, "Home-screen widgets"): the V1 widget rules below apply
+  there too (Glance only, no per-minute updates, permanent design ids `motion.<name>`).
 
 Versions live only in `gradle/libs.versions.toml`.
 
-Outside the Gradle modules: `design/` (canvas copy and source images), `docs/` (DECISIONS, PROGRESS, SETUP, ux-guide), `tools/wallpapers/` (wallpaper rendering and bundling), `tools/dev/` (build guard).
+Outside the Gradle modules: `design/` (canvas copy and source images), `docs/` (DECISIONS, PROGRESS, SETUP, ux-guide), `tools/wallpapers/` (wallpaper rendering and bundling), `tools/dev/` (build guard), `website/` (the product site, Next.js; see its README).
 
 ## Architecture rules
 

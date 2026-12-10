@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orbit clock: the three orbiting dots are clock hands, so the launcher turns them with the time.
+     Drawables are 340 dp squares (the design canvas); AnalogClock scales them down to fit. -->
+<AnalogClock xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/v2w_orbit"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:dial="@drawable/v2w_orbit_dial"
+    android:hand_hour="@drawable/v2w_orbit_hour"
+    android:hand_minute="@drawable/v2w_orbit_minute"
+    tools:ignore="Deprecated" />

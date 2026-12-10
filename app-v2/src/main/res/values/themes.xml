@@ -3,4 +3,9 @@
     <style name="Theme.V2" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/v2_lime</item>
     </style>
+
+    <!-- The widget chooser opens over the home screen: dark from the first frame, no lime splash. -->
+    <style name="Theme.V2.Chooser" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/v2_bg</item>
+    </style>
 </resources>

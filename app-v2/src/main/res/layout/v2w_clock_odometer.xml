@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Odometer digits: tabular figures spaced 100/108 em apart, so a two-digit clock puts one digit on each 92 px tile. Size, colour, gravity and (for TextClock) formats are set at runtime. -->
+<TextClock xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/v2w_text"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fontFamily="@font/v2w_bricolage"
+    android:fontVariationSettings="'wght' 800, 'opsz' 96"
+    android:letterSpacing="0.3459"
+    android:fontFeatureSettings="tnum"
+    android:includeFontPadding="false"
+    android:maxLines="1"
+    android:textColor="#FFFFFFFF"
+    tools:ignore="UnusedAttribute" />
