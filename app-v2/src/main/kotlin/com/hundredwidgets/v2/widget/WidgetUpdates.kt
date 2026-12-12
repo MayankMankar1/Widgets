@@ -56,9 +56,11 @@ object WidgetUpdates {
     }
 
     suspend fun refresh(context: Context, which: (MotionDesign) -> Boolean = { true }) {
+        val targets = placed(context).filter { which(it.second) }
+        if (targets.any { it.second.steps }) StepCounter.update(context)
         ticks.value = System.currentTimeMillis()
         val widget = MotionWidget()
-        placed(context).filter { which(it.second) }.forEach { (id, _) -> widget.update(context, id) }
+        targets.forEach { (id, _) -> widget.update(context, id) }
     }
 
     fun refreshAsync(context: Context, which: (MotionDesign) -> Boolean = { true }) {

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One frame of the Bounce clock: the pill and its live time, moved by the root's padding. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/v2w_bounce_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <!-- Not useless: it sizes to the pill so the time can centre on it. -->
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:ignore="UselessParent">
+        <ImageView
+            android:id="@+id/v2w_bounce_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no" />
+        <TextClock
+            android:id="@+id/v2w_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/v2w_bricolage"
+            android:fontVariationSettings="'wght' 800, 'opsz' 24"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="#FF000000"
+            tools:ignore="UnusedAttribute" />
+    </FrameLayout>
+</FrameLayout>

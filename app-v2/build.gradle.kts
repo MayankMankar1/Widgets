@@ -71,6 +71,17 @@ android {
         }
     }
 
+    // The widget lab (src/lab): one screen hosting every motion widget at real sizes, for
+    // testing them all without filling a home screen. Debug and Staging only, never release.
+    sourceSets {
+        listOf("debug", "staging").forEach { type ->
+            getByName(type) {
+                kotlin.srcDir("src/lab/kotlin")
+                manifest.srcFile("src/lab/AndroidManifest.xml")
+            }
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The day name written down the side of the Kinetic clock: rotated 90°, centred in a square
+     box so the rotation isn't clipped. Size and colour are set at runtime. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextClock
+        xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/v2w_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:fontFamily="@font/v2w_inter_medium"
+        android:format12Hour="EEEE"
+        android:format24Hour="EEEE"
+        android:gravity="start"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:rotation="90"
+        android:textColor="#FFFFFFFF"
+        tools:ignore="UnusedAttribute" />
+</FrameLayout>

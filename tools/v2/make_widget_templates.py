@@ -153,6 +153,283 @@ EDITS = {
 }
 
 
+# --- batch 2 (2026-12-10) ------------------------------------------------------------------------
+
+def all_of(root, tag, pred=lambda e: True):
+    return [e for e in root.iter(q(tag)) if pred(e)]
+
+
+def text_starting(root, prefix):
+    return one((t for t in root.iter(q("text")) if "".join(t.itertext()).strip().startswith(prefix)), f"text '{prefix}…'")
+
+
+def tag_texts(root, mapping):
+    for content, ident in mapping.items():
+        text_el(root, content).set("id", ident)
+
+
+def wrap(root, elements, ident):
+    """Moves sibling elements into a new <g id=ident> where the first one was."""
+    holder = parents(root)[elements[0]]
+    index = list(holder).index(elements[0])
+    group = ET.Element(q("g"), {"id": ident})
+    for e in elements:
+        holder.remove(e)
+        group.append(e)
+    holder.insert(index, group)
+    return group
+
+
+def pendulum(root):
+    rod = one(all_of(root, "path", lambda e: e.get("d", "").startswith("M170 146 V270")), "rod")
+    parents(root)[rod].set("id", "pendulum")
+    remove(root, text_el(root, "4:22"))
+    remove(root, text_el(root, "PM"))
+
+
+def breathe(root):
+    petals = one(all_of(root, "g", lambda e: e.get("transform", "").startswith("matrix(0.5 0 0 0.5")), "petals")
+    petals.set("id", "petals")
+    del petals.attrib["transform"]
+    one(all_of(root, "circle", lambda e: e.get("r") == "16"), "core").set("id", "core")
+    tag_texts(root, {"Hold": "phase", "Box breathing, 4 min": "title"})
+
+
+def binary(root):
+    for c in all_of(root, "circle", lambda e: e.get("fill") == "#FFB21A"):
+        remove(root, c)                  # lit dots become two TextClocks in the dot fonts
+    remove(root, text_el(root, "16:22"))
+
+
+def kinetic(root):
+    for t in all_of(root, "text", lambda e: e.get("font-size") == "136"):
+        remove(root, t)
+    remove(root, text_el(root, "Saturday"))
+
+
+def countdown(root):
+    one(all_of(root, "path", lambda e: e.get("stroke") == "#FF5C8A"), "ring arc").set("id", "ring")
+    tag_texts(root, {"47": "days", "days to 2027": "daysLabel"})
+    for t in all_of(root, "text", lambda e: e.get("font-size") == "18"):
+        remove(root, t)                  # h / m / s become one Chronometer
+
+
+def sunrise(root):
+    tag_texts(root, {"6:30": "time", "Wake-up light starts at 6:00 AM": "light", "Tomorrow, Sunday": "day"})
+    one(all_of(root, "rect", lambda e: e.get("x") == "634"), "toggle track").set("id", "track")
+    one(all_of(root, "rect", lambda e: e.get("x") == "671"), "toggle knob").set("id", "knob")
+
+
+def bounce(root):
+    # The pill and its time move in a loop drawn by the app; the face is just the black ground.
+    p = parents(root)
+    pills = [g for g in all_of(root, "g", lambda e: e.get("transform", "").startswith("translate(68 29)"))
+             if not p[g].get("transform", "").startswith("translate(68 29)")]
+    assert len(pills) == 3, len(pills)
+    for g in pills:
+        remove(root, g)
+    for t in all_of(root, "text"):
+        remove(root, t)
+
+
+def streak(root):
+    flame = all_of(root, "path", lambda e: e.get("fill") in ("#FF5A1F", "#FF9A1F", "#FFDD55"))
+    embers = all_of(root, "circle", lambda e: e.get("fill") == "#FFC24A")
+    wrap(root, flame + embers, "flame")
+    tag_texts(root, {"42": "count", "day streak": "label", "Best 61": "best"})
+
+
+def mood(root):
+    blob = one(all_of(root, "g", lambda e: e.get("transform", "").startswith("translate(170 134)")), "blob")
+    blob.set("id", "blob")
+    del blob.attrib["transform"]
+    one(all_of(root, "path", lambda e: e.get("d", "").startswith("M152 150 Q")), "smile").set("id", "smile")
+    tag_texts(root, {"Feeling calm": "mood", "Checked in 3 days running": "streak"})
+
+
+def plant(root):
+    rays = one(all_of(root, "g", lambda e: e.get("transform", "").startswith("matrix(0.4 -0.9")), "rays")
+    rays.set("id", "rays")
+    del rays.attrib["transform"]
+    tag_texts(root, {"Fern": "name", "Water in 2 days": "status"})
+
+
+def caffeine(root):
+    for i, x in enumerate(("138", "170", "202")):
+        steam = one(all_of(root, "path", lambda e: e.get("d", "").startswith(f"M{x} 176 c")), f"steam {x}")
+        steam.set("id", f"steam{i}")
+        steam.attrib.pop("transform", None)
+        steam.attrib.pop("opacity", None)
+    tag_texts(root, {"2 cups": "cups", "Last at 2:10 PM, cut-off 4 PM": "last"})
+
+
+def pill(root):
+    one(all_of(root, "g", lambda e: e.get("transform", "").startswith("translate(170 108)")), "capsule").set("id", "capsule")
+    tag_texts(root, {"Vitamin D": "name", "Due at 9:00 AM": "due", "Mark as taken": "button"})
+    one(all_of(root, "rect", lambda e: e.get("x") == "30" and e.get("y") == "270"), "button").set("id", "buttonBg")
+
+
+def steps(root):
+    feet = all_of(root, "g", lambda e: e.get("transform", "").startswith("matrix(") and len(e) == 1 and e[0].tag == q("g"))
+    for i, f in enumerate(feet):
+        f.set("id", f"foot{i}")
+    print(f"  steps: {len(feet)} footprints")
+    tag_texts(root, {"6,482": "steps", "steps, 81% of today": "label"})
+
+
+def turntable(root):
+    record = one(all_of(root, "g", lambda e: e.get("transform", "").startswith("matrix(0.7 0.7 -0.7 0.7")), "record")
+    del record.attrib["transform"]
+    label = [e for e in record if not (e.tag == q("circle") and float(e.get("r", "0")) >= 48)]
+    group = wrap(root, label, "label")
+    record.remove(group)
+    record.append(group)                 # on top of the grooves
+    tag_texts(root, {"Paper Lanterns": "title", "Low Tide Radio": "sub"})
+    bars = one(all_of(root, "g", lambda e: len(e) == 2 and all(c.tag == q("rect") and c.get("width") == "5" for c in e)), "pause bars")
+    bars.set("id", "pauseIcon")
+    holder = parents(root)[bars]
+    holder.append(ET.Element(q("path"), {"id": "playIcon", "d": "M21 15 L38 26 L21 37 Z", "fill": "#000000"}))
+
+
+def cassette(root):
+    reels = all_of(root, "g", lambda e: e.get("transform", "").startswith("matrix(0.6 -0.8 0.8 0.6"))
+    assert len(reels) == 2, len(reels)
+    for g, ident in zip(reels, ("reelL", "reelR")):
+        g.set("id", ident)
+        del g.attrib["transform"]       # six spokes: any start angle looks the same
+    tag_texts(root, {"Summer mix '26": "title", "Summer mix": "label", "Side A, 12:48 left": "sub"})
+
+
+def equalizer(root):
+    bars = all_of(root, "rect", lambda e: e.get("y") == "60" and e.get("width") == "6")
+    refl = all_of(root, "rect", lambda e: e.get("y") == "216" and e.get("width") == "6")
+    for i, (b, r) in enumerate(zip(bars, refl)):
+        b.set("id", f"bar{i}")
+        r.set("id", f"refl{i}")
+        b.attrib.pop("transform", None)
+        r.attrib.pop("transform", None)
+    print(f"  equalizer: {len(bars)} bars")
+    tag_texts(root, {"Glass Highway": "title", "Nightdrive FM": "sub"})
+    for t in ("1:12", "3:05"):
+        remove(root, text_el(root, t))
+    for e in [e for e in root.iter() if e.tag in (q("rect"), q("circle")) and 280 <= float(e.get("y", e.get("cy", "0"))) <= 320]:
+        remove(root, e)                  # the progress bar: no song position without a media permission
+
+
+def lava(root):
+    blobs = all_of(root, "ellipse", lambda e: e.get("fill") == "#FF7A3D")
+    moving = [b for b in blobs if b.get("transform")]
+    pools = [b for b in blobs if not b.get("transform")]
+    for i, b in enumerate(moving):
+        b.set("id", f"move{i}")
+    for i, b in enumerate(pools):
+        b.set("id", f"pool{i}")
+    clip = parents(root)[blobs[0]]
+    clip.set("id", "lava")
+    one((c for c in clip if c.tag == q("rect") and c.get("fill") == "#40208A"), "glass").set("id", "glass")
+    print(f"  lava: {len(moving)} moving blobs, {len(pools)} pools; lava children: {[c.tag.split('}')[1] + ':' + c.get('fill', '') for c in clip][:4]}")
+    text_el(root, "On for 2 h more").set("id", "sub")
+
+
+def pet(root):
+    body = one(all_of(root, "path", lambda e: e.get("d", "").startswith("M122 122h12")), "pet body")
+    parents(root)[body].set("id", "pet")
+    for i, x in enumerate(("228", "262", "296")):
+        one(all_of(root, "path", lambda e: e.get("d", "").startswith(f"M{x} 30h6")), f"heart {x}").set("id", f"heart{i}")
+    one(all_of(root, "path", lambda e: e.get("d", "").startswith("M258 110h6")), "love").set("id", "love")
+    tag_texts(root, {"Mochi": "name", "Happy, fed 2 h ago": "status", "Lv 7": "level"})
+
+
+def card(root):
+    back = one(all_of(root, "g", lambda e: e.get("transform", "").startswith("translate(170 156)")), "card")
+    back.set("id", "cardBack")
+    front = ET.Element(q("g"), {"id": "cardFront"})
+    front.append(ET.Element(q("rect"), {"x": "78", "y": "26", "width": "184", "height": "260", "rx": "22", "fill": "#F7F1E3"}))
+    front.append(ET.Element(q("rect"), {"x": "88", "y": "36", "width": "164", "height": "240", "rx": "14", "fill": "none", "stroke": "#1A1A1A", "stroke-width": "2"}))
+    for ident, y, size, family, fill in (("cardSymbol", "128", "60", "Instrument Serif", "#1A1A1A"), ("cardTitle", "190", "32", "Instrument Serif", "#1A1A1A"),
+                                          ("cardLine0", "226", "13", "Inter", "#4A4A4A"), ("cardLine1", "244", "13", "Inter", "#4A4A4A")):
+        t = ET.Element(q("text"), {"id": ident, "x": "170", "y": y, "font-family": family, "font-size": size, "font-weight": "400" if family != "Inter" else "500", "fill": fill, "text-anchor": "middle"})
+        t.text = "-"
+        front.append(t)
+    holder = parents(root)[back]
+    holder.insert(list(holder).index(back) + 1, front)
+    text_el(root, "Tap the card to draw").set("id", "hint")
+
+
+def snake(root):
+    segs = all_of(root, "g", lambda e: e.get("transform", "").startswith("translate(") and len(e) == 1 and e[0].get("width") == "17")
+    for i, g in enumerate(segs):
+        g.set("id", f"seg{i}")
+        del g.attrib["transform"]        # the app places each segment on the grid, frame by frame
+    print(f"  snake: {len(segs)} segments")
+    one(all_of(root, "circle", lambda e: e.get("fill") == "#FF4F5E"), "apple").set("id", "apple")
+    one(all_of(root, "path", lambda e: e.get("d", "").startswith("M250 179")), "stalk").set("id", "stalk")
+    text_el(root, "Best 128").set("id", "best")
+
+
+def word(root):
+    # The typing reveal clips the word to its first letters; the app draws it whole.
+    for g in all_of(root, "g", lambda e: e.get("clip-path") in ("url(#w48c0)", "url(#w48c1)")):
+        del g.attrib["clip-path"]
+    one(all_of(root, "rect", lambda e: e.get("width") == "3" and e.get("y") == "78"), "cursor").set("id", "cursor")
+    tag_texts(root, {"saudade": "word", "sow-DAH-juh, noun": "pron", "From Portuguese": "origin"})
+    definition = one(all_of(root, "text", lambda e: len(e) > 0 and e[0].tag == q("tspan")), "definition")
+    holder = parents(root)[definition]
+    index = list(holder).index(definition)
+    for i, span in enumerate(list(definition)):
+        line = ET.Element(q("text"), {k: v for k, v in definition.attrib.items()})
+        line.set("x", span.get("x"))
+        line.set("y", span.get("y"))
+        line.set("id", f"def{i}")
+        line.text = (span.text or "").strip()
+        holder.insert(index + i + 1, line)
+    holder.remove(definition)
+
+
+def koi(root):
+    fish = all_of(root, "g", lambda e: e.get("transform", "").startswith(("matrix(-0.8 0.6", "matrix(-0.2 1")))
+    assert len(fish) == 2, len(fish)
+    for i, g in enumerate(fish):
+        g.set("id", f"fish{i}")
+    text_el(root, "Two koi, fed at sunset").set("id", "status")
+
+
+def compass(root):
+    rose = one(all_of(root, "g", lambda e: e.get("transform", "").startswith("matrix(0.6 0.8 -0.8 0.6")), "rose")
+    rose.set("id", "rose")
+    del rose.attrib["transform"]
+    text_starting(root, "312").set("id", "heading")
+    text_el(root, "north-west").set("id", "direction")
+
+
+def nightsky(root):
+    one(all_of(root, "circle", lambda e: e.get("fill") == "#F5EBC8"), "moon").set("id", "moon")
+    shadow = one(all_of(root, "circle", lambda e: e.get("fill") == "#111840"), "moon shadow")
+    shadow.attrib.update({"id": "shadow", "cx": "276", "cy": "62", "r": "24.6"})
+    for i, c in enumerate(all_of(root, "circle", lambda e: e.get("fill") == "#FFFFFF" and float(e.get("r", "9")) <= 1.0)):
+        c.set("id", f"star{i}")
+    tag_texts(root, {"Orion rises 9:14 PM": "title", "Clear sky, first quarter Tuesday": "sub"})
+
+
+def aurora(root):
+    curtains = all_of(root, "rect", lambda e: e.get("fill", "").startswith("url("))
+    for i, r in enumerate(curtains):
+        r.set("id", f"curtain{i}")
+    parents(root)[curtains[0]].set("id", "curtains")
+    text_el(root, "Aurora likely tonight").set("id", "title")
+    remove(root, text_el(root, "Kp 6. Look north after 11 PM."))   # a live day-and-time TextClock instead
+
+
+EDITS.update({
+    "06-aurora": aurora, "09-night-sky": nightsky, "14-pendulum": pendulum, "16-breathe": breathe,
+    "17-binary-clock": binary, "18-kinetic-clock": kinetic, "19-countdown": countdown, "20-sunrise-alarm": sunrise,
+    "22-steps": steps, "25-streak-flame": streak, "26-mood": mood, "27-plant-care": plant, "28-caffeine": caffeine,
+    "29-pill-reminder": pill, "31-equalizer": equalizer, "32-turntable": turntable, "33-cassette": cassette,
+    "35-lava-lamp": lava, "36-pixel-pet": pet, "37-daily-card": card, "38-bounce-clock": bounce, "39-snake": snake,
+    "44-compass": compass, "48-word-of-the-day": word, "49-koi-pond": koi,
+})
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, edit in EDITS.items():

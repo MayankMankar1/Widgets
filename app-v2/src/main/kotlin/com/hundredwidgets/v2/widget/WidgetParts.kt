@@ -83,6 +83,13 @@ internal enum class LiveFont(@LayoutRes val layout: Int, val family: String, val
     INTER(R.layout.v2w_clock_inter, "Inter", 500),
     INTER_CAPS(R.layout.v2w_clock_inter_caps, "Inter", 500),
     TIMER(R.layout.v2w_timer, "Bricolage Grotesque", 700),
+    TIMER_MONO(R.layout.v2w_timer_mono, "DM Mono", 500),
+    SERIF(R.layout.v2w_clock_serif, "Instrument Serif", 400),
+    MONO(R.layout.v2w_clock_mono, "DM Mono", 500),
+    /** Kinetic clock digits (Unbounded in the design; Bricolage stands in). */
+    KINETIC(R.layout.v2w_clock_kinetic, "Bricolage Grotesque", 800),
+    BINARY_DOT(R.layout.v2w_clock_binary_dot, WidgetFonts.BINARY_DOT, 400),
+    BINARY_HALO(R.layout.v2w_clock_binary_halo, WidgetFonts.BINARY_HALO, 400),
     ;
 
     /** Ascent (negative) and line height in px, for placing the baseline exactly. */
@@ -151,9 +158,9 @@ internal fun LiveCountdown(
     baseline: Float,
     size: Float,
     color: Int,
+    font: LiveFont = LiveFont.TIMER,
 ) {
     val context = LocalContext.current
-    val font = LiveFont.TIMER
     val box = remember(frame.widthPx, frame.heightPx, x, baseline, size) { textBox(context, frame, font, x, baseline, size, true) }
     val base = SystemClock.elapsedRealtime() + (endEpochMs - System.currentTimeMillis())
     val views = RemoteViews(context.packageName, font.layout).apply {
@@ -174,9 +181,23 @@ internal fun AnalogParts(frame: WidgetFrame, @LayoutRes layout: Int, designSize:
     }
 }
 
+/** How a loop moves between frames (each is a ViewFlipper layout with its own fades). */
+internal enum class LoopStyle(@LayoutRes val layout: Int) {
+    /** 0.5 s cross-fades: a bolt breathing, water, dust, lava. */
+    SLOW(R.layout.v2w_loop),
+    /** 0.11 s: falling sand, spinning reels, a swinging pendulum. */
+    QUICK(R.layout.v2w_loop_quick),
+    /** Hard cuts: pixel games and a blinking cursor. */
+    INSTANT(R.layout.v2w_loop_instant),
+    /** 2.5 s cross-fades: breathing guides, drifting aurora. */
+    BREATH(R.layout.v2w_loop_breath),
+}
+
 /**
  * A looping part: [frames] of the elements inside [region] (design px), which a ViewFlipper on
- * the home screen cross-fades through every [intervalMs]. The face should hide those elements.
+ * the home screen plays every [intervalMs]. The face should hide those elements (or keep a
+ * still copy underneath when a fade must never show black). [resolution] below 1 keeps big
+ * loops inside the RemoteViews bitmap budget.
  */
 @Composable
 internal fun Loop(
@@ -185,22 +206,94 @@ internal fun Loop(
     region: RectF,
     frames: List<SvgOverrides>,
     intervalMs: Int,
-    quick: Boolean = false,
+    style: LoopStyle = LoopStyle.SLOW,
+    resolution: Float = 1f,
 ) {
     val context = LocalContext.current
-    val bitmaps = remember(frame.widthPx, frame.heightPx, region, frames) {
-        frames.map { WidgetPainter.part(context, template, frame, region, it) }
+    val bitmaps = remember(frame.widthPx, frame.heightPx, region, frames, resolution) {
+        frames.map { WidgetPainter.part(context, template, frame, region, it, resolution) }
     }
-    val views = RemoteViews(context.packageName, if (quick) R.layout.v2w_loop_quick else R.layout.v2w_loop).apply {
+    val views = RemoteViews(context.packageName, style.layout).apply {
         setInt(R.id.v2w_flipper, "setFlipInterval", intervalMs)
         bitmaps.forEach { bitmap ->
             addView(R.id.v2w_flipper, RemoteViews(context.packageName, R.layout.v2w_loop_frame).apply { setImageViewBitmap(R.id.v2w_frame, bitmap) })
         }
     }
-    val first = bitmaps.first()
-    Placed(frame, frame.x(region.left), frame.y(region.top), first.width.toFloat(), first.height.toFloat()) {
+    Placed(frame, frame.x(region.left), frame.y(region.top), frame.px(region.width()), frame.px(region.height())) {
         AndroidRemoteViews(views, GlanceModifier.fillMaxSize())
     }
+}
+
+/**
+ * The day name written down the side (Kinetic clock): a TextClock rotated 90° in its layout.
+ * [top] is where the first letter starts; [x] the baseline's column, in design px.
+ */
+@Composable
+internal fun LiveDayColumn(frame: WidgetFrame, x: Float, top: Float, length: Float, size: Float, color: Int) {
+    val context = LocalContext.current
+    val (ascent, height) = remember(frame.scale, size) { LiveFont.INTER.metrics(context, frame.px(size), size) }
+    val w = frame.px(length)
+    // Rotated 90° clockwise about its centre: the text's start goes to the top, and its glyphs
+    // stand to the right of the baseline column.
+    val cx = frame.x(x) + (-ascent - (height + ascent)) / 2f
+    val cy = frame.y(top) + w / 2f
+    val views = RemoteViews(context.packageName, R.layout.v2w_clock_day_rotated).apply {
+        setTextViewTextSize(R.id.v2w_text, TypedValue.COMPLEX_UNIT_PX, frame.px(size))
+        setTextColor(R.id.v2w_text, color)
+    }
+    // A w × w square, so the rotated text (h wide, w tall) isn't clipped by its own box.
+    Placed(frame, cx - w / 2f, cy - w / 2f, w, w) { AndroidRemoteViews(views, GlanceModifier.fillMaxSize()) }
+}
+
+/**
+ * The Bounce clock's pill: a ViewFlipper whose frames each hold the pill and a live TextClock
+ * at one point of the bounce, so the time rides along with it.
+ */
+@Composable
+internal fun BouncingClock(
+    frame: WidgetFrame,
+    positions: List<Pair<Float, Float>>,
+    pillWidth: Float,
+    pillHeight: Float,
+    pillColor: Int,
+    textSize: Float,
+    pattern12: String,
+    pattern24: String,
+    format: ClockFormat,
+    intervalMs: Int,
+) {
+    val context = LocalContext.current
+    val pill = remember(frame.widthPx, frame.heightPx, pillColor) {
+        val w = max(1, frame.px(pillWidth).toInt())
+        val h = max(1, frame.px(pillHeight).toInt())
+        androidx.core.graphics.createBitmap(w, h).also { b ->
+            android.graphics.Canvas(b).drawRoundRect(
+                RectF(0f, 0f, w.toFloat(), h.toFloat()), h / 2f, h / 2f,
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = pillColor },
+            )
+        }
+    }
+    val (f12, f24) = when (format) {
+        ClockFormat.SYSTEM -> pattern12 to pattern24
+        ClockFormat.H12 -> pattern12 to pattern12
+        ClockFormat.H24 -> pattern24 to pattern24
+    }
+    val views = RemoteViews(context.packageName, LoopStyle.QUICK.layout).apply {
+        setInt(R.id.v2w_flipper, "setFlipInterval", intervalMs)
+        positions.forEach { (x, y) ->
+            addView(
+                R.id.v2w_flipper,
+                RemoteViews(context.packageName, R.layout.v2w_bounce_frame).apply {
+                    setViewPadding(R.id.v2w_bounce_root, frame.x(x).toInt(), frame.y(y).toInt(), 0, 0)
+                    setImageViewBitmap(R.id.v2w_bounce_pill, pill)
+                    setCharSequence(R.id.v2w_text, "setFormat12Hour", f12)
+                    setCharSequence(R.id.v2w_text, "setFormat24Hour", f24)
+                    setTextViewTextSize(R.id.v2w_text, TypedValue.COMPLEX_UNIT_PX, frame.px(textSize))
+                },
+            )
+        }
+    }
+    AndroidRemoteViews(views, GlanceModifier.fillMaxSize())
 }
 
 /** A still part drawn above loops (a button that water flows behind). */

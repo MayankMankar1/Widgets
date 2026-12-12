@@ -190,4 +190,159 @@
     <string name="customize_add_manual_title">Add it from your home screen</string>
     <string name="customize_add_manual_body">Your launcher can\'t add widgets from apps. Long-press an empty spot on the home screen, tap Widgets, then find 100Widgets V2.</string>
     <string name="customize_motion_live">Live on your home screen</string>
+    <!-- Batch 2 widgets: directions, moon, daily content (one item per day: fields split by |) -->
+    <string name="v2w_dir_n">north</string>
+    <string name="v2w_dir_ne">north-east</string>
+    <string name="v2w_dir_e">east</string>
+    <string name="v2w_dir_se">south-east</string>
+    <string name="v2w_dir_s">south</string>
+    <string name="v2w_dir_sw">south-west</string>
+    <string name="v2w_dir_w">west</string>
+    <string name="v2w_dir_nw">north-west</string>
+    <string name="v2w_moon_0">New moon</string>
+    <string name="v2w_moon_1">Waxing crescent</string>
+    <string name="v2w_moon_2">First quarter</string>
+    <string name="v2w_moon_3">Waxing gibbous</string>
+    <string name="v2w_moon_4">Full moon</string>
+    <string name="v2w_moon_5">Waning gibbous</string>
+    <string name="v2w_moon_6">Last quarter</string>
+    <string name="v2w_moon_7">Waning crescent</string>
+    <string-array name="v2w_words" translatable="false">
+        <item>saudade|sow-DAH-juh, noun|A deep longing for|something or someone|that is gone.|From Portuguese</item>
+        <item>hygge|HOO-guh, noun|A cosy, warm mood|of comfort and|good company.|From Danish</item>
+        <item>komorebi|koh-moh-REH-bee, noun|Sunlight filtering|through the leaves|of trees.|From Japanese</item>
+        <item>petrichor|PET-ri-kor, noun|The earthy smell|that comes with rain|on dry ground.|From Greek</item>
+        <item>ikigai|ee-kee-GUY, noun|A reason for being;|what gets you up|in the morning.|From Japanese</item>
+        <item>fika|FEE-kah, noun|A pause for coffee,|cake and talk with|people you like.|From Swedish</item>
+        <item>meraki|may-RAH-kee, noun|Putting your soul|and love into the|work you do.|From Greek</item>
+        <item>lagom|LAH-gom, adverb|Not too much, not|too little; just|the right amount.|From Swedish</item>
+        <item>hiraeth|HEER-eyeth, noun|A homesickness for|a home you cannot|return to.|From Welsh</item>
+        <item>sisu|SEE-soo, noun|Quiet courage and|grit to keep going|when it is hard.|From Finnish</item>
+        <item>tsundoku|tsoon-DOH-koo, noun|Buying books and|letting them pile up|unread.|From Japanese</item>
+        <item>flaneur|flah-NUR, noun|Someone who wanders|the city just to|take it all in.|From French</item>
+        <item>halcyon|HAL-see-on, adjective|Calm, peaceful and|happy, like a|perfect summer.|From Greek</item>
+        <item>ephemeral|ih-FEM-er-al, adjective|Lasting a very|short time, like|a soap bubble.|From Greek</item>
+        <item>solace|SOL-is, noun|Comfort found in|a hard moment, often|in small things.|From Latin</item>
+        <item>reverie|REV-uh-ree, noun|A pleasant daydream|you drift into|without trying.|From French</item>
+        <item>eunoia|yoo-NOY-uh, noun|Beautiful thinking;|goodwill felt|toward others.|From Greek</item>
+        <item>kintsugi|kin-TSOO-gee, noun|Mending broken|pottery with gold,|scars made beautiful.|From Japanese</item>
+        <item>apricity|a-PRIS-i-tee, noun|The warmth of the|sun on a cold|winter day.|From Latin</item>
+        <item>vellichor|VEL-i-kor, noun|The wistful charm|of old bookshops|and used books.|Coined, 2010s</item>
+        <item>mudita|moo-DEE-tah, noun|Joy in another|person\'s good|fortune.|From Pali</item>
+        <item>gezellig|khuh-ZEL-ikh, adjective|Warm, friendly and|pleasant, like a|good evening in.|From Dutch</item>
+    </string-array>
+    <string-array name="v2w_cards" translatable="false">
+        <item>0|The Wanderer|Say yes to|something new.</item>
+        <item>I|The Maker|Start the thing|you keep planning.</item>
+        <item>II|The Quiet|Listen more than|you speak today.</item>
+        <item>III|The Garden|Tend what you|want to grow.</item>
+        <item>IV|The Anchor|Keep one promise|to yourself.</item>
+        <item>V|The Teacher|Ask the question|you were saving.</item>
+        <item>VI|The Bridge|Reach out to|someone you miss.</item>
+        <item>VII|The Runner|Move your body,|clear your head.</item>
+        <item>VIII|The Balance|Trade one hurry|for one pause.</item>
+        <item>IX|The Lantern|Go slow and|look closer.</item>
+        <item>X|The Wheel|Let a small|change happen.</item>
+        <item>XI|The Scale|Be fair, kindly,|to yourself too.</item>
+        <item>XII|The Pause|Rest is part|of the work.</item>
+        <item>XIII|The Door|Close one tab,|in every sense.</item>
+        <item>XIV|The Mix|Combine two|things you love.</item>
+        <item>XV|The Knot|Untangle one|small worry.</item>
+        <item>XVI|The Spark|Do the brave|thing first.</item>
+        <item>XVII|The Star|Make a wish,|then a plan.</item>
+        <item>XVIII|The Moon|Trust a feeling|you can\'t explain.</item>
+        <item>XIX|The Sun|Share something|that made you smile.</item>
+        <item>XX|The Call|Answer the message|you\'ve put off.</item>
+        <item>XXI|The World|Notice how far|you\'ve come.</item>
+    </string-array>
+    <!-- Batch 2 widgets -->
+    <string name="v2w_breathe_title">Box breathing</string>
+    <string name="v2w_breathe_in">Breathe in</string>
+    <string name="v2w_breathe_hold">Hold</string>
+    <string name="v2w_breathe_out">Breathe out</string>
+    <string name="v2w_sunrise_light">Wake-up light starts at %1$s</string>
+    <string name="v2w_sunrise_none">No alarm set</string>
+    <string name="v2w_sunrise_off">Off</string>
+    <string name="v2w_sunrise_open">Tap to open your alarms</string>
+    <string name="v2w_today">Today</string>
+    <string name="v2w_tomorrow">Tomorrow, %1$s</string>
+    <string name="v2w_streak_done">day streak</string>
+    <string name="v2w_streak_due">day streak, tap today</string>
+    <string name="v2w_streak_start">tap to start a streak</string>
+    <string name="v2w_streak_best">Best %1$d</string>
+    <string name="v2w_mood_calm">Feeling calm</string>
+    <string name="v2w_mood_happy">Feeling happy</string>
+    <string name="v2w_mood_tired">Feeling tired</string>
+    <string name="v2w_mood_low">Feeling low</string>
+    <string name="v2w_mood_energised">Feeling energised</string>
+    <string name="v2w_mood_tap">Tap to check in</string>
+    <string name="v2w_plant_name">Plant</string>
+    <string name="v2w_plant_first">Tap when watered</string>
+    <string name="v2w_plant_today">Water today</string>
+    <string name="v2w_plant_tomorrow">Water tomorrow</string>
+    <string name="v2w_coffee_last">Last at %1$s, cut-off %2$s</string>
+    <string name="v2w_coffee_none">No coffee yet, cut-off %1$s</string>
+    <string name="v2w_pill_name">Daily pill</string>
+    <string name="v2w_pill_due">Due at %1$s</string>
+    <string name="v2w_pill_taken_at">Taken at %1$s</string>
+    <string name="v2w_pill_mark">Mark as taken</string>
+    <string name="v2w_pill_taken">Taken</string>
+    <string name="v2w_steps_ask">Tap to count your steps</string>
+    <string name="v2w_steps_label">steps, %1$d%% of today</string>
+    <string name="v2w_steps_no_sensor">No step counter on this phone</string>
+    <string name="v2w_media_playing">Now playing</string>
+    <string name="v2w_media_paused">Paused</string>
+    <string name="v2w_media_tap">Tap to play or pause</string>
+    <string name="v2w_cassette_title">Mixtape</string>
+    <string name="v2w_cassette_label">Side A</string>
+    <string name="v2w_cassette_playing">Playing, tap to pause</string>
+    <string name="v2w_cassette_paused">Paused, tap to play</string>
+    <string name="v2w_lava_tap">Tap for another colour</string>
+    <string name="v2w_pet_happy">Happy, fed %1$s ago</string>
+    <string name="v2w_pet_content">Content, fed %1$s ago</string>
+    <string name="v2w_pet_peckish">Peckish, fed %1$s ago</string>
+    <string name="v2w_pet_hungry">Hungry, tap to feed</string>
+    <string name="v2w_pet_just_now">Happy, fed just now</string>
+    <string name="v2w_pet_level">Lv %1$d</string>
+    <string name="v2w_hours_short">%1$d h</string>
+    <string name="v2w_minutes_short">%1$d min</string>
+    <string name="v2w_card_hint">Tap the card to draw</string>
+    <string name="v2w_card_drawn">Today\'s card, a new one tomorrow</string>
+    <string name="v2w_koi_fed">Two koi, fed at %1$s</string>
+    <string name="v2w_koi_tap">Two koi, tap to feed</string>
+    <string name="v2w_compass_tap">Tap for heading</string>
+    <string name="v2w_compass_deg">%1$d°</string>
+    <string name="v2w_moon_tonight">%1$s tonight</string>
+    <string name="v2w_moon_tomorrow">%1$s tomorrow</string>
+    <string name="v2w_aurora_title">Aurora</string>
+    <string name="v2w_steps_title">Count your steps</string>
+    <string name="v2w_steps_body">To show today\'s steps on your widget, 100Widgets V2 reads your phone\'s step counter. Your steps stay on your phone.</string>
+    <string name="v2w_steps_allow">Allow</string>
+    <string name="v2w_steps_not_now">Not now</string>
+    <string name="v2w_steps_denied">Step counting is off. You can turn on Physical activity for 100Widgets V2 in your phone\'s settings.</string>
+    <string name="v2w_steps_settings">Open settings</string>
+    <plurals name="v2w_countdown_label">
+        <item quantity="one">day to %1$d</item>
+        <item quantity="other">days to %1$d</item>
+    </plurals>
+    <plurals name="v2w_mood_days">
+        <item quantity="one">Checked in today</item>
+        <item quantity="other">Checked in %1$d days running</item>
+    </plurals>
+    <plurals name="v2w_plant_in">
+        <item quantity="one">Water in %1$d day</item>
+        <item quantity="other">Water in %1$d days</item>
+    </plurals>
+    <plurals name="v2w_plant_thirsty">
+        <item quantity="one">Thirsty since yesterday</item>
+        <item quantity="other">Thirsty for %1$d days</item>
+    </plurals>
+    <plurals name="v2w_coffee_cups">
+        <item quantity="one">%1$d cup</item>
+        <item quantity="other">%1$d cups</item>
+    </plurals>
+    <plurals name="v2w_moon_in">
+        <item quantity="one">%1$s in %2$d day</item>
+        <item quantity="other">%1$s in %2$d days</item>
+    </plurals>
 </resources>

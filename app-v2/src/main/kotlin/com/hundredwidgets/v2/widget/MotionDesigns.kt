@@ -53,6 +53,10 @@ class MotionDesign(
     val periodic: Boolean = false,
     /** Redrawn at midnight (daily counters). */
     val daily: Boolean = false,
+    /** Shows whether music is playing; redrawn after a play/pause tap. */
+    val media: Boolean = false,
+    /** Reads the step counter before each redraw. */
+    val steps: Boolean = false,
     val content: @Composable (MotionRenderContext) -> Unit,
 ) {
     val size: CellSize get() = if (wide) CellSize.S4x2 else CellSize.S2x2
@@ -68,6 +72,32 @@ object MotionDesigns {
         MotionDesign("motion.hydration", "23", wide = false, daily = true) { Hydration(it) },
         MotionDesign("motion.battery", "42", wide = false, periodic = true) { Battery(it) },
         MotionDesign("motion.torch", "47", wide = false) { Torch(it) },
+        // Batch 2 (2026-12-10)
+        MotionDesign("motion.aurora", "06", wide = false) { Aurora(it) },
+        MotionDesign("motion.night_sky", "09", wide = false, daily = true) { NightSky(it) },
+        MotionDesign("motion.pendulum", "14", wide = false) { Pendulum(it) },
+        MotionDesign("motion.breathe", "16", wide = false) { Breathe(it) },
+        MotionDesign("motion.binary_clock", "17", wide = false) { BinaryClock(it) },
+        MotionDesign("motion.kinetic_clock", "18", wide = false) { KineticClock(it) },
+        MotionDesign("motion.countdown", "19", wide = false, daily = true) { Countdown(it) },
+        MotionDesign("motion.sunrise_alarm", "20", wide = true, daily = true) { SunriseAlarm(it) },
+        MotionDesign("motion.steps", "22", wide = false, periodic = true, daily = true, steps = true) { Steps(it) },
+        MotionDesign("motion.streak_flame", "25", wide = false, daily = true) { StreakFlame(it) },
+        MotionDesign("motion.mood", "26", wide = false, daily = true) { Mood(it) },
+        MotionDesign("motion.plant_care", "27", wide = false, daily = true) { PlantCare(it) },
+        MotionDesign("motion.caffeine", "28", wide = false, daily = true) { Caffeine(it) },
+        MotionDesign("motion.pill_reminder", "29", wide = false, daily = true) { PillReminder(it) },
+        MotionDesign("motion.equalizer", "31", wide = true, media = true) { Equalizer(it) },
+        MotionDesign("motion.turntable", "32", wide = false, media = true) { Turntable(it) },
+        MotionDesign("motion.cassette", "33", wide = false, media = true) { Cassette(it) },
+        MotionDesign("motion.lava_lamp", "35", wide = false) { LavaLamp(it) },
+        MotionDesign("motion.pixel_pet", "36", wide = false, periodic = true) { PixelPet(it) },
+        MotionDesign("motion.daily_card", "37", wide = false, daily = true) { DailyCard(it) },
+        MotionDesign("motion.bounce_clock", "38", wide = false) { BounceClock(it) },
+        MotionDesign("motion.snake", "39", wide = false) { Snake(it) },
+        MotionDesign("motion.compass", "44", wide = false) { Compass(it) },
+        MotionDesign("motion.word_of_the_day", "48", wide = false, daily = true) { WordOfTheDay(it) },
+        MotionDesign("motion.koi_pond", "49", wide = false, daily = true) { KoiPond(it) },
     )
 
     fun find(id: String): MotionDesign? = all.firstOrNull { it.id == id }
@@ -77,15 +107,15 @@ object MotionDesigns {
 
 internal fun today(): String = LocalDate.now().toString()
 
-private fun translate(dx: Float, dy: Float) = Matrix().apply { setTranslate(dx, dy) }
+internal fun translate(dx: Float, dy: Float) = Matrix().apply { setTranslate(dx, dy) }
 
-private fun is24(context: Context, format: ClockFormat) = when (format) {
+internal fun is24(context: Context, format: ClockFormat) = when (format) {
     ClockFormat.SYSTEM -> DateFormat.is24HourFormat(context)
     ClockFormat.H12 -> false
     ClockFormat.H24 -> true
 }
 
-private fun openClock() = actionStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS))
+internal fun openClock() = actionStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS))
 
 // --- 11 Odometer clock ------------------------------------------------------------------------
 
@@ -256,7 +286,7 @@ private fun Hourglass(ctx: MotionRenderContext) {
     Face(HOURGLASS, 340f, 340f, overrides, description, actionRunCallback<FocusTap>()) { frame ->
         if (running) {
             LiveCountdown(frame, end, context.getString(R.string.v2w_focus_left), 170f, 290f, 24f, 0xFFF3E9D2.toInt())
-            Loop(frame, HOURGLASS, RectF(166f, 144f, 174f, 240f), STREAM_FRAMES, intervalMs = 180, quick = true)
+            Loop(frame, HOURGLASS, RectF(166f, 144f, 174f, 240f), STREAM_FRAMES, intervalMs = 180, style = LoopStyle.QUICK)
         }
     }
 }

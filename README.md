@@ -1049,7 +1049,7 @@ Asked **just in time**: only when the user adds a design that needs one, with a 
 | `INTERNET` | Normal | Catalogue, wallpapers, Firebase | |
 | `SET_WALLPAPER` | Normal | Apply wallpaper | |
 | `READ_CALENDAR` | Runtime | `horizon.agenda`, `horizon.calendar_events` | |
-| `ACTIVITY_RECOGNITION` | Runtime (Android 10+) | `bauhaus.big_dial_stats`, `comic.steps` | |
+| `ACTIVITY_RECOGNITION` | Runtime (Android 10+) | `bauhaus.big_dial_stats`, `comic.steps`; V2: `motion.steps` | V2 declares it from 2026-12-11: the Play Data safety form must list it |
 | DND access (`ACCESS_NOTIFICATION_POLICY`) | Special | `noir.wifi_dnd` | |
 | Usage access (`PACKAGE_USAGE_STATS`) | Special (Settings screen) | Deferred: `signal.screen_time`, `signal.app_limit` | Not in v1 |
 | Modify system settings (`WRITE_SETTINGS`) | Special | Deferred: `paper.brightness`, `signal.auto_rotate` | Not in v1 |

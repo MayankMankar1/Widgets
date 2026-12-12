@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -100,6 +101,25 @@ object WidgetKeys {
     val FOCUS_END = longPreferencesKey("focus_end")
     val FOCUS_ROUND = intPreferencesKey("focus_round")
     val FOCUS_DAY = stringPreferencesKey("focus_day")
+    val STREAK_COUNT = intPreferencesKey("streak_count")
+    val STREAK_BEST = intPreferencesKey("streak_best")
+    val STREAK_LAST = stringPreferencesKey("streak_last")
+    val MOOD = intPreferencesKey("mood")
+    val MOOD_DAYS = intPreferencesKey("mood_days")
+    val MOOD_LAST = stringPreferencesKey("mood_last")
+    val PLANT_WATERED = longPreferencesKey("plant_watered")
+    val COFFEE_CUPS = intPreferencesKey("coffee_cups")
+    val COFFEE_DAY = stringPreferencesKey("coffee_day")
+    val COFFEE_LAST = longPreferencesKey("coffee_last")
+    val PILL_DAY = stringPreferencesKey("pill_day")
+    val PILL_AT = longPreferencesKey("pill_at")
+    val LAVA_PALETTE = intPreferencesKey("lava_palette")
+    val PET_FED = longPreferencesKey("pet_fed")
+    val PET_FEEDS = intPreferencesKey("pet_feeds")
+    val CARD_DAY = stringPreferencesKey("card_day")
+    val CARD_INDEX = intPreferencesKey("card_index")
+    val KOI_FED = longPreferencesKey("koi_fed")
+    val COMPASS_HEADING = floatPreferencesKey("compass_heading")
 }
 
 @EntryPoint

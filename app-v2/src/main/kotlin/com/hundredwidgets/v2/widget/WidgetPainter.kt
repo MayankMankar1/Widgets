@@ -74,6 +74,10 @@ class WidgetFonts(context: Context) : SvgFonts {
     private val app = context.applicationContext
     private val bricolage: Typeface? by lazy { ResourcesCompat.getFont(app, R.font.v2w_bricolage) }
     private val inter: Typeface? by lazy { ResourcesCompat.getFont(app, R.font.v2w_inter_medium) }
+    private val serif: Typeface? by lazy { ResourcesCompat.getFont(app, R.font.v2w_instrument_serif) }
+    private val mono: Typeface? by lazy { ResourcesCompat.getFont(app, R.font.v2w_dm_mono_medium) }
+    private val binaryDot: Typeface? by lazy { ResourcesCompat.getFont(app, R.font.v2w_binary_dot) }
+    private val binaryHalo: Typeface? by lazy { ResourcesCompat.getFont(app, R.font.v2w_binary_halo) }
 
     override fun apply(paint: Paint, family: String, weight: Int, italic: Boolean, size: Float) {
         when (family) {
@@ -81,7 +85,16 @@ class WidgetFonts(context: Context) : SvgFonts {
                 paint.typeface = bricolage
                 paint.fontVariationSettings = bricolageSettings(weight, size)
             }
+            // Unbounded isn't bundled yet: Bricolage ExtraBold stands in (docs/V2.md).
+            "Unbounded" -> {
+                paint.typeface = bricolage
+                paint.fontVariationSettings = bricolageSettings(weight, size)
+            }
             "Inter" -> paint.typeface = inter
+            "Instrument Serif" -> paint.typeface = if (italic) Typeface.create(serif, Typeface.ITALIC) else serif
+            "DM Mono" -> paint.typeface = mono
+            BINARY_DOT -> paint.typeface = binaryDot
+            BINARY_HALO -> paint.typeface = binaryHalo
             else -> paint.typeface = Typeface.create(
                 when (family) {
                     "DM Mono" -> Typeface.MONOSPACE
@@ -99,6 +112,10 @@ class WidgetFonts(context: Context) : SvgFonts {
     }
 
     companion object {
+        /** The Binary clock's generated dot fonts (tools/v2/make_binary_font.py). */
+        const val BINARY_DOT = "V2 Binary Dot"
+        const val BINARY_HALO = "V2 Binary Halo"
+
         /** Optical size follows the text size, clamped to the font's 12–96 range. */
         fun bricolageSettings(weight: Int, size: Float): String =
             "'wght' ${weight.coerceIn(500, 800)}, 'opsz' ${size.coerceIn(12f, 96f)}"
@@ -144,12 +161,22 @@ object WidgetPainter {
      * Only some elements, cropped to a design-space rectangle: one frame of a looping part
      * (a pulsing bolt, flowing sand) that a ViewFlipper plays on the home screen.
      */
-    fun part(context: Context, template: String, frame: WidgetFrame, region: RectF, overrides: SvgOverrides): Bitmap {
+    fun part(
+        context: Context,
+        template: String,
+        frame: WidgetFrame,
+        region: RectF,
+        overrides: SvgOverrides,
+        resolution: Float = 1f,
+    ): Bitmap {
         val doc = WidgetTemplates.get(context, template)
-        val w = max(1, ceil(region.width() * frame.scale).toInt())
-        val h = max(1, ceil(region.height() * frame.scale).toInt())
+        val w = max(1, ceil(region.width() * frame.scale * resolution).toInt())
+        val h = max(1, ceil(region.height() * frame.scale * resolution).toInt())
         val bitmap = createBitmap(w, h)
         val canvas = Canvas(bitmap)
+        // Big loops render below full resolution (the launcher scales them up) to stay under
+        // the RemoteViews bitmap budget; blurry or soft subjects don't show the difference.
+        canvas.scale(resolution, resolution)
         // The widget's rounded face, in this crop's coordinates, so parts near a corner stay inside it.
         val ox = frame.x(region.left)
         val oy = frame.y(region.top)

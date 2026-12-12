@@ -101,6 +101,12 @@ data class SvgOverrides(
     val fills: Map<String, Int> = emptyMap(),
     val opacity: Map<String, Float> = emptyMap(),
     val dashOffsets: Map<String, Float> = emptyMap(),
+    /** Applied before the element's own transform, in its parent's units (orbits around a point). */
+    val pre: Map<String, Matrix> = emptyMap(),
+    /** Replaces a path's `d` (a progress arc, a smile). */
+    val paths: Map<String, String> = emptyMap(),
+    /** Replaces a gradient's stop colours, by gradient id. */
+    val gradients: Map<String, IntArray> = emptyMap(),
     /** When set, only these elements (and what they contain) are drawn: used for loop frames. */
     val only: Set<String>? = null,
 )
@@ -220,6 +226,7 @@ class SvgRenderer(
     }
 
     private fun drawTransformed(canvas: Canvas, node: SvgNode, style: Style, opacity: Float, clip: List<SvgShape>?, shown: Boolean, id: String?) {
+        id?.let { overrides.pre[it] }?.let { canvas.concat(it) }
         node.attrs["transform"]?.let { canvas.concat(parseTransform(it)) }
         id?.let { overrides.transforms[it] }?.let { canvas.concat(it) }
 
@@ -248,8 +255,9 @@ class SvgRenderer(
     }
 
     private fun drawShape(canvas: Canvas, shape: SvgShape, style: Style, opacity: Float) {
-        val path = shape.path
-        val blur = shape.attrs["filter"]?.let(::urlId)?.let { doc.blurs[it] }
+        val path = shape.id?.let { overrides.paths[it] }
+            ?.let { d -> runCatching { PathParser.createPathFromPathData(d) }.getOrNull() } ?: shape.path
+        val blur = (shape.attrs["filter"] ?: style.filter)?.let(::urlId)?.let { doc.blurs[it] }
         val mask = blur?.let { BlurMaskFilter(max(0.1f, (it - 0.5f) / 0.57735f), BlurMaskFilter.Blur.NORMAL) }
         val fillColor = shape.id?.let { overrides.fills[it] }
         if (style.fill != "none") {
@@ -313,13 +321,15 @@ class SvgRenderer(
             val v = g.attrs[name]?.let { if (it.endsWith("%")) it.dropLast(1).toFloat() / 100f else it.toFloatOrNull() } ?: default
             return if (userSpace) v else box.top + v * box.height()
         }
-        if (g.colors.size < 2) return null
+        val colors = overrides.gradients[id] ?: g.colors
+        if (colors.size < 2) return null
+        val offsets = if (colors.size == g.offsets.size) g.offsets else FloatArray(colors.size) { it / (colors.size - 1f) }
         return if (g.linear) {
-            LinearGradient(x("x1", 0f), y("y1", 0f), x("x2", 1f), y("y2", 0f), g.colors, g.offsets, Shader.TileMode.CLAMP)
+            LinearGradient(x("x1", 0f), y("y1", 0f), x("x2", 1f), y("y2", 0f), colors, offsets, Shader.TileMode.CLAMP)
         } else {
             val r = (g.attrs["r"]?.let { if (it.endsWith("%")) it.dropLast(1).toFloat() / 100f else it.toFloatOrNull() } ?: 0.5f)
                 .let { if (userSpace) it else it * max(box.width(), box.height()) }
-            RadialGradient(x("cx", 0.5f), y("cy", 0.5f), max(r, 0.01f), g.colors, g.offsets, Shader.TileMode.CLAMP)
+            RadialGradient(x("cx", 0.5f), y("cy", 0.5f), max(r, 0.01f), colors, offsets, Shader.TileMode.CLAMP)
         }
     }
 
@@ -340,6 +350,8 @@ class SvgRenderer(
         val italic: Boolean = false,
         val anchor: String = "start",
         val letterSpacing: Float = 0f,
+        /** A group's filter, applied to each shape inside it (the aurora's blur). */
+        val filter: String? = null,
     ) {
         fun with(a: Map<String, String>): Style {
             if (a.isEmpty()) return this
@@ -362,6 +374,7 @@ class SvgRenderer(
                 italic = a["font-style"]?.let { it == "italic" } ?: italic,
                 anchor = a["text-anchor"] ?: anchor,
                 letterSpacing = a["letter-spacing"]?.removeSuffix("px")?.toFloatOrNull() ?: letterSpacing,
+                filter = a["filter"] ?: filter,
             )
         }
     }

@@ -116,6 +116,9 @@ These came up again and again. Treat them as the brief for any UI work.
 | V2 home-screen widgets are drawn by the app from SVG templates at the exact widget size, with system views (TextClock, AnalogClock, Chronometer, ViewFlipper) for motion | The HTML/CSS can't run in a widget; this keeps every design exact on any grid, and the launcher animates the live parts with no wake-ups. One renderer serves all 50 | 2026-12-10 |
 | A V2 widget's chosen design is stored in its Glance state, not Room | Owner found V1's widgets slow to appear; drawing no longer opens the database | 2026-12-10 |
 | Android's add dialog shows the design picture, not the live widget | The dialog draws its preview at one size and shows it at another, so live parts drift | 2026-12-10 |
+| Batch 2: 25 more widgets at once; where a design shows data the phone can't give, it shows real data or neutral text instead (no sample data) | Owner asked for 25; CLAUDE.md: adapt, don't fake | 2026-12-11 |
+| Music widgets play/pause via a media key and show only playing/paused | Song titles need notification access, a heavy permission for a widget | 2026-12-11 |
+| A widget lab in Debug/Staging hosts every motion widget | Testing 31 widgets on a real home screen is slow and clutters it | 2026-12-11 |
 
 ## Testing and tooling
 

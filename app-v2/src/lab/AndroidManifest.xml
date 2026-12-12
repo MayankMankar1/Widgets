@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug and Staging only (see build.gradle.kts): the widget lab. Exported so it can be
+     opened with adb: am start -n <package>/com.hundredwidgets.v2.lab.WidgetLabActivity -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name="com.hundredwidgets.v2.lab.WidgetLabActivity"
+            android:exported="true"
+            android:label="Widget lab"
+            android:theme="@style/Theme.V2.Chooser" />
+    </application>
+</manifest>

@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <!-- Steps widget only, asked for just in time (README §14). -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
 
     <application
         android:name=".V2App"
@@ -34,6 +36,14 @@
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
+
+        <!-- Steps widget: why we need activity recognition, then Android's own prompt. -->
+        <activity
+            android:name=".widget.StepsPermissionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.V2.Chooser" />
 
         <!-- One receiver per size, both drawing MotionWidget (README: one receiver per size, never per design). -->
         <receiver
